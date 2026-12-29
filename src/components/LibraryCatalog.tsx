@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import {
   AUDIENCES,
+  GENRES,
   LANGUAGES,
   getAudienceMeta,
+  getGenreMeta,
   getLanguageMeta,
 } from "@/lib/constants";
 import { QuoteBanner } from "@/components/QuoteBanner";
@@ -29,6 +31,7 @@ export interface CatalogBook {
   description: string;
   language: string;
   audience: string;
+  genre: string;
   isFree: boolean;
   borrowPriceInr: number;
   borrowDays: number;
@@ -65,6 +68,7 @@ export function LibraryCatalog({
   const [books, setBooks] = useState<CatalogBook[]>(initialBooks);
   const [selectedLang, setSelectedLang] = useState<string>("all");
   const [selectedAudience, setSelectedAudience] = useState<string>("all");
+  const [selectedGenre, setSelectedGenre] = useState<string>("all");
   const [jumpTab, setJumpTab] = useState<"all" | "free" | "tts" | "most_read">(
     "all"
   );
@@ -104,6 +108,7 @@ export function LibraryCatalog({
     const params = new URLSearchParams();
     if (selectedLang !== "all") params.set("language", selectedLang);
     if (selectedAudience !== "all") params.set("audience", selectedAudience);
+    if (selectedGenre !== "all") params.set("genre", selectedGenre);
     if (search.trim()) params.set("q", search.trim());
 
     setLoading(true);
@@ -116,16 +121,18 @@ export function LibraryCatalog({
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [selectedLang, selectedAudience, search]);
+  }, [selectedLang, selectedAudience, selectedGenre, search]);
 
   const counts = useMemo(() => {
     const langCounts: Record<string, number> = {};
     const audCounts: Record<string, number> = {};
+    const genreCounts: Record<string, number> = {};
     for (const b of allBooks) {
       langCounts[b.language] = (langCounts[b.language] || 0) + 1;
       audCounts[b.audience] = (audCounts[b.audience] || 0) + 1;
+      genreCounts[b.genre] = (genreCounts[b.genre] || 0) + 1;
     }
-    return { langCounts, audCounts };
+    return { langCounts, audCounts, genreCounts };
   }, [allBooks]);
 
   const mostReadBooks = useMemo(() => {
@@ -150,6 +157,7 @@ export function LibraryCatalog({
   const clearAllFilters = () => {
     setSelectedLang("all");
     setSelectedAudience("all");
+    setSelectedGenre("all");
     setJumpTab("all");
     setSearch("");
   };
@@ -191,14 +199,19 @@ export function LibraryCatalog({
     }
   };
 
+  const selectedGenreMeta = getGenreMeta(selectedGenre);
   const selectedStackTitle =
-    selectedAudience === "all"
+    selectedGenre !== "all" && selectedGenreMeta
       ? isHi
-        ? "प्रमुख किताबें"
-        : "Featured"
+        ? selectedGenreMeta.hindiLabel
+        : selectedGenreMeta.label
+      : selectedAudience !== "all"
+      ? isHi
+        ? getAudienceMeta(selectedAudience).hindiLabel
+        : getAudienceMeta(selectedAudience).label
       : isHi
-      ? getAudienceMeta(selectedAudience).hindiLabel
-      : getAudienceMeta(selectedAudience).label;
+      ? "प्रमुख किताबें"
+      : "Featured";
 
   return (
     <div className="space-y-6">
@@ -359,66 +372,105 @@ export function LibraryCatalog({
           </div>
         )}
 
-        {/* Browse the Stacks (Open Library-style horizontal stack cards) */}
+        {/* Browse the Stacks (Open Library 3-book fanned cards with outward bulge on hover) */}
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-[#1e1b18]">
             {isHi ? "श्रेणियाँ देखें" : "Browse the stacks"}
           </h2>
-          <div className="flex gap-3 overflow-x-auto pb-2">
+          <div className="flex gap-3 overflow-x-auto py-3 px-1">
             <button
               type="button"
-              onClick={() => setSelectedAudience("all")}
-              className={`shrink-0 w-28 sm:w-32 p-3 rounded-2xl border text-center transition cursor-pointer ${
-                selectedAudience === "all"
+              onClick={() => {
+                setSelectedGenre("all");
+                setSelectedAudience("all");
+              }}
+              className={`group shrink-0 w-32 p-3 rounded-2xl border text-center transition-all duration-200 cursor-pointer hover:scale-105 hover:-translate-y-1.5 hover:shadow-lg ${
+                selectedGenre === "all" && selectedAudience === "all"
                   ? "bg-[#eef5fc] border-[#3b82f6] ring-2 ring-[#3b82f6]/20"
                   : "bg-white border-[#e7dfd3] hover:border-[#c2410c]"
               }`}
             >
-              <div className="h-14 flex items-center justify-center gap-1 mb-2">
-                <span className="w-7 h-11 rounded bg-[#c2410c] text-white text-xs flex items-center justify-center shadow-xs">
+              <div className="h-16 flex items-center justify-center mb-2 relative">
+                <span className="w-8 h-12 rounded-md bg-amber-600 text-white text-xs flex items-center justify-center shadow -rotate-6 transition-transform duration-200 group-hover:-rotate-12 group-hover:-translate-x-1">
+                  📖
+                </span>
+                <span className="w-9 h-14 rounded-md bg-[#c2410c] text-white text-base flex items-center justify-center shadow-md -mx-2.5 z-10 transition-transform duration-200 group-hover:scale-110">
                   📚
                 </span>
-                <span className="w-8 h-12 rounded bg-[#1e1b18] text-white text-sm flex items-center justify-center shadow-sm -mx-1 z-10">
-                  🌟
-                </span>
-                <span className="w-7 h-11 rounded bg-emerald-700 text-white text-xs flex items-center justify-center shadow-xs">
-                  📖
+                <span className="w-8 h-12 rounded-md bg-emerald-700 text-white text-xs flex items-center justify-center shadow rotate-6 transition-transform duration-200 group-hover:rotate-12 group-hover:translate-x-1">
+                  ✨
                 </span>
               </div>
               <div className="font-bold text-xs text-[#1e1b18]">
                 {isHi ? "प्रमुख" : "Featured"}
               </div>
-              <div className="text-[11px] text-[#5c5346]">
-                {allBooks.length}
-              </div>
+              <div className="text-[11px] text-[#5c5346]">{allBooks.length}</div>
             </button>
 
-            {AUDIENCES.map((aud) => (
+            {GENRES.map((g) => (
               <button
-                key={aud.key}
+                key={g.key}
                 type="button"
-                onClick={() => setSelectedAudience(aud.key)}
-                className={`shrink-0 w-28 sm:w-32 p-3 rounded-2xl border text-center transition cursor-pointer ${
-                  selectedAudience === aud.key
+                onClick={() => {
+                  setSelectedGenre(g.key);
+                  setSelectedAudience("all");
+                }}
+                className={`group shrink-0 w-32 p-3 rounded-2xl border text-center transition-all duration-200 cursor-pointer hover:scale-105 hover:-translate-y-1.5 hover:shadow-lg ${
+                  selectedGenre === g.key
                     ? "bg-[#eef5fc] border-[#3b82f6] ring-2 ring-[#3b82f6]/20"
                     : "bg-white border-[#e7dfd3] hover:border-[#c2410c]"
                 }`}
               >
-                <div className="h-14 flex items-center justify-center mb-2">
+                <div className="h-16 flex items-center justify-center mb-2 relative">
                   <span
-                    className={`w-10 h-12 rounded-lg ${
-                      SPINE_COLORS[aud.key] || "bg-[#c2410c]"
-                    } text-white text-xl flex items-center justify-center shadow-sm`}
+                    className={`w-8 h-12 rounded-md ${g.colors[0]} text-white/90 text-[10px] flex items-center justify-center shadow -rotate-6 transition-transform duration-200 group-hover:-rotate-12 group-hover:-translate-x-1`}
                   >
-                    {aud.emoji}
+                    {g.emoji}
+                  </span>
+                  <span
+                    className={`w-9 h-14 rounded-md ${g.colors[1]} text-white text-lg flex items-center justify-center shadow-md -mx-2.5 z-10 transition-transform duration-200 group-hover:scale-110`}
+                  >
+                    {g.emoji}
+                  </span>
+                  <span
+                    className={`w-8 h-12 rounded-md ${g.colors[2]} text-white/90 text-[10px] flex items-center justify-center shadow rotate-6 transition-transform duration-200 group-hover:rotate-12 group-hover:translate-x-1`}
+                  >
+                    {g.emoji}
                   </span>
                 </div>
                 <div className="font-bold text-xs text-[#1e1b18] truncate">
-                  {isHi ? aud.hindiLabel : aud.label}
+                  {isHi ? g.hindiLabel : g.label}
                 </div>
                 <div className="text-[11px] text-[#5c5346]">
-                  {counts.audCounts[aud.key] || 0}
+                  {counts.genreCounts[g.key] || 0}
                 </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Audience Pills */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="text-xs font-bold text-[#5c5346]">
+              {isHi ? "पाठक वर्ग:" : "For:"}
+            </span>
+            {AUDIENCES.map((aud) => (
+              <button
+                key={aud.key}
+                type="button"
+                onClick={() => {
+                  setSelectedAudience(
+                    selectedAudience === aud.key ? "all" : aud.key
+                  );
+                  setSelectedGenre("all");
+                }}
+                className={`px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+                  selectedAudience === aud.key
+                    ? "bg-[#c2410c] text-white border-[#c2410c]"
+                    : "bg-[#faf6ef] text-[#1e1b18] border-[#e7dfd3] hover:border-[#c2410c]"
+                }`}
+              >
+                {aud.emoji} {isHi ? aud.hindiLabel : aud.label} (
+                {counts.audCounts[aud.key] || 0})
               </button>
             ))}
           </div>

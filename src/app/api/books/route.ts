@@ -8,6 +8,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const language = searchParams.get("language");
     const audience = searchParams.get("audience");
+    const genre = searchParams.get("genre");
     const q = searchParams.get("q")?.trim();
 
     const conditions = [];
@@ -16,6 +17,9 @@ export async function GET(req: Request) {
     }
     if (audience && audience !== "all") {
       conditions.push(eq(books.audience, audience));
+    }
+    if (genre && genre !== "all") {
+      conditions.push(eq(books.genre, genre));
     }
     if (q) {
       conditions.push(
@@ -36,6 +40,7 @@ export async function GET(req: Request) {
           description: books.description,
           language: books.language,
           audience: books.audience,
+          genre: books.genre,
           isFree: books.isFree,
           borrowPriceInr: books.borrowPriceInr,
           borrowDays: books.borrowDays,

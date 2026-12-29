@@ -41,6 +41,7 @@ export const books = pgTable("books", {
   description: text("description").notNull().default(""),
   language: varchar("language", { length: 20 }).notNull(),
   audience: varchar("audience", { length: 24 }).notNull(),
+  genre: varchar("genre", { length: 32 }).notNull().default("religion"),
   isFree: boolean("is_free").notNull().default(true),
   borrowPriceInr: integer("borrow_price_inr").notNull().default(0),
   borrowDays: integer("borrow_days").notNull().default(7),

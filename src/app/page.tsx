@@ -30,6 +30,7 @@ export default async function HomePage() {
       description: r.description,
       language: r.language,
       audience: r.audience,
+      genre: r.genre,
       isFree: r.isFree,
       borrowPriceInr: r.borrowPriceInr,
       borrowDays: r.borrowDays,

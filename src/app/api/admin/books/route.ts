@@ -15,6 +15,7 @@ export async function POST(req: Request) {
   const description = String(body.description || "").trim();
   const language = String(body.language || "hindi");
   const audience = String(body.audience || "other");
+  const genre = String(body.genre || "fiction");
   const isFree = Boolean(body.isFree);
   const borrowPriceInr = isFree ? 0 : Number(body.borrowPriceInr || 11);
   if (!isFree && (borrowPriceInr < 11 || borrowPriceInr > 51)) {
@@ -55,6 +56,7 @@ export async function POST(req: Request) {
       description,
       language,
       audience,
+      genre,
       isFree,
       borrowPriceInr,
       borrowDays,

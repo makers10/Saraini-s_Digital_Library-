@@ -12,7 +12,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { AUDIENCES, LANGUAGES } from "@/lib/constants";
+import { AUDIENCES, GENRES, LANGUAGES } from "@/lib/constants";
 
 interface UpiReq {
   id: number;
@@ -80,6 +80,7 @@ export default function AdminPage() {
   const [description, setDescription] = useState("");
   const [language, setLanguage] = useState("hindi");
   const [audience, setAudience] = useState("children");
+  const [genre, setGenre] = useState("fiction");
   const [isFree, setIsFree] = useState(true);
   const [borrowPriceInr, setBorrowPriceInr] = useState("11");
   const [borrowDays, setBorrowDays] = useState("7");
@@ -146,6 +147,7 @@ export default function AdminPage() {
         description,
         language,
         audience,
+        genre,
         isFree,
         borrowPriceInr: Number(borrowPriceInr),
         borrowDays: Number(borrowDays),
@@ -422,6 +424,21 @@ export default function AdminPage() {
                   ))}
                 </select>
               </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold mb-1">Genre / Stack</label>
+              <select
+                value={genre}
+                onChange={(e) => setGenre(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-[#e7dfd3] bg-white"
+              >
+                {GENRES.map((g) => (
+                  <option key={g.key} value={g.key}>
+                    {g.emoji} {g.label} ({g.hindiLabel})
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
