@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, CreditCard, MessageCircle, ShieldCheck, UserPlus } from "lucide-react";
+import { BookOpen, BookOpenText, CreditCard, MessageCircle, ShieldCheck, UserPlus } from "lucide-react";
 import { useUiLang } from "@/components/LanguageContext";
 
 interface NavUser {
@@ -33,6 +33,7 @@ export function Navbar() {
 
   const navItems = [
     { href: "/", label: "Books", hi: "किताबें", icon: BookOpen },
+    { href: "/blog", label: "Blog", hi: "ब्लॉग", icon: BookOpenText },
     { href: "/groups", label: "Groups", hi: "समूह", icon: MessageCircle },
     { href: "/card", label: "Card", hi: "कार्ड", icon: CreditCard },
     { href: "/admin", label: "Admin", hi: "एडमिन", icon: ShieldCheck },
@@ -113,7 +114,7 @@ export function Navbar() {
       </header>
 
       {/* Mobile bottom bar for effortless one-thumb tap */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#e7dfd3] grid grid-cols-4 h-16">
+      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#e7dfd3] grid grid-cols-5 h-16">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active =
