@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
+  Flame,
   Headphones,
   LayoutGrid,
   List,
@@ -35,6 +36,7 @@ export interface CatalogBook {
   externalUrl: string | null;
   coverEmoji: string;
   hasText: boolean;
+  readCount: number;
 }
 
 interface ActiveBorrow {
@@ -65,6 +67,7 @@ export function LibraryCatalog({
   const [selectedAudience, setSelectedAudience] = useState<string>("all");
   const [priceFilter, setPriceFilter] = useState<"all" | "free" | "paid">("all");
   const [formatFilter, setFormatFilter] = useState<"all" | "tts" | "link">("all");
+  const [sortBy, setSortBy] = useState<"newest" | "most_read">("newest");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [search, setSearch] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
@@ -131,15 +134,26 @@ export function LibraryCatalog({
     return { langCounts, audCounts, freeCount, ttsCount };
   }, [allBooks]);
 
+  const mostReadBooks = useMemo(() => {
+    return [...allBooks]
+      .filter((b) => b.readCount > 0)
+      .sort((a, b) => b.readCount - a.readCount)
+      .slice(0, 3);
+  }, [allBooks]);
+
   const visibleBooks = useMemo(() => {
-    return books.filter((b) => {
+    const filtered = books.filter((b) => {
       if (priceFilter === "free" && !b.isFree) return false;
       if (priceFilter === "paid" && b.isFree) return false;
       if (formatFilter === "tts" && !b.hasText) return false;
       if (formatFilter === "link" && b.hasText) return false;
       return true;
     });
-  }, [books, priceFilter, formatFilter]);
+    if (sortBy === "most_read") {
+      return [...filtered].sort((a, b) => b.readCount - a.readCount);
+    }
+    return filtered;
+  }, [books, priceFilter, formatFilter, sortBy]);
 
   const hasActiveFilters =
     selectedLang !== "all" ||
@@ -313,6 +327,46 @@ export function LibraryCatalog({
         </div>
       )}
 
+      {/* Most Read Books Spotlight */}
+      {mostReadBooks.length > 0 && (
+        <section className="bg-white rounded-3xl border border-[#e7dfd3] p-5 space-y-3 shadow-xs">
+          <h2 className="text-base font-bold text-[#1e1b18] flex items-center gap-2">
+            <Flame className="w-5 h-5 text-[#c2410c]" />
+            <span>
+              {isHi
+                ? "सबसे ज़्यादा पढ़ी गई किताबें"
+                : "Most Read Books"}
+            </span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {mostReadBooks.map((book, idx) => (
+              <Link
+                key={book.id}
+                href={`/books/${book.id}`}
+                className="p-3.5 rounded-2xl bg-[#faf6ef] border border-[#e7dfd3] hover:border-[#c2410c] flex items-center justify-between gap-3 transition"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-9 h-9 rounded-xl bg-[#c2410c] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    #{idx + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm text-[#1e1b18] truncate">
+                      {book.title}
+                    </div>
+                    <div className="text-xs text-[#5c5346] truncate">
+                      {book.author}
+                    </div>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-white border border-[#e7dfd3] text-xs font-bold text-[#c2410c] shrink-0">
+                  {isHi ? `${book.readCount} बार` : `${book.readCount} reads`}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Language Quick Bar */}
       <div className="flex flex-wrap items-center gap-2">
         <button
@@ -483,8 +537,33 @@ export function LibraryCatalog({
               )}
             </div>
 
-            {/* Grid / List View Toggle (inspired by Open Library & DPLA) */}
-            <div className="flex items-center gap-1 bg-[#faf6ef] p-1 rounded-xl border border-[#e7dfd3]">
+            {/* Sort + Grid / List View Toggle */}
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 bg-[#faf6ef] p-1 rounded-xl border border-[#e7dfd3]">
+                <button
+                  type="button"
+                  onClick={() => setSortBy("newest")}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    sortBy === "newest"
+                      ? "bg-white text-[#c2410c] shadow-xs"
+                      : "text-[#5c5346]"
+                  }`}
+                >
+                  {isHi ? "नई" : "Newest"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSortBy("most_read")}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    sortBy === "most_read"
+                      ? "bg-white text-[#c2410c] shadow-xs"
+                      : "text-[#5c5346]"
+                  }`}
+                >
+                  {isHi ? "सर्वाधिक पढ़ी" : "Most Read"}
+                </button>
+              </div>
+              <div className="flex items-center gap-1 bg-[#faf6ef] p-1 rounded-xl border border-[#e7dfd3]">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
@@ -509,6 +588,7 @@ export function LibraryCatalog({
               >
                 <List className="w-4 h-4" />
               </button>
+              </div>
             </div>
           </div>
 
@@ -579,13 +659,20 @@ export function LibraryCatalog({
                       </div>
 
                       <div className="p-5 pb-3 space-y-2">
-                        <p className="text-xs font-semibold text-[#5c5346]">
-                          {isHi ? `लेखक: ${book.author}` : `By ${book.author}`}
-                          {!book.isFree &&
-                            (isHi
-                              ? ` • ${book.borrowDays} दिन के लिए`
-                              : ` • ${book.borrowDays} days borrow`)}
-                        </p>
+                        <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#5c5346]">
+                          <span className="truncate">
+                            {isHi ? `लेखक: ${book.author}` : `By ${book.author}`}
+                            {!book.isFree &&
+                              (isHi
+                                ? ` • ${book.borrowDays} दिन`
+                                : ` • ${book.borrowDays}d`)}
+                          </span>
+                          <span className="shrink-0 text-[#c2410c] font-bold">
+                            {isHi
+                              ? `${book.readCount} बार पढ़ी`
+                              : `${book.readCount} reads`}
+                          </span>
+                        </div>
                         {book.description && (
                           <p className="text-sm text-[#3f3831] line-clamp-2 leading-relaxed">
                             {book.description}

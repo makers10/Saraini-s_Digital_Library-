@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq, ilike, or } from "drizzle-orm";
+import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "@/db";
-import { books } from "@/db/schema";
+import { books, readingLogs } from "@/db/schema";
 
 export async function GET(req: Request) {
   try {
@@ -27,31 +27,45 @@ export async function GET(req: Request) {
       );
     }
 
-    const rows = await db
-      .select({
-        id: books.id,
-        title: books.title,
-        author: books.author,
-        description: books.description,
-        language: books.language,
-        audience: books.audience,
-        isFree: books.isFree,
-        borrowPriceInr: books.borrowPriceInr,
-        borrowDays: books.borrowDays,
-        sourceType: books.sourceType,
-        externalUrl: books.externalUrl,
-        coverEmoji: books.coverEmoji,
-        hasText: books.contentText,
-        createdAt: books.createdAt,
-      })
-      .from(books)
-      .where(conditions.length > 0 ? and(...conditions) : undefined)
-      .orderBy(desc(books.createdAt));
+    const [rows, logCounts] = await Promise.all([
+      db
+        .select({
+          id: books.id,
+          title: books.title,
+          author: books.author,
+          description: books.description,
+          language: books.language,
+          audience: books.audience,
+          isFree: books.isFree,
+          borrowPriceInr: books.borrowPriceInr,
+          borrowDays: books.borrowDays,
+          sourceType: books.sourceType,
+          externalUrl: books.externalUrl,
+          coverEmoji: books.coverEmoji,
+          hasText: books.contentText,
+          createdAt: books.createdAt,
+        })
+        .from(books)
+        .where(conditions.length > 0 ? and(...conditions) : undefined)
+        .orderBy(desc(books.createdAt)),
+      db
+        .select({
+          bookId: readingLogs.bookId,
+          total: count(),
+        })
+        .from(readingLogs)
+        .groupBy(readingLogs.bookId),
+    ]);
+
+    const readMap = new Map<number, number>(
+      logCounts.map((c) => [c.bookId, Number(c.total)])
+    );
 
     return NextResponse.json({
       books: rows.map((r) => ({
         ...r,
         hasText: Boolean(r.hasText && r.hasText.trim().length > 0),
+        readCount: readMap.get(r.id) ?? 0,
       })),
     });
   } catch (err) {

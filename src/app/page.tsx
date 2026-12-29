@@ -1,6 +1,6 @@
-import { desc } from "drizzle-orm";
+import { count, desc } from "drizzle-orm";
 import { db } from "@/db";
-import { books } from "@/db/schema";
+import { books, readingLogs } from "@/db/schema";
 import { LibraryCatalog, type CatalogBook } from "@/components/LibraryCatalog";
 
 export const dynamic = "force-dynamic";
@@ -8,11 +8,20 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   let initialBooks: CatalogBook[] = [];
   try {
-    const rows = await db
-      .select()
-      .from(books)
-      .orderBy(desc(books.createdAt))
-      .limit(60);
+    const [rows, logCounts] = await Promise.all([
+      db.select().from(books).orderBy(desc(books.createdAt)).limit(60),
+      db
+        .select({
+          bookId: readingLogs.bookId,
+          total: count(),
+        })
+        .from(readingLogs)
+        .groupBy(readingLogs.bookId),
+    ]);
+
+    const readMap = new Map<number, number>(
+      logCounts.map((c) => [c.bookId, Number(c.total)])
+    );
 
     initialBooks = rows.map((r) => ({
       id: r.id,
@@ -28,6 +37,7 @@ export default async function HomePage() {
       externalUrl: r.externalUrl,
       coverEmoji: r.coverEmoji,
       hasText: Boolean(r.contentText && r.contentText.trim().length > 0),
+      readCount: readMap.get(r.id) ?? 0,
     }));
   } catch {
     initialBooks = [];
