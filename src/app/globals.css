@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #faf6ef;
+  --bg-card: #ffffff;
+  --text-ink: #1e1b18;
+  --text-muted: #5c5346;
+  --accent-saffron: #c2410c;
+  --border-warm: #e7dfd3;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI",
+    system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth large tap targets for elders & mobile */
+button,
+a {
+  touch-action: manipulation;
+}

@@ -1,0 +1,8 @@
+# Saraini Digital Library
+
+> Village digital library in Hindi, Awadhi, Hinglish, and English with Read and Listen (Text-to-Speech) support for children, students, mid-age adults, professionals, and elders.
+
+## Public Sections
+- [Library Catalog](/): Browse free and borrowable books by language (`Hindi`, `Awadhi`, `Hinglish`, `English`) and audience category.
+- [Library Card & Wallet](/card): Register for a digital Library Card (up to 2 User IDs per mobile number) or sign in.
+- [Reader Groups](/groups): Village reading community discussion groups.
