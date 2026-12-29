@@ -80,9 +80,9 @@ export const upiRequests = pgTable("upi_requests", {
 
 export const readingLogs = pgTable("reading_logs", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
+  userId: integer("user_id").references(() => users.id, {
+    onDelete: "cascade",
+  }),
   bookId: integer("book_id")
     .notNull()
     .references(() => books.id, { onDelete: "cascade" }),

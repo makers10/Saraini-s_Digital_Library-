@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, eq, gt } from "drizzle-orm";
-import { ArrowLeft, CreditCard, ExternalLink, Lock } from "lucide-react";
+import { ArrowLeft, ExternalLink, Lock } from "lucide-react";
 import { db } from "@/db";
 import { books, borrows, readingLogs } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
@@ -33,31 +33,8 @@ export default async function BookReaderPage({
 
   const user = await getCurrentUser();
 
-  if (!user) {
-    return (
-      <div className="max-w-xl mx-auto bg-white rounded-3xl border border-[#e7dfd3] p-8 text-center space-y-5 shadow-sm">
-        <div className="text-4xl">{book.coverEmoji || "📖"}</div>
-        <h1 className="text-2xl font-bold">{book.title}</h1>
-        <p className="text-[#5c5346]">
-          Please sign in with your <strong>Saraini Library Card</strong> (or
-          create one in 30 seconds) to read or listen to this book.
-        </p>
-        <p className="text-sm text-[#5c5346]">
-          किताब पढ़ने या सुनने के लिए कृपया अपना लाइब्रेरी कार्ड लॉगिन करें।
-        </p>
-        <Link
-          href="/card"
-          className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#c2410c] text-white font-bold hover:bg-[#9a3412]"
-        >
-          <CreditCard className="w-5 h-5" />
-          <span>Sign In / Get Library Card</span>
-        </Link>
-      </div>
-    );
-  }
-
   let hasAccess = book.isFree;
-  if (!hasAccess) {
+  if (!hasAccess && user) {
     const [activeBorrow] = await db
       .select()
       .from(borrows)
@@ -79,9 +56,7 @@ export default async function BookReaderPage({
         <h1 className="text-2xl font-bold">{book.title}</h1>
         <p className="text-[#5c5346]">
           This book costs <strong>₹{book.borrowPriceInr}</strong> to borrow for{" "}
-          {book.borrowDays} days. Borrow it from the library home page using
-          your UPI wallet balance (Current balance:{" "}
-          <strong>₹{user.walletBalanceInr}</strong>).
+          {book.borrowDays} days.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link
@@ -91,20 +66,14 @@ export default async function BookReaderPage({
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Books</span>
           </Link>
-          <Link
-            href="/card"
-            className="min-h-[48px] px-5 py-3 rounded-xl bg-[#c2410c] text-white font-bold"
-          >
-            Top Up Wallet via UPI
-          </Link>
         </div>
       </div>
     );
   }
 
-  // Record that this user opened this book
+  // Record book open (with userId if signed in, or null for open reader)
   await db.insert(readingLogs).values({
-    userId: user.id,
+    userId: user?.id ?? null,
     bookId: book.id,
     action: book.sourceType === "text" ? "open" : "external_click",
   });

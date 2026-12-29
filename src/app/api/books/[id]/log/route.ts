@@ -8,10 +8,6 @@ export async function POST(
   context: { params: Promise<{ id: string }> }
 ) {
   const user = await getCurrentUser();
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
   const { id } = await context.params;
   const bookId = Number(id);
   if (!bookId) {
@@ -24,7 +20,7 @@ export async function POST(
     : "open";
 
   await db.insert(readingLogs).values({
-    userId: user.id,
+    userId: user?.id ?? null,
     bookId,
     action,
   });

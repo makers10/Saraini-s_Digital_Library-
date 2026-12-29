@@ -643,9 +643,9 @@ export default function AdminPage() {
                 {logs.map((l) => (
                   <tr key={l.id} className="border-b border-[#f2ece1]">
                     <td className="py-2.5 pr-3 font-medium">
-                      {l.userName} ({l.userCardId})
+                      {l.userName ? `${l.userName} (${l.userCardId})` : "Reader"}
                     </td>
-                    <td className="py-2.5 pr-3">{l.villageName}</td>
+                    <td className="py-2.5 pr-3">{l.villageName || "-"}</td>
                     <td className="py-2.5 pr-3 font-medium">{l.bookTitle}</td>
                     <td className="py-2.5 pr-3">
                       <span className="px-2 py-0.5 rounded-lg bg-[#faf6ef] text-xs font-bold">

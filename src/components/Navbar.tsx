@@ -2,41 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { BookOpen, BookOpenText, CreditCard, MessageCircle, ShieldCheck, UserPlus } from "lucide-react";
+import { BookOpen, BookOpenText, MessageCircle } from "lucide-react";
 import { useUiLang } from "@/components/LanguageContext";
-
-interface NavUser {
-  id: number;
-  cardId: string;
-  name: string;
-  walletBalanceInr: number;
-}
 
 export function Navbar() {
   const pathname = usePathname();
   const { uiLang, setUiLang } = useUiLang();
-  const [user, setUser] = useState<NavUser | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((data) => {
-        if (active && data?.user) setUser(data.user);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [pathname]);
 
   const navItems = [
     { href: "/", label: "Books", hi: "किताबें", icon: BookOpen },
     { href: "/blog", label: "Blog", hi: "ब्लॉग", icon: BookOpenText },
     { href: "/groups", label: "Groups", hi: "समूह", icon: MessageCircle },
-    { href: "/card", label: "Card", hi: "कार्ड", icon: CreditCard },
-    { href: "/admin", label: "Admin", hi: "एडमिन", icon: ShieldCheck },
   ];
 
   return (
@@ -85,36 +61,17 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setUiLang(uiLang === "hi" ? "en" : "hi")}
-              className="px-2.5 py-2 rounded-xl bg-white border border-[#e7dfd3] text-xs font-bold text-[#1e1b18] hover:border-[#c2410c] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white border border-[#e7dfd3] text-xs font-bold text-[#1e1b18] hover:border-[#c2410c] cursor-pointer"
               title="Switch UI Language"
             >
               {uiLang === "hi" ? "EN" : "हिंदी"}
             </button>
-            {user ? (
-              <Link
-                href="/card"
-                className="px-3 py-2 rounded-xl bg-white border border-[#e7dfd3] hover:border-[#c2410c] text-sm font-semibold flex items-center gap-2 shadow-xs"
-              >
-                <span className="text-[#c2410c] font-bold">{user.cardId}</span>
-                <span className="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">
-                  ₹{user.walletBalanceInr}
-                </span>
-              </Link>
-            ) : (
-              <Link
-                href="/card"
-                className="px-3.5 py-2.5 rounded-xl bg-[#c2410c] text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm hover:bg-[#9a3412]"
-              >
-                <UserPlus className="w-4 h-4" />
-                <span>{uiLang === "hi" ? "लॉगिन" : "Login"}</span>
-              </Link>
-            )}
           </div>
         </div>
       </header>
 
-      {/* Mobile bottom bar for effortless one-thumb tap */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#e7dfd3] grid grid-cols-5 h-16">
+      {/* Mobile bottom bar */}
+      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#e7dfd3] grid grid-cols-3 h-16">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active =
@@ -130,7 +87,7 @@ export function Navbar() {
               }`}
             >
               <Icon className="w-5 h-5" />
-              <span>{item.hi}</span>
+              <span>{uiLang === "hi" ? item.hi : item.label}</span>
             </Link>
           );
         })}

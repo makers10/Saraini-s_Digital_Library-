@@ -22,7 +22,7 @@ export async function GET() {
       bookAudience: books.audience,
     })
     .from(readingLogs)
-    .innerJoin(users, eq(readingLogs.userId, users.id))
+    .leftJoin(users, eq(readingLogs.userId, users.id))
     .innerJoin(books, eq(readingLogs.bookId, books.id))
     .orderBy(desc(readingLogs.createdAt))
     .limit(100);

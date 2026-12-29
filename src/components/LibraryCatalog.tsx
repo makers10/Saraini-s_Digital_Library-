@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
-  CreditCard,
+  BookOpenText,
   Flame,
   Headphones,
   LayoutGrid,
@@ -315,26 +315,20 @@ export function LibraryCatalog({
             </button>
 
             <Link
-              href={user ? "/card" : "/card?tab=register"}
+              href="/blog"
               className="p-4 rounded-2xl border border-[#e7dfd3] bg-[#faf6ef] hover:border-[#c2410c] text-left flex items-center gap-4 transition"
             >
               <span className="w-12 h-12 rounded-xl bg-white border border-[#e7dfd3] flex items-center justify-center text-[#c2410c] shrink-0">
-                <CreditCard className="w-6 h-6" />
+                <BookOpenText className="w-6 h-6" />
               </span>
               <div>
                 <div className="font-bold text-sm text-[#1e1b18]">
-                  {user
-                    ? isHi
-                      ? `मेरा कार्ड (${user.cardId})`
-                      : `My Library Card (${user.cardId})`
-                    : isHi
-                    ? "लाइब्रेरी कार्ड बनाएँ (₹1)"
-                    : "Get Library Card (₹1)"}
+                  {isHi ? "सरैनी ब्लॉग पढ़ें" : "Read Saraini Blog"}
                 </div>
                 <div className="text-xs text-[#5c5346] mt-0.5">
                   {isHi
-                    ? "एक नंबर से 2 कार्ड और ₹11–₹51 में किताब उधार"
-                    : "Up to 2 IDs per phone & ₹11–₹51 borrows"}
+                    ? "पढ़ना क्यों ज़रूरी है — हिंदी व अंग्रेज़ी में"
+                    : "Why reading matters in Hindi & English"}
                 </div>
               </div>
             </Link>
