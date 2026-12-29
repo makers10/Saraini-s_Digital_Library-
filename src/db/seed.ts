@@ -1,4 +1,4 @@
-import { count } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { db } from "./index";
 import { books, readerGroups } from "./schema";
 
@@ -122,6 +122,29 @@ async function seed() {
       },
     ]);
     console.log("Seeded sample books.");
+  }
+
+  const [chalisa] = await db
+    .select({ id: books.id })
+    .from(books)
+    .where(eq(books.title, "श्री हनुमान चालीसा"))
+    .limit(1);
+
+  if (!chalisa) {
+    await db.insert(books).values({
+      title: "श्री हनुमान चालीसा",
+      author: "गोस्वामी तुलसीदास",
+      description: "संपूर्ण श्री हनुमान चालीसा — सरैनी डिजिटल पुस्तकालय संस्करण (A4 PDF)।",
+      language: "awadhi",
+      audience: "other",
+      isFree: true,
+      borrowPriceInr: 0,
+      borrowDays: 7,
+      sourceType: "pdf_url",
+      externalUrl: "/pdfs/shri-hanuman-chalisa-saraini.pdf",
+      coverEmoji: "🪔",
+    });
+    console.log("Added श्री हनुमान चालीसा to books.");
   }
 }
 
