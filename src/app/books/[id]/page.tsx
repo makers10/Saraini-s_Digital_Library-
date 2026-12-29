@@ -112,6 +112,22 @@ export default async function BookReaderPage({
   const langMeta = getLanguageMeta(book.language);
   const audMeta = getAudienceMeta(book.audience);
 
+  const isPdfBook =
+    !book.contentText?.trim() &&
+    Boolean(
+      book.externalUrl &&
+        (book.externalUrl.toLowerCase().endsWith(".pdf") ||
+          book.externalUrl.startsWith("/pdfs/"))
+    );
+
+  if (isPdfBook && book.externalUrl) {
+    return (
+      <div className="w-screen relative left-1/2 -translate-x-1/2 -mt-6 -mb-10">
+        <KindlePdfReader pdfUrl={book.externalUrl} title={book.title} />
+      </div>
+    );
+  }
+
   return (
     <div className="w-[90vw] relative left-1/2 -translate-x-1/2 space-y-6">
       <Link
