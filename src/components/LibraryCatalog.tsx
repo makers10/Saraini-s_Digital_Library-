@@ -45,12 +45,12 @@ interface ActiveBorrow {
 }
 
 const SPINE_COLORS: Record<string, string> = {
-  children: "from-amber-500 to-orange-600",
-  students: "from-indigo-600 to-blue-700",
-  mid_age: "from-emerald-600 to-teal-700",
-  professionals: "from-slate-700 to-slate-900",
-  elders: "from-rose-700 to-red-900",
-  other: "from-[#c2410c] to-[#7c2d12]",
+  children: "bg-amber-600",
+  students: "bg-indigo-700",
+  mid_age: "bg-emerald-700",
+  professionals: "bg-slate-800",
+  elders: "bg-rose-800",
+  other: "bg-[#c2410c]",
 };
 
 export function LibraryCatalog({
@@ -248,8 +248,8 @@ export function LibraryCatalog({
       {/* Top Speaker Quotes on Why Reading is Necessary */}
       <QuoteBanner />
 
-      {/* Hero + Search Bar (inspired by Open Library & Internet Archive) */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#c2410c] to-[#9a3412] text-white p-6 sm:p-8 shadow-md space-y-5">
+      {/* Hero + Search Bar */}
+      <section className="rounded-3xl bg-[#c2410c] text-white p-6 sm:p-8 shadow-sm space-y-5">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
@@ -626,7 +626,7 @@ export function LibraryCatalog({
                   >
                     <div>
                       <div
-                        className={`bg-gradient-to-br ${coverGradient} p-5 text-white relative flex items-center justify-between gap-3`}
+                        className={`${coverGradient} p-5 text-white relative flex items-center justify-between gap-3`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span className="w-12 h-14 rounded-lg bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center text-2xl shrink-0 shadow-inner">
@@ -745,7 +745,7 @@ export function LibraryCatalog({
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
                       <span
-                        className={`w-12 h-14 rounded-xl bg-gradient-to-br ${coverGradient} text-white flex items-center justify-center text-2xl shrink-0 shadow-xs`}
+                        className={`w-12 h-14 rounded-xl ${coverGradient} text-white flex items-center justify-center text-2xl shrink-0 shadow-xs`}
                       >
                         {book.coverEmoji || "📖"}
                       </span>

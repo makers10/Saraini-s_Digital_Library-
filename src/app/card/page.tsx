@@ -498,7 +498,7 @@ export default function CardPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-8">
       {/* Digital Library Card */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#1e1b18] via-[#2d2620] to-[#4a2511] text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <section className="rounded-3xl bg-[#1e1b18] border border-[#3d352e] text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="text-xs uppercase tracking-widest text-amber-300 font-bold">

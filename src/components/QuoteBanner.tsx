@@ -34,7 +34,7 @@ export function QuoteBanner() {
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-20 blur-[1px] scale-105 transition-all duration-500"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#1e1510]/95 via-[#2a1f18]/85 to-[#1e1510]/90" />
+      <div className="absolute inset-0 bg-[#1e1510]/85" />
 
       <div className="relative z-10 p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
         <div className="shrink-0 flex flex-col items-center gap-1.5">
