@@ -7,6 +7,7 @@ import { books, borrows, readingLogs } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { getAudienceMeta, getLanguageMeta } from "@/lib/constants";
 import { TtsPlayer } from "@/components/TtsPlayer";
+import { KindlePdfReader } from "@/components/KindlePdfReader";
 
 export const dynamic = "force-dynamic";
 
@@ -112,7 +113,7 @@ export default async function BookReaderPage({
   const audMeta = getAudienceMeta(book.audience);
 
   return (
-    <div className="w-[90%] mx-auto space-y-6">
+    <div className="w-[90vw] relative left-1/2 -translate-x-1/2 space-y-6">
       <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm font-bold text-[#c2410c] hover:underline"
@@ -151,27 +152,22 @@ export default async function BookReaderPage({
           autoStart={listen === "1"}
         />
       ) : book.externalUrl ? (
-        <div className="bg-white rounded-3xl border border-[#e7dfd3] p-5 sm:p-6 space-y-4">
-          <div className="text-center">
+        book.externalUrl.toLowerCase().endsWith(".pdf") ||
+        book.externalUrl.startsWith("/pdfs/") ? (
+          <KindlePdfReader pdfUrl={book.externalUrl} title={book.title} />
+        ) : (
+          <div className="bg-white rounded-3xl border border-[#e7dfd3] p-8 text-center space-y-4">
             <a
               href={book.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#c2410c] text-white font-bold hover:bg-[#9a3412]"
             >
-              <span>किताब खोलें / Open PDF</span>
+              <span>किताब खोलें / Open Book</span>
               <ExternalLink className="w-5 h-5" />
             </a>
           </div>
-          {(book.externalUrl.toLowerCase().endsWith(".pdf") ||
-            book.externalUrl.startsWith("/pdfs/")) && (
-            <iframe
-              src={`${book.externalUrl}#view=FitH&navpanes=0`}
-              title={book.title}
-              className="w-full h-[82vh] rounded-2xl border border-[#e7dfd3]"
-            />
-          )}
-        </div>
+        )
       ) : null}
     </div>
   );
