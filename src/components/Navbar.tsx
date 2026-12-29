@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BookOpen, CreditCard, MessageCircle, ShieldCheck, UserPlus } from "lucide-react";
+import { useUiLang } from "@/components/LanguageContext";
 
 interface NavUser {
   id: number;
@@ -14,6 +15,7 @@ interface NavUser {
 
 export function Navbar() {
   const pathname = usePathname();
+  const { uiLang, setUiLang } = useUiLang();
   const [user, setUser] = useState<NavUser | null>(null);
 
   useEffect(() => {
@@ -45,8 +47,12 @@ export function Navbar() {
               स
             </span>
             <div className="leading-tight">
-              <div className="font-bold text-lg text-[#1e1b18]">Saraini</div>
-              <div className="text-xs text-[#5c5346]">सरैनी पुस्तकालय</div>
+              <div className="font-bold text-lg text-[#1e1b18]">
+                {uiLang === "hi" ? "सरैनी" : "Saraini"}
+              </div>
+              <div className="text-xs text-[#5c5346]">
+                {uiLang === "hi" ? "डिजिटल पुस्तकालय" : "Digital Library"}
+              </div>
             </div>
           </Link>
 
@@ -68,15 +74,21 @@ export function Navbar() {
                   }`}
                 >
                   <Icon className="w-4 h-4" />
-                  <span>
-                    {item.label} / {item.hi}
-                  </span>
+                  <span>{uiLang === "hi" ? item.hi : item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setUiLang(uiLang === "hi" ? "en" : "hi")}
+              className="px-2.5 py-2 rounded-xl bg-white border border-[#e7dfd3] text-xs font-bold text-[#1e1b18] hover:border-[#c2410c] cursor-pointer"
+              title="Switch UI Language"
+            >
+              {uiLang === "hi" ? "EN" : "हिंदी"}
+            </button>
             {user ? (
               <Link
                 href="/card"
@@ -93,7 +105,7 @@ export function Navbar() {
                 className="px-3.5 py-2.5 rounded-xl bg-[#c2410c] text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm hover:bg-[#9a3412]"
               >
                 <UserPlus className="w-4 h-4" />
-                <span>Login / कार्ड</span>
+                <span>{uiLang === "hi" ? "लॉगिन" : "Login"}</span>
               </Link>
             )}
           </div>

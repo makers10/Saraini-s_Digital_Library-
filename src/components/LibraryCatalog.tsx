@@ -9,6 +9,8 @@ import {
   getAudienceMeta,
   getLanguageMeta,
 } from "@/lib/constants";
+import { QuoteBanner } from "@/components/QuoteBanner";
+import { useUiLang } from "@/components/LanguageContext";
 
 export interface CatalogBook {
   id: number;
@@ -36,6 +38,8 @@ export function LibraryCatalog({
 }: {
   initialBooks: CatalogBook[];
 }) {
+  const { uiLang, setUiLang } = useUiLang();
+  const isHi = uiLang === "hi";
   const [books, setBooks] = useState<CatalogBook[]>(initialBooks);
   const [selectedLang, setSelectedLang] = useState<string>("all");
   const [selectedAudience, setSelectedAudience] = useState<string>("all");
@@ -119,21 +123,30 @@ export function LibraryCatalog({
 
   return (
     <div className="space-y-7">
+      {/* Top Speaker Quotes on Why Reading is Necessary */}
+      <QuoteBanner />
+
       {/* Hero Banner */}
       <section className="rounded-3xl bg-gradient-to-br from-[#c2410c] to-[#9a3412] text-white p-6 sm:p-8 shadow-md">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Saraini Village Digital Library • Read & Listen</span>
+              <span>
+                {isHi
+                  ? "सरैनी गाँव डिजिटल पुस्तकालय • पढ़ें और सुनें"
+                  : "Saraini Village Digital Library • Read & Listen"}
+              </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold leading-snug">
-              पढ़ें और सुनें — हर भाषा, हर उम्र के लिए किताबें
+              {isHi
+                ? "पढ़ें और सुनें — हर भाषा, हर उम्र के लिए किताबें"
+                : "Read & Listen — Books for Every Language and Age"}
             </h1>
             <p className="text-white/90 text-sm sm:text-base">
-              Hindi, Awadhi, Hinglish & English books for children, students,
-              professionals, and elders. Tap <strong>Listen / सुनो</strong> on
-              any text book to hear it read aloud.
+              {isHi
+                ? "बच्चों, छात्रों, युवाओं, पेशेवरों और बुज़ुर्गों के लिए हिंदी, अवधी, हिंग्लिश और अंग्रेज़ी किताबें। किसी भी किताब को सुनने के लिए 'सुनो' बटन दबाएँ।"
+                : "Hindi, Awadhi, Hinglish & English books for children, students, professionals, and elders. Tap Listen on any text book to hear it read aloud."}
             </p>
           </div>
           {!user && (
@@ -141,7 +154,7 @@ export function LibraryCatalog({
               href="/card?tab=register"
               className="shrink-0 min-h-[48px] px-5 py-3 rounded-2xl bg-white text-[#c2410c] font-bold text-center shadow hover:bg-[#faf6ef] transition"
             >
-              Get Library Card (₹1) →
+              {isHi ? "लाइब्रेरी कार्ड बनाएँ (₹1) →" : "Get Library Card (₹1) →"}
             </Link>
           )}
         </div>
@@ -154,7 +167,7 @@ export function LibraryCatalog({
             href="/card"
             className="text-sm font-bold text-[#c2410c] underline shrink-0"
           >
-            Go to Card / Wallet
+            {isHi ? "कार्ड / वॉलेट पर जाएँ" : "Go to Card / Wallet"}
           </Link>
         </div>
       )}
@@ -163,7 +176,7 @@ export function LibraryCatalog({
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="text-base font-bold text-[#1e1b18]">
-            1. Choose Language / भाषा चुनें
+            {isHi ? "1. भाषा चुनें" : "1. Choose Language"}
           </h2>
           <div className="relative w-full sm:w-72">
             <Search className="w-4 h-4 text-[#5c5346] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -171,7 +184,7 @@ export function LibraryCatalog({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search book or author / खोजें..."
+              placeholder={isHi ? "किताब या लेखक खोजें..." : "Search book or author..."}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#e7dfd3] focus:outline-none focus:border-[#c2410c] text-sm"
             />
           </div>
@@ -187,20 +200,27 @@ export function LibraryCatalog({
                 : "bg-white border border-[#e7dfd3] text-[#1e1b18] hover:bg-[#efe7da]"
             }`}
           >
-            All / सभी
+            {isHi ? "सभी भाषाएँ" : "All Languages"}
           </button>
           {LANGUAGES.map((lang) => (
             <button
               key={lang.key}
               type="button"
-              onClick={() => setSelectedLang(lang.key)}
+              onClick={() => {
+                setSelectedLang(lang.key);
+                if (lang.key === "hindi" || lang.key === "awadhi") {
+                  setUiLang("hi");
+                } else if (lang.key === "english") {
+                  setUiLang("en");
+                }
+              }}
               className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold cursor-pointer transition ${
                 selectedLang === lang.key
                   ? "bg-[#c2410c] text-white shadow-sm"
                   : "bg-white border border-[#e7dfd3] text-[#1e1b18] hover:bg-[#efe7da]"
               }`}
             >
-              {lang.nativeLabel} ({lang.label})
+              {isHi ? lang.nativeLabel : lang.label}
             </button>
           ))}
         </div>
@@ -209,7 +229,7 @@ export function LibraryCatalog({
       {/* Audience / Genre Selector */}
       <section className="space-y-3">
         <h2 className="text-base font-bold text-[#1e1b18]">
-          2. Choose Category / वर्ग चुनें
+          {isHi ? "2. वर्ग चुनें" : "2. Choose Category"}
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-2.5">
           <button
@@ -222,8 +242,9 @@ export function LibraryCatalog({
             }`}
           >
             <div className="text-xl mb-1">🌟</div>
-            <div className="font-bold text-sm">All</div>
-            <div className="text-xs opacity-80">सभी वर्ग</div>
+            <div className="font-bold text-sm">
+              {isHi ? "सभी वर्ग" : "All"}
+            </div>
           </button>
 
           {AUDIENCES.map((aud) => (
@@ -238,94 +259,133 @@ export function LibraryCatalog({
               }`}
             >
               <div className="text-xl mb-1">{aud.emoji}</div>
-              <div className="font-bold text-sm">{aud.label}</div>
-              <div className="text-xs opacity-80">{aud.hindiLabel}</div>
+              <div className="font-bold text-sm">
+                {isHi ? aud.hindiLabel : aud.label}
+              </div>
             </button>
           ))}
         </div>
       </section>
 
       {/* Books Grid */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#1e1b18]">
-            Books / किताबें ({books.length})
-          </h2>
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <h2 className="text-lg font-bold text-[#1e1b18]">
+              {isHi ? `किताबें (${books.length})` : `Books (${books.length})`}
+            </h2>
+            {(selectedLang !== "all" ||
+              selectedAudience !== "all" ||
+              search.trim() !== "") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedLang("all");
+                  setSelectedAudience("all");
+                  setSearch("");
+                }}
+                className="px-3 py-1 rounded-full bg-[#efe7da] hover:bg-[#e5dac8] text-xs font-bold text-[#1e1b18] cursor-pointer"
+              >
+                {isHi ? "फ़िल्टर हटाएँ ✕" : "Clear filters ✕"}
+              </button>
+            )}
+          </div>
           {loading && (
             <span className="text-xs text-[#5c5346] font-medium">
-              Updating...
+              {isHi ? "लोड हो रहा है..." : "Updating..."}
             </span>
           )}
         </div>
 
         {books.length === 0 ? (
           <div className="bg-white rounded-2xl border border-[#e7dfd3] p-10 text-center space-y-2">
-            <p className="font-bold text-lg">No books match this filter yet.</p>
+            <p className="font-bold text-lg">
+              {isHi
+                ? "इस चयन में अभी कोई किताब नहीं मिली।"
+                : "No books match this filter yet."}
+            </p>
             <p className="text-sm text-[#5c5346]">
-              Try selecting &ldquo;All / सभी&rdquo; or add books from the Admin panel.
+              {isHi
+                ? "कृपया 'सभी भाषाएँ' चुनें या खोज बदलें।"
+                : "Try selecting 'All Languages' or clearing your search."}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {books.map((book) => {
               const langMeta = getLanguageMeta(book.language);
               const audMeta = getAudienceMeta(book.audience);
               const isBorrowed = activeBorrows.some((b) => b.bookId === book.id);
               const canOpen = book.isFree || isBorrowed;
 
+              const spineColors: Record<string, string> = {
+                children: "from-amber-500 to-orange-600",
+                students: "from-indigo-600 to-blue-700",
+                mid_age: "from-emerald-600 to-teal-700",
+                professionals: "from-slate-700 to-slate-900",
+                elders: "from-rose-700 to-red-900",
+                other: "from-[#c2410c] to-[#7c2d12]",
+              };
+              const coverGradient =
+                spineColors[book.audience] || spineColors.other;
+
               return (
                 <article
                   key={book.id}
-                  className="bg-white rounded-2xl border border-[#e7dfd3] p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md transition"
+                  className="bg-white rounded-3xl border border-[#e7dfd3] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition duration-200"
                 >
-                  <div className="space-y-2.5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="w-12 h-12 rounded-2xl bg-[#faf6ef] border border-[#e7dfd3] flex items-center justify-center text-2xl shrink-0">
+                  <div>
+                    <div
+                      className={`bg-gradient-to-br ${coverGradient} p-5 text-white relative flex items-center justify-between gap-3`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-12 h-14 rounded-lg bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center text-2xl shrink-0 shadow-inner">
                           {book.coverEmoji || "📖"}
                         </span>
-                        <div>
-                          <h3 className="font-bold text-base leading-snug text-[#1e1b18]">
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">
+                            {isHi
+                              ? `${langMeta.nativeLabel} • ${audMeta.hindiLabel}`
+                              : `${langMeta.label} • ${audMeta.label}`}
+                          </div>
+                          <h3 className="font-bold text-base leading-snug line-clamp-2">
                             {book.title}
                           </h3>
-                          <p className="text-xs text-[#5c5346]">
-                            {book.author}
-                          </p>
                         </div>
                       </div>
                       {book.isFree ? (
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">
-                          FREE / मुफ्त
+                        <span className="px-2.5 py-1 rounded-full bg-white text-emerald-800 text-xs font-extrabold shrink-0 shadow-xs">
+                          {isHi ? "मुफ्त" : "FREE"}
                         </span>
                       ) : isBorrowed ? (
-                        <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold shrink-0">
-                          BORROWED
+                        <span className="px-2.5 py-1 rounded-full bg-white text-blue-800 text-xs font-extrabold shrink-0 shadow-xs">
+                          {isHi ? "सक्रिय" : "ACTIVE"}
                         </span>
                       ) : (
-                        <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold shrink-0">
-                          ₹{book.borrowPriceInr} / {book.borrowDays}d
+                        <span className="px-2.5 py-1 rounded-full bg-amber-300 text-[#1e1b18] text-xs font-extrabold shrink-0 shadow-xs">
+                          ₹{book.borrowPriceInr}
                         </span>
                       )}
                     </div>
 
-                    {book.description && (
-                      <p className="text-sm text-[#5c5346] line-clamp-2">
-                        {book.description}
+                    <div className="p-5 pb-3 space-y-2">
+                      <p className="text-xs font-semibold text-[#5c5346]">
+                        {isHi ? `लेखक: ${book.author}` : `By ${book.author}`}
+                        {!book.isFree &&
+                          (isHi
+                            ? ` • ${book.borrowDays} दिन के लिए`
+                            : ` • ${book.borrowDays} days borrow`)}
                       </p>
-                    )}
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span className="px-2.5 py-0.5 rounded-lg bg-[#faf6ef] border border-[#e7dfd3] text-xs font-semibold">
-                        {langMeta.nativeLabel}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-lg bg-[#faf6ef] border border-[#e7dfd3] text-xs font-semibold">
-                        {audMeta.emoji} {audMeta.label}
-                      </span>
+                      {book.description && (
+                        <p className="text-sm text-[#3f3831] line-clamp-2 leading-relaxed">
+                          {book.description}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="pt-2 border-t border-[#f2ece1] flex items-center gap-2">
+                  <div className="px-5 pb-5 pt-2 flex items-center gap-2">
                     {canOpen ? (
                       <>
                         <Link
@@ -333,7 +393,7 @@ export function LibraryCatalog({
                           className="flex-1 min-h-[46px] px-3 py-2.5 rounded-xl bg-[#1e1b18] text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-black transition"
                         >
                           <BookOpen className="w-4 h-4" />
-                          <span>Read / पढ़ें</span>
+                          <span>{isHi ? "पढ़ें" : "Read"}</span>
                         </Link>
                         {book.hasText && (
                           <Link
@@ -341,7 +401,7 @@ export function LibraryCatalog({
                             className="flex-1 min-h-[46px] px-3 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-800 transition"
                           >
                             <Headphones className="w-4 h-4" />
-                            <span>Listen / सुनो</span>
+                            <span>{isHi ? "सुनो" : "Listen"}</span>
                           </Link>
                         )}
                       </>
@@ -355,8 +415,12 @@ export function LibraryCatalog({
                         <Lock className="w-4 h-4" />
                         <span>
                           {borrowingId === book.id
-                            ? "Borrowing..."
-                            : `Borrow ₹${book.borrowPriceInr} (${book.borrowDays} days) / उधार लें`}
+                            ? isHi
+                              ? "उधार लिया जा रहा है..."
+                              : "Borrowing..."
+                            : isHi
+                            ? `₹${book.borrowPriceInr} में उधार लें (${book.borrowDays} दिन)`
+                            : `Borrow ₹${book.borrowPriceInr} (${book.borrowDays} days)`}
                         </span>
                       </button>
                     )}

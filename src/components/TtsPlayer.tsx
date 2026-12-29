@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Moon, Pause, Play, RotateCcw, Sun, Volume2, VolumeX } from "lucide-react";
 import { getLanguageMeta } from "@/lib/constants";
+import { useUiLang } from "@/components/LanguageContext";
 
 interface TtsPlayerProps {
   bookId: number;
@@ -17,6 +18,8 @@ export function TtsPlayer({
   contentText,
   autoStart = false,
 }: TtsPlayerProps) {
+  const { uiLang } = useUiLang();
+  const isHi = uiLang === "hi";
   const paragraphs = useMemo(
     () =>
       contentText
@@ -29,6 +32,8 @@ export function TtsPlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [rate, setRate] = useState<number>(0.95);
+  const [fontSize, setFontSize] = useState<"md" | "lg" | "xl">("lg");
+  const [nightMode, setNightMode] = useState(false);
   const [supported, setSupported] = useState(true);
   const loggedRef = useRef(false);
   const playingRef = useRef(false);
@@ -143,7 +148,7 @@ export function TtsPlayer({
               className="min-h-[48px] px-5 py-3 rounded-xl bg-[#c2410c] text-white font-bold flex items-center gap-2 shadow hover:bg-[#9a3412] cursor-pointer"
             >
               <Pause className="w-5 h-5" />
-              <span>Pause / रोकें</span>
+              <span>{isHi ? "रोकें" : "Pause"}</span>
             </button>
           ) : (
             <button
@@ -152,7 +157,7 @@ export function TtsPlayer({
               className="min-h-[48px] px-5 py-3 rounded-xl bg-emerald-700 text-white font-bold flex items-center gap-2 shadow hover:bg-emerald-800 cursor-pointer"
             >
               <Play className="w-5 h-5" />
-              <span>Listen / सुनो</span>
+              <span>{isHi ? "सुनो" : "Listen"}</span>
             </button>
           )}
 
@@ -163,13 +168,17 @@ export function TtsPlayer({
             className="min-h-[48px] px-3.5 py-3 rounded-xl bg-[#faf6ef] border border-[#e7dfd3] text-[#1e1b18] font-semibold flex items-center gap-1.5 hover:bg-[#efe7da] cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
-            <span className="hidden sm:inline">Restart</span>
+            <span className="hidden sm:inline">
+              {isHi ? "शुरू से" : "Restart"}
+            </span>
           </button>
         </div>
 
         <div className="flex items-center gap-2">
           <Volume2 className="w-4 h-4 text-[#5c5346]" />
-          <span className="text-xs font-semibold text-[#5c5346]">Speed:</span>
+          <span className="text-xs font-semibold text-[#5c5346]">
+            {isHi ? "गति:" : "Speed:"}
+          </span>
           {[
             { label: "0.8x", val: 0.8 },
             { label: "1x", val: 0.95 },
@@ -194,12 +203,54 @@ export function TtsPlayer({
             </button>
           ))}
         </div>
+
+        {/* Standard-Ebooks style Font Size & Night Reading controls */}
+        <div className="flex items-center gap-1.5">
+          {(["md", "lg", "xl"] as const).map((sz, idx) => (
+            <button
+              key={sz}
+              type="button"
+              onClick={() => setFontSize(sz)}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                fontSize === sz
+                  ? "bg-[#1e1b18] text-white"
+                  : "bg-[#faf6ef] text-[#1e1b18] border border-[#e7dfd3]"
+              }`}
+            >
+              {idx === 0 ? "A-" : idx === 1 ? "A" : "A+"}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setNightMode((n) => !n)}
+            title="Toggle Night Reading Mode"
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer ${
+              nightMode
+                ? "bg-[#1e1b18] text-amber-300"
+                : "bg-[#faf6ef] text-[#1e1b18] border border-[#e7dfd3]"
+            }`}
+          >
+            {nightMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          </button>
+        </div>
       </div>
 
       {/* Book Paragraphs with Tap-to-Listen */}
-      <div className="bg-white rounded-2xl border border-[#e7dfd3] p-6 sm:p-8 space-y-5 shadow-xs">
+      <div
+        className={`rounded-2xl border p-6 sm:p-8 space-y-5 shadow-xs transition ${
+          nightMode
+            ? "bg-[#1a1714] border-[#332c25] text-[#f3eadf]"
+            : "bg-white border-[#e7dfd3] text-[#2a2520]"
+        }`}
+      >
         {paragraphs.map((para, idx) => {
           const isCurrent = isPlaying && idx === activeIndex;
+          const sizeClass =
+            fontSize === "md"
+              ? "text-base sm:text-lg"
+              : fontSize === "xl"
+              ? "text-xl sm:text-2xl"
+              : "text-lg sm:text-xl";
           return (
             <p
               key={idx}
@@ -207,10 +258,14 @@ export function TtsPlayer({
                 setActiveIndex(idx);
                 startListening(idx);
               }}
-              className={`text-lg sm:text-xl leading-relaxed rounded-xl p-3 transition cursor-pointer ${
+              className={`${sizeClass} leading-relaxed rounded-xl p-3 transition cursor-pointer ${
                 isCurrent
-                  ? "bg-amber-50 border-l-4 border-[#c2410c] text-[#1e1b18] font-medium"
-                  : "hover:bg-[#faf6ef] text-[#2a2520]"
+                  ? nightMode
+                    ? "bg-amber-900/40 border-l-4 border-amber-400 text-white font-medium"
+                    : "bg-amber-50 border-l-4 border-[#c2410c] text-[#1e1b18] font-medium"
+                  : nightMode
+                  ? "hover:bg-white/5"
+                  : "hover:bg-[#faf6ef]"
               }`}
             >
               {para}

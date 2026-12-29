@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { LanguageProvider } from "@/components/LanguageContext";
 
 export const metadata: Metadata = {
   title: "Saraini Digital Library | सरैनी डिजिटल पुस्तकालय",
@@ -27,10 +28,15 @@ export default function RootLayout({
   return (
     <html lang="hi">
       <body className="min-h-screen flex flex-col bg-[#faf6ef] text-[#1e1b18]">
-        <Navbar />
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-6 pb-24 sm:pb-10">
-          {children}
-        </main>
+        <LanguageProvider>
+          <Navbar />
+          <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-6 pb-24 sm:pb-10">
+            {children}
+          </main>
+          <footer className="hidden sm:block border-t border-[#e7dfd3] bg-white/60 py-5 text-center text-xs text-[#5c5346]">
+            सरैनी डिजिटल पुस्तकालय • Saraini Village Digital Library
+          </footer>
+        </LanguageProvider>
       </body>
     </html>
   );
