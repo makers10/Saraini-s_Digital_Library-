@@ -21,6 +21,7 @@ yarn-error.log*
 
 # env files (keep secrets out of git!)
 .env
+.env.example
 .env*.local
 
 # typescript

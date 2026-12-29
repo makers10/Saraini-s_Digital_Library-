@@ -152,18 +152,6 @@ export default async function BookReaderPage({
         />
       ) : book.externalUrl ? (
         <div className="bg-white rounded-3xl border border-[#e7dfd3] p-5 sm:p-6 space-y-4">
-          {book.externalUrl.toLowerCase().endsWith(".pdf") ||
-          book.externalUrl.startsWith("/pdfs/") ? (
-            <iframe
-              src={book.externalUrl}
-              title={book.title}
-              className="w-full h-[75vh] rounded-2xl border border-[#e7dfd3]"
-            />
-          ) : (
-            <p className="text-[#1e1b18] font-medium text-center">
-              This book is hosted on an external free website.
-            </p>
-          )}
           <div className="text-center">
             <a
               href={book.externalUrl}
@@ -171,10 +159,18 @@ export default async function BookReaderPage({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#c2410c] text-white font-bold hover:bg-[#9a3412]"
             >
-              <span>Open / Download Book / किताब खोलें</span>
+              <span>किताब खोलें / Open PDF</span>
               <ExternalLink className="w-5 h-5" />
             </a>
           </div>
+          {(book.externalUrl.toLowerCase().endsWith(".pdf") ||
+            book.externalUrl.startsWith("/pdfs/")) && (
+            <iframe
+              src={book.externalUrl}
+              title={book.title}
+              className="w-full h-[75vh] rounded-2xl border border-[#e7dfd3]"
+            />
+          )}
         </div>
       ) : null}
     </div>
