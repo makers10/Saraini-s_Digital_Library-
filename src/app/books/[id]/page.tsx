@@ -112,7 +112,7 @@ export default async function BookReaderPage({
   const audMeta = getAudienceMeta(book.audience);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="w-[90%] mx-auto space-y-6">
       <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm font-bold text-[#c2410c] hover:underline"
@@ -166,9 +166,9 @@ export default async function BookReaderPage({
           {(book.externalUrl.toLowerCase().endsWith(".pdf") ||
             book.externalUrl.startsWith("/pdfs/")) && (
             <iframe
-              src={book.externalUrl}
+              src={`${book.externalUrl}#view=FitH&navpanes=0`}
               title={book.title}
-              className="w-full h-[75vh] rounded-2xl border border-[#e7dfd3]"
+              className="w-full h-[82vh] rounded-2xl border border-[#e7dfd3]"
             />
           )}
         </div>
