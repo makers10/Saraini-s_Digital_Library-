@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
+  CreditCard,
   Flame,
   Headphones,
   LayoutGrid,
   List,
   Lock,
+  MessageCircle,
   Search,
-  SlidersHorizontal,
-  Sparkles,
 } from "lucide-react";
 import {
   AUDIENCES,
@@ -65,9 +65,9 @@ export function LibraryCatalog({
   const [books, setBooks] = useState<CatalogBook[]>(initialBooks);
   const [selectedLang, setSelectedLang] = useState<string>("all");
   const [selectedAudience, setSelectedAudience] = useState<string>("all");
-  const [priceFilter, setPriceFilter] = useState<"all" | "free" | "paid">("all");
-  const [formatFilter, setFormatFilter] = useState<"all" | "tts" | "link">("all");
-  const [sortBy, setSortBy] = useState<"newest" | "most_read">("newest");
+  const [jumpTab, setJumpTab] = useState<"all" | "free" | "tts" | "most_read">(
+    "all"
+  );
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [search, setSearch] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
@@ -118,20 +118,14 @@ export function LibraryCatalog({
     return () => controller.abort();
   }, [selectedLang, selectedAudience, search]);
 
-  // Faceted counts (inspired by NDLI / DOAB / Open Library)
   const counts = useMemo(() => {
     const langCounts: Record<string, number> = {};
     const audCounts: Record<string, number> = {};
-    let freeCount = 0;
-    let ttsCount = 0;
-
     for (const b of allBooks) {
       langCounts[b.language] = (langCounts[b.language] || 0) + 1;
       audCounts[b.audience] = (audCounts[b.audience] || 0) + 1;
-      if (b.isFree) freeCount++;
-      if (b.hasText) ttsCount++;
     }
-    return { langCounts, audCounts, freeCount, ttsCount };
+    return { langCounts, audCounts };
   }, [allBooks]);
 
   const mostReadBooks = useMemo(() => {
@@ -143,30 +137,20 @@ export function LibraryCatalog({
 
   const visibleBooks = useMemo(() => {
     const filtered = books.filter((b) => {
-      if (priceFilter === "free" && !b.isFree) return false;
-      if (priceFilter === "paid" && b.isFree) return false;
-      if (formatFilter === "tts" && !b.hasText) return false;
-      if (formatFilter === "link" && b.hasText) return false;
+      if (jumpTab === "free" && !b.isFree) return false;
+      if (jumpTab === "tts" && !b.hasText) return false;
       return true;
     });
-    if (sortBy === "most_read") {
+    if (jumpTab === "most_read") {
       return [...filtered].sort((a, b) => b.readCount - a.readCount);
     }
     return filtered;
-  }, [books, priceFilter, formatFilter, sortBy]);
-
-  const hasActiveFilters =
-    selectedLang !== "all" ||
-    selectedAudience !== "all" ||
-    priceFilter !== "all" ||
-    formatFilter !== "all" ||
-    search.trim() !== "";
+  }, [books, jumpTab]);
 
   const clearAllFilters = () => {
     setSelectedLang("all");
     setSelectedAudience("all");
-    setPriceFilter("all");
-    setFormatFilter("all");
+    setJumpTab("all");
     setSearch("");
   };
 
@@ -207,6 +191,15 @@ export function LibraryCatalog({
     }
   };
 
+  const selectedStackTitle =
+    selectedAudience === "all"
+      ? isHi
+        ? "प्रमुख किताबें"
+        : "Featured"
+      : isHi
+      ? getAudienceMeta(selectedAudience).hindiLabel
+      : getAudienceMeta(selectedAudience).label;
+
   return (
     <div className="space-y-6">
       {/* Top Library Availability & Language Breakdown Bar */}
@@ -220,6 +213,17 @@ export function LibraryCatalog({
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedLang("all")}
+            className={`px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+              selectedLang === "all"
+                ? "bg-[#1e1b18] text-white border-[#1e1b18]"
+                : "bg-[#faf6ef] text-[#1e1b18] border-[#e7dfd3] hover:border-[#c2410c]"
+            }`}
+          >
+            {isHi ? "सभी" : "All"}: {allBooks.length}
+          </button>
           {LANGUAGES.map((lang) => (
             <button
               key={lang.key}
@@ -248,352 +252,288 @@ export function LibraryCatalog({
       {/* Top Speaker Quotes on Why Reading is Necessary */}
       <QuoteBanner />
 
-      {/* Hero + Search Bar */}
-      <section className="rounded-3xl bg-[#c2410c] text-white p-6 sm:p-8 shadow-sm space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>
-                {isHi
-                  ? "सरैनी गाँव डिजिटल पुस्तकालय • पढ़ें और सुनें"
-                  : "Saraini Village Digital Library • Read & Listen"}
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold leading-snug">
+      {/* Open Library-Inspired White Main Sheet */}
+      <div className="bg-white rounded-3xl border border-[#e2dacb] p-5 sm:p-8 space-y-8 shadow-xs">
+        {/* Welcome Heading + 3 Feature Highlight Cards */}
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1e1b18]">
               {isHi
-                ? "पढ़ें और सुनें — हर भाषा, हर उम्र के लिए किताबें"
-                : "Read & Listen — Books for Every Language and Age"}
+                ? "सरैनी डिजिटल पुस्तकालय में आपका स्वागत है"
+                : "Welcome to Saraini Digital Library"}
             </h1>
+            <div className="relative w-full sm:w-80">
+              <Search className="w-4 h-4 text-[#5c5346] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={
+                  isHi
+                    ? "किताब या लेखक खोजें..."
+                    : "Search books or authors..."
+                }
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf6ef] border border-[#e7dfd3] focus:outline-none focus:border-[#c2410c] text-sm"
+              />
+            </div>
           </div>
-          {!user && (
-            <Link
-              href="/card?tab=register"
-              className="shrink-0 min-h-[48px] px-5 py-3 rounded-2xl bg-white text-[#c2410c] font-bold text-center shadow hover:bg-[#faf6ef] transition"
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <button
+              type="button"
+              onClick={() => setJumpTab("tts")}
+              className="p-4 rounded-2xl border border-[#e7dfd3] bg-[#faf6ef] hover:border-[#c2410c] text-left flex items-center gap-4 transition cursor-pointer"
             >
-              {isHi ? "लाइब्रेरी कार्ड बनाएँ (₹1) →" : "Get Library Card (₹1) →"}
-            </Link>
-          )}
-        </div>
-
-        {/* Prominent Centered Search + Stats Strip */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-          <div className="relative lg:col-span-7">
-            <Search className="w-5 h-5 text-[#5c5346] absolute left-4 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                isHi
-                  ? "किताब का नाम, लेखक या विषय खोजें..."
-                  : "Search by book title, author, or topic..."
-              }
-              className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white text-[#1e1b18] placeholder-[#786e62] focus:outline-none shadow-sm text-sm sm:text-base"
-            />
-          </div>
-          <div className="lg:col-span-5 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-2xl bg-white/12 px-3 py-2">
-              <div className="text-lg font-extrabold">{allBooks.length}</div>
-              <div className="text-[11px] text-white/85">
-                {isHi ? "कुल किताबें" : "Total Books"}
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white/12 px-3 py-2">
-              <div className="text-lg font-extrabold">{counts.freeCount}</div>
-              <div className="text-[11px] text-white/85">
-                {isHi ? "मुफ्त किताबें" : "Free Books"}
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white/12 px-3 py-2">
-              <div className="text-lg font-extrabold">{counts.ttsCount}</div>
-              <div className="text-[11px] text-white/85">
-                {isHi ? "ऑडियो (TTS)" : "Audio TTS"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {toast && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 font-medium flex items-center justify-between gap-3">
-          <span>{toast}</span>
-          <Link
-            href="/card"
-            className="text-sm font-bold text-[#c2410c] underline shrink-0"
-          >
-            {isHi ? "कार्ड / वॉलेट पर जाएँ" : "Go to Card / Wallet"}
-          </Link>
-        </div>
-      )}
-
-      {/* Most Read Books Spotlight */}
-      {mostReadBooks.length > 0 && (
-        <section className="bg-white rounded-3xl border border-[#e7dfd3] p-5 space-y-3 shadow-xs">
-          <h2 className="text-base font-bold text-[#1e1b18] flex items-center gap-2">
-            <Flame className="w-5 h-5 text-[#c2410c]" />
-            <span>
-              {isHi
-                ? "सबसे ज़्यादा पढ़ी गई किताबें"
-                : "Most Read Books"}
-            </span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {mostReadBooks.map((book, idx) => (
-              <Link
-                key={book.id}
-                href={`/books/${book.id}`}
-                className="p-3.5 rounded-2xl bg-[#faf6ef] border border-[#e7dfd3] hover:border-[#c2410c] flex items-center justify-between gap-3 transition"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-xl bg-[#c2410c] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
-                    #{idx + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="font-bold text-sm text-[#1e1b18] truncate">
-                      {book.title}
-                    </div>
-                    <div className="text-xs text-[#5c5346] truncate">
-                      {book.author}
-                    </div>
-                  </div>
+              <span className="w-12 h-12 rounded-xl bg-white border border-[#e7dfd3] flex items-center justify-center text-[#c2410c] shrink-0">
+                <Headphones className="w-6 h-6" />
+              </span>
+              <div>
+                <div className="font-bold text-sm text-[#1e1b18]">
+                  {isHi
+                    ? "मुफ्त पढ़ें और सुनें"
+                    : "Read & Listen Online"}
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-white border border-[#e7dfd3] text-xs font-bold text-[#c2410c] shrink-0">
-                  {isHi ? `${book.readCount} बार` : `${book.readCount} reads`}
-                </span>
-              </Link>
-            ))}
+                <div className="text-xs text-[#5c5346] mt-0.5">
+                  {isHi
+                    ? "हिंदी, अवधी, हिंग्लिश व अंग्रेज़ी में ऑडियो सहित"
+                    : "Books in Hindi, Awadhi, Hinglish & English"}
+                </div>
+              </div>
+            </button>
+
+            <Link
+              href={user ? "/card" : "/card?tab=register"}
+              className="p-4 rounded-2xl border border-[#e7dfd3] bg-[#faf6ef] hover:border-[#c2410c] text-left flex items-center gap-4 transition"
+            >
+              <span className="w-12 h-12 rounded-xl bg-white border border-[#e7dfd3] flex items-center justify-center text-[#c2410c] shrink-0">
+                <CreditCard className="w-6 h-6" />
+              </span>
+              <div>
+                <div className="font-bold text-sm text-[#1e1b18]">
+                  {user
+                    ? isHi
+                      ? `मेरा कार्ड (${user.cardId})`
+                      : `My Library Card (${user.cardId})`
+                    : isHi
+                    ? "लाइब्रेरी कार्ड बनाएँ (₹1)"
+                    : "Get Library Card (₹1)"}
+                </div>
+                <div className="text-xs text-[#5c5346] mt-0.5">
+                  {isHi
+                    ? "एक नंबर से 2 कार्ड और ₹11–₹51 में किताब उधार"
+                    : "Up to 2 IDs per phone & ₹11–₹51 borrows"}
+                </div>
+              </div>
+            </Link>
+
+            <Link
+              href="/groups"
+              className="p-4 rounded-2xl border border-[#e7dfd3] bg-[#faf6ef] hover:border-[#c2410c] text-left flex items-center gap-4 transition"
+            >
+              <span className="w-12 h-12 rounded-xl bg-white border border-[#e7dfd3] flex items-center justify-center text-[#c2410c] shrink-0">
+                <MessageCircle className="w-6 h-6" />
+              </span>
+              <div>
+                <div className="font-bold text-sm text-[#1e1b18]">
+                  {isHi ? "गाँव के पाठक समूह" : "Join Reader Groups"}
+                </div>
+                <div className="text-xs text-[#5c5346] mt-0.5">
+                  {isHi
+                    ? "अन्य पाठकों से चर्चा और संदेश साझा करें"
+                    : "Discuss books and connect with readers"}
+                </div>
+              </div>
+            </Link>
           </div>
         </section>
-      )}
 
-      {/* Language Quick Bar */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setSelectedLang("all")}
-          className={`min-h-[42px] px-4 py-2 rounded-xl text-sm font-bold cursor-pointer transition ${
-            selectedLang === "all"
-              ? "bg-[#1e1b18] text-white shadow-sm"
-              : "bg-white border border-[#e7dfd3] text-[#1e1b18] hover:bg-[#efe7da]"
-          }`}
-        >
-          {isHi ? `सभी भाषाएँ (${allBooks.length})` : `All Languages (${allBooks.length})`}
-        </button>
-        {LANGUAGES.map((lang) => (
-          <button
-            key={lang.key}
-            type="button"
-            onClick={() => {
-              setSelectedLang(lang.key);
-              if (lang.key === "hindi" || lang.key === "awadhi") {
-                setUiLang("hi");
-              } else if (lang.key === "english") {
-                setUiLang("en");
-              }
-            }}
-            className={`min-h-[42px] px-4 py-2 rounded-xl text-sm font-bold cursor-pointer transition ${
-              selectedLang === lang.key
-                ? "bg-[#c2410c] text-white shadow-sm"
-                : "bg-white border border-[#e7dfd3] text-[#1e1b18] hover:bg-[#efe7da]"
-            }`}
-          >
-            {isHi ? lang.nativeLabel : lang.label} (
-            {counts.langCounts[lang.key] || 0})
-          </button>
-        ))}
-      </div>
-
-      {/* Two-Column Faceted Layout (inspired by NDLI, DOAB & HathiTrust) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Faceted Filter Sidebar */}
-        <aside className="lg:col-span-3 bg-white rounded-3xl border border-[#e7dfd3] p-5 space-y-5 shadow-xs">
-          <div className="flex items-center justify-between">
-            <h2 className="font-bold text-sm flex items-center gap-2 text-[#1e1b18]">
-              <SlidersHorizontal className="w-4 h-4 text-[#c2410c]" />
-              <span>{isHi ? "फ़िल्टर (वर्ग व प्रकार)" : "Filters & Categories"}</span>
-            </h2>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="text-xs font-bold text-[#c2410c] hover:underline cursor-pointer"
-              >
-                {isHi ? "रीसेट" : "Reset"}
-              </button>
-            )}
+        {toast && (
+          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 font-medium flex items-center justify-between gap-3">
+            <span>{toast}</span>
+            <Link
+              href="/card"
+              className="text-sm font-bold text-[#c2410c] underline shrink-0"
+            >
+              {isHi ? "कार्ड / वॉलेट पर जाएँ" : "Go to Card / Wallet"}
+            </Link>
           </div>
+        )}
 
-          {/* Audience / Category Facets */}
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#5c5346] mb-2">
-              {isHi ? "पाठक वर्ग" : "Audience"}
-            </div>
+        {/* Browse the Stacks (Open Library-style horizontal stack cards) */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-[#1e1b18]">
+            {isHi ? "श्रेणियाँ देखें" : "Browse the stacks"}
+          </h2>
+          <div className="flex gap-3 overflow-x-auto pb-2">
             <button
               type="button"
               onClick={() => setSelectedAudience("all")}
-              className={`w-full px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between cursor-pointer transition ${
+              className={`shrink-0 w-28 sm:w-32 p-3 rounded-2xl border text-center transition cursor-pointer ${
                 selectedAudience === "all"
-                  ? "bg-[#1e1b18] text-white"
-                  : "hover:bg-[#faf6ef] text-[#1e1b18]"
+                  ? "bg-[#eef5fc] border-[#3b82f6] ring-2 ring-[#3b82f6]/20"
+                  : "bg-white border-[#e7dfd3] hover:border-[#c2410c]"
               }`}
             >
-              <span>🌟 {isHi ? "सभी वर्ग" : "All Categories"}</span>
-              <span className="text-xs opacity-75">{allBooks.length}</span>
+              <div className="h-14 flex items-center justify-center gap-1 mb-2">
+                <span className="w-7 h-11 rounded bg-[#c2410c] text-white text-xs flex items-center justify-center shadow-xs">
+                  📚
+                </span>
+                <span className="w-8 h-12 rounded bg-[#1e1b18] text-white text-sm flex items-center justify-center shadow-sm -mx-1 z-10">
+                  🌟
+                </span>
+                <span className="w-7 h-11 rounded bg-emerald-700 text-white text-xs flex items-center justify-center shadow-xs">
+                  📖
+                </span>
+              </div>
+              <div className="font-bold text-xs text-[#1e1b18]">
+                {isHi ? "प्रमुख" : "Featured"}
+              </div>
+              <div className="text-[11px] text-[#5c5346]">
+                {allBooks.length}
+              </div>
             </button>
+
             {AUDIENCES.map((aud) => (
               <button
                 key={aud.key}
                 type="button"
                 onClick={() => setSelectedAudience(aud.key)}
-                className={`w-full px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between cursor-pointer transition ${
+                className={`shrink-0 w-28 sm:w-32 p-3 rounded-2xl border text-center transition cursor-pointer ${
                   selectedAudience === aud.key
-                    ? "bg-[#c2410c] text-white"
-                    : "hover:bg-[#faf6ef] text-[#1e1b18]"
+                    ? "bg-[#eef5fc] border-[#3b82f6] ring-2 ring-[#3b82f6]/20"
+                    : "bg-white border-[#e7dfd3] hover:border-[#c2410c]"
                 }`}
               >
-                <span>
-                  {aud.emoji} {isHi ? aud.hindiLabel : aud.label}
-                </span>
-                <span className="text-xs opacity-75">
+                <div className="h-14 flex items-center justify-center mb-2">
+                  <span
+                    className={`w-10 h-12 rounded-lg ${
+                      SPINE_COLORS[aud.key] || "bg-[#c2410c]"
+                    } text-white text-xl flex items-center justify-center shadow-sm`}
+                  >
+                    {aud.emoji}
+                  </span>
+                </div>
+                <div className="font-bold text-xs text-[#1e1b18] truncate">
+                  {isHi ? aud.hindiLabel : aud.label}
+                </div>
+                <div className="text-[11px] text-[#5c5346]">
                   {counts.audCounts[aud.key] || 0}
-                </span>
+                </div>
               </button>
             ))}
           </div>
+        </section>
 
-          {/* Price Facet */}
-          <div className="space-y-1.5 pt-3 border-t border-[#f2ece1]">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#5c5346] mb-2">
-              {isHi ? "शुल्क" : "Access"}
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {(
-                [
-                  { k: "all", hi: "सभी", en: "All" },
-                  { k: "free", hi: "मुफ्त", en: "Free" },
-                  { k: "paid", hi: "उधार", en: "Borrow" },
-                ] as const
-              ).map((p) => (
-                <button
-                  key={p.k}
-                  type="button"
-                  onClick={() => setPriceFilter(p.k)}
-                  className={`py-2 rounded-xl text-xs font-bold cursor-pointer ${
-                    priceFilter === p.k
-                      ? "bg-[#1e1b18] text-white"
-                      : "bg-[#faf6ef] text-[#1e1b18] border border-[#e7dfd3]"
-                  }`}
+        {/* Most Read Spotlight */}
+        {mostReadBooks.length > 0 && (
+          <section className="rounded-2xl bg-[#faf6ef] border border-[#e7dfd3] p-4 sm:p-5 space-y-3">
+            <h2 className="text-base font-bold text-[#1e1b18] flex items-center gap-2">
+              <Flame className="w-5 h-5 text-[#c2410c]" />
+              <span>
+                {isHi ? "सबसे ज़्यादा पढ़ी गई किताबें" : "Most Read Books"}
+              </span>
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {mostReadBooks.map((book, idx) => (
+                <Link
+                  key={book.id}
+                  href={`/books/${book.id}`}
+                  className="p-3 rounded-xl bg-white border border-[#e7dfd3] hover:border-[#c2410c] flex items-center justify-between gap-3 transition"
                 >
-                  {isHi ? p.hi : p.en}
-                </button>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-8 h-8 rounded-lg bg-[#c2410c] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                      #{idx + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-bold text-sm text-[#1e1b18] truncate">
+                        {book.title}
+                      </div>
+                      <div className="text-xs text-[#5c5346] truncate">
+                        {book.author}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-[#faf6ef] border border-[#e7dfd3] text-xs font-bold text-[#c2410c] shrink-0">
+                    {isHi ? `${book.readCount} बार` : `${book.readCount} reads`}
+                  </span>
+                </Link>
               ))}
             </div>
-          </div>
+          </section>
+        )}
 
-          {/* Format Facet */}
-          <div className="space-y-1.5 pt-3 border-t border-[#f2ece1]">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#5c5346] mb-2">
-              {isHi ? "माध्यम" : "Format"}
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {(
-                [
-                  { k: "all", hi: "सभी", en: "All" },
-                  { k: "tts", hi: "ऑडियो", en: "Audio" },
-                  { k: "link", hi: "PDF/लिंक", en: "PDF/Link" },
-                ] as const
-              ).map((f) => (
-                <button
-                  key={f.k}
-                  type="button"
-                  onClick={() => setFormatFilter(f.k)}
-                  className={`py-2 rounded-xl text-xs font-bold cursor-pointer ${
-                    formatFilter === f.k
-                      ? "bg-[#1e1b18] text-white"
-                      : "bg-[#faf6ef] text-[#1e1b18] border border-[#e7dfd3]"
-                  }`}
-                >
-                  {isHi ? f.hi : f.en}
-                </button>
-              ))}
-            </div>
-          </div>
-        </aside>
-
-        {/* Main Books Shelf */}
-        <section className="lg:col-span-9 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-[#e7dfd3] px-4 py-3">
-            <div className="flex items-center gap-3">
-              <h2 className="text-base sm:text-lg font-bold text-[#1e1b18]">
-                {isHi
-                  ? `किताबें (${visibleBooks.length})`
-                  : `Books (${visibleBooks.length})`}
+        {/* Featured / Selected Shelf Container (Open Library Style) */}
+        <section className="rounded-2xl bg-[#f9f7f2] border border-[#e2dacb] p-5 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="text-xl font-bold text-[#1e1b18]">
+                {selectedStackTitle} ({visibleBooks.length})
               </h2>
+              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <span className="text-[#5c5346] font-semibold">
+                  {isHi ? "तुरंत चुनें:" : "Jump to"}
+                </span>
+                {(
+                  [
+                    { k: "all", hi: "सभी", en: "All" },
+                    { k: "free", hi: "मुफ्त", en: "Free Books" },
+                    { k: "tts", hi: "सुनने योग्य", en: "Audio TTS" },
+                    { k: "most_read", hi: "सर्वाधिक पढ़ी", en: "Most Read" },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.k}
+                    type="button"
+                    onClick={() => setJumpTab(item.k)}
+                    className={`font-semibold cursor-pointer ${
+                      jumpTab === item.k
+                        ? "text-[#c2410c] underline underline-offset-4 font-bold"
+                        : "text-[#1d4ed8] hover:underline"
+                    }`}
+                  >
+                    {isHi ? item.hi : item.en}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
               {loading && (
-                <span className="text-xs text-[#5c5346] font-medium">
+                <span className="text-xs text-[#5c5346]">
                   {isHi ? "लोड हो रहा है..." : "Updating..."}
                 </span>
               )}
-            </div>
-
-            {/* Sort + Grid / List View Toggle */}
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 bg-[#faf6ef] p-1 rounded-xl border border-[#e7dfd3]">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#e7dfd3]">
                 <button
                   type="button"
-                  onClick={() => setSortBy("newest")}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                    sortBy === "newest"
-                      ? "bg-white text-[#c2410c] shadow-xs"
+                  onClick={() => setViewMode("grid")}
+                  aria-label="Grid view"
+                  className={`p-2 rounded-lg cursor-pointer ${
+                    viewMode === "grid"
+                      ? "bg-[#faf6ef] text-[#c2410c]"
                       : "text-[#5c5346]"
                   }`}
                 >
-                  {isHi ? "नई" : "Newest"}
+                  <LayoutGrid className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSortBy("most_read")}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                    sortBy === "most_read"
-                      ? "bg-white text-[#c2410c] shadow-xs"
+                  onClick={() => setViewMode("list")}
+                  aria-label="List view"
+                  className={`p-2 rounded-lg cursor-pointer ${
+                    viewMode === "list"
+                      ? "bg-[#faf6ef] text-[#c2410c]"
                       : "text-[#5c5346]"
                   }`}
                 >
-                  {isHi ? "सर्वाधिक पढ़ी" : "Most Read"}
+                  <List className="w-4 h-4" />
                 </button>
-              </div>
-              <div className="flex items-center gap-1 bg-[#faf6ef] p-1 rounded-xl border border-[#e7dfd3]">
-              <button
-                type="button"
-                onClick={() => setViewMode("grid")}
-                aria-label="Grid view"
-                className={`p-2 rounded-lg cursor-pointer ${
-                  viewMode === "grid"
-                    ? "bg-white text-[#c2410c] shadow-xs"
-                    : "text-[#5c5346]"
-                }`}
-              >
-                <LayoutGrid className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("list")}
-                aria-label="List view"
-                className={`p-2 rounded-lg cursor-pointer ${
-                  viewMode === "list"
-                    ? "bg-white text-[#c2410c] shadow-xs"
-                    : "text-[#5c5346]"
-                }`}
-              >
-                <List className="w-4 h-4" />
-              </button>
               </div>
             </div>
           </div>
 
           {visibleBooks.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-[#e7dfd3] p-10 text-center space-y-3">
+            <div className="bg-white rounded-2xl border border-[#e7dfd3] p-10 text-center space-y-3">
               <p className="font-bold text-lg">
                 {isHi
                   ? "इस चयन में अभी कोई किताब नहीं मिली।"
@@ -608,7 +548,7 @@ export function LibraryCatalog({
               </button>
             </div>
           ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {visibleBooks.map((book) => {
                 const langMeta = getLanguageMeta(book.language);
                 const audMeta = getAudienceMeta(book.audience);
@@ -616,20 +556,20 @@ export function LibraryCatalog({
                   (b) => b.bookId === book.id
                 );
                 const canOpen = book.isFree || isBorrowed;
-                const coverGradient =
+                const coverColor =
                   SPINE_COLORS[book.audience] || SPINE_COLORS.other;
 
                 return (
                   <article
                     key={book.id}
-                    className="bg-white rounded-3xl border border-[#e7dfd3] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition duration-200"
+                    className="bg-white rounded-2xl border border-[#e2dacb] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition"
                   >
                     <div>
                       <div
-                        className={`${coverGradient} p-5 text-white relative flex items-center justify-between gap-3`}
+                        className={`${coverColor} p-4 text-white flex items-center justify-between gap-3`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="w-12 h-14 rounded-lg bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center text-2xl shrink-0 shadow-inner">
+                          <span className="w-11 h-14 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">
                             {book.coverEmoji || "📖"}
                           </span>
                           <div className="min-w-0">
@@ -644,28 +584,24 @@ export function LibraryCatalog({
                           </div>
                         </div>
                         {book.isFree ? (
-                          <span className="px-2.5 py-1 rounded-full bg-white text-emerald-800 text-xs font-extrabold shrink-0 shadow-xs">
+                          <span className="px-2.5 py-1 rounded-full bg-white text-emerald-800 text-xs font-extrabold shrink-0">
                             {isHi ? "मुफ्त" : "FREE"}
                           </span>
                         ) : isBorrowed ? (
-                          <span className="px-2.5 py-1 rounded-full bg-white text-blue-800 text-xs font-extrabold shrink-0 shadow-xs">
+                          <span className="px-2.5 py-1 rounded-full bg-white text-blue-800 text-xs font-extrabold shrink-0">
                             {isHi ? "सक्रिय" : "ACTIVE"}
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-full bg-amber-300 text-[#1e1b18] text-xs font-extrabold shrink-0 shadow-xs">
+                          <span className="px-2.5 py-1 rounded-full bg-amber-300 text-[#1e1b18] text-xs font-extrabold shrink-0">
                             ₹{book.borrowPriceInr}
                           </span>
                         )}
                       </div>
 
-                      <div className="p-5 pb-3 space-y-2">
+                      <div className="p-4 pb-2 space-y-1.5">
                         <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#5c5346]">
                           <span className="truncate">
                             {isHi ? `लेखक: ${book.author}` : `By ${book.author}`}
-                            {!book.isFree &&
-                              (isHi
-                                ? ` • ${book.borrowDays} दिन`
-                                : ` • ${book.borrowDays}d`)}
                           </span>
                           <span className="shrink-0 text-[#c2410c] font-bold">
                             {isHi
@@ -674,19 +610,19 @@ export function LibraryCatalog({
                           </span>
                         </div>
                         {book.description && (
-                          <p className="text-sm text-[#3f3831] line-clamp-2 leading-relaxed">
+                          <p className="text-sm text-[#3f3831] line-clamp-2">
                             {book.description}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="px-5 pb-5 pt-2 flex items-center gap-2">
+                    <div className="px-4 pb-4 pt-2 flex items-center gap-2">
                       {canOpen ? (
                         <>
                           <Link
                             href={`/books/${book.id}`}
-                            className="flex-1 min-h-[46px] px-3 py-2.5 rounded-xl bg-[#1e1b18] text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-black transition"
+                            className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#1e1b18] text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-black transition"
                           >
                             <BookOpen className="w-4 h-4" />
                             <span>{isHi ? "पढ़ें" : "Read"}</span>
@@ -694,7 +630,7 @@ export function LibraryCatalog({
                           {book.hasText && (
                             <Link
                               href={`/books/${book.id}?listen=1`}
-                              className="flex-1 min-h-[46px] px-3 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-800 transition"
+                              className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-800 transition"
                             >
                               <Headphones className="w-4 h-4" />
                               <span>{isHi ? "सुनो" : "Listen"}</span>
@@ -706,7 +642,7 @@ export function LibraryCatalog({
                           type="button"
                           disabled={borrowingId === book.id}
                           onClick={() => handleBorrow(book)}
-                          className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#c2410c] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#9a3412] disabled:opacity-60 cursor-pointer transition"
+                          className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#c2410c] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#9a3412] disabled:opacity-60 cursor-pointer transition"
                         >
                           <Lock className="w-4 h-4" />
                           <span>
@@ -726,7 +662,6 @@ export function LibraryCatalog({
               })}
             </div>
           ) : (
-            /* List View (inspired by Standard Ebooks & Project Gutenberg) */
             <div className="space-y-3">
               {visibleBooks.map((book) => {
                 const langMeta = getLanguageMeta(book.language);
@@ -735,7 +670,7 @@ export function LibraryCatalog({
                   (b) => b.bookId === book.id
                 );
                 const canOpen = book.isFree || isBorrowed;
-                const coverGradient =
+                const coverColor =
                   SPINE_COLORS[book.audience] || SPINE_COLORS.other;
 
                 return (
@@ -745,7 +680,7 @@ export function LibraryCatalog({
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
                       <span
-                        className={`w-12 h-14 rounded-xl ${coverGradient} text-white flex items-center justify-center text-2xl shrink-0 shadow-xs`}
+                        className={`w-12 h-14 rounded-xl ${coverColor} text-white flex items-center justify-center text-2xl shrink-0`}
                       >
                         {book.coverEmoji || "📖"}
                       </span>
@@ -760,13 +695,11 @@ export function LibraryCatalog({
                           </span>
                         </div>
                         <p className="text-xs text-[#5c5346]">
-                          {isHi ? `लेखक: ${book.author}` : `By ${book.author}`}
+                          {isHi ? `लेखक: ${book.author}` : `By ${book.author}`} •{" "}
+                          {isHi
+                            ? `${book.readCount} बार पढ़ी`
+                            : `${book.readCount} reads`}
                         </p>
-                        {book.description && (
-                          <p className="text-sm text-[#3f3831] line-clamp-1">
-                            {book.description}
-                          </p>
-                        )}
                       </div>
                     </div>
 
