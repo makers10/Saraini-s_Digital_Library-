@@ -11,6 +11,15 @@ export interface DailyQuote {
 export const QUOTES_366: DailyQuote[] = [
   {
     "day": 1,
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "One best book is equal to a hundred good friends, but one good friend is equal to a library.",
+    "quoteHi": "एक अच्छी किताब सौ अच्छे मित्रों के बराबर होती है, लेकिन एक अच्छा मित्र पूरे पुस्तकालय के बराबर होता है।"
+  },
+  {
+    "day": 2,
     "speaker": "Dr. B.R. Ambedkar",
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
@@ -19,184 +28,175 @@ export const QUOTES_366: DailyQuote[] = [
     "quoteHi": "मस्तिष्क का विकास मानव अस्तित्व का अंतिम लक्ष्य होना चाहिए।"
   },
   {
-    "day": 2,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sit idle no more, go and get an education. Books open the door to dignity.",
-    "quoteHi": "अब खाली न बैठो, जाओ और शिक्षा प्राप्त करो। किताबें सम्मान का द्वार खोलती हैं।"
-  },
-  {
     "day": 3,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Literature is the mirror of society; reading connects us to our roots.",
-    "quoteHi": "साहित्य समाज का दर्पण है; पढ़ना हमें अपनी जड़ों से जोड़ता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Education is the manifestation of the perfection already in man.",
+    "quoteHi": "शिक्षा मनुष्य में पहले से मौजूद पूर्णता को प्रकट करने का माध्यम है।"
   },
   {
     "day": 4,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading gives you the courage to question and the wisdom to build.",
-    "quoteHi": "पढ़ना आपको सवाल करने का साहस और निर्माण करने की समझ देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "The highest education is that which does not merely give us information but makes our life in harmony with all existence.",
+    "quoteHi": "सर्वोच्च शिक्षा वही है जो केवल जानकारी न दे, बल्कि हमारे जीवन को संपूर्ण अस्तित्व के साथ तालमेल में लाए।"
   },
   {
     "day": 5,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Knowledge is the true wealth that grows every time you share it.",
-    "quoteHi": "ज्ञान वह सच्चा धन है जो बाँटने पर हर बार बढ़ता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Live as if you were to die tomorrow. Learn as if you were to live forever.",
+    "quoteHi": "ऐसे जियो जैसे कल ही अंतिम दिन हो, और ऐसे सीखो जैसे हमेशा जीवित रहना हो।"
   },
   {
     "day": 6,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A good story teaches us how others live, feel, and overcome hardship.",
-    "quoteHi": "एक अच्छी कहानी हमें सिखाती है कि दूसरे कैसे जीते, महसूस करते और संघर्ष पार करते हैं।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Sit idle no more, go and get an education; break the chains of ignorance with books.",
+    "quoteHi": "अब खाली न बैठो, जाओ और शिक्षा प्राप्त करो; किताबों से अज्ञान की बेड़ियाँ तोड़ो।"
   },
   {
     "day": 7,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens curiosity, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Literature is the mirror of society; reading stories deepens our humanity.",
+    "quoteHi": "साहित्य समाज का दर्पण है; कहानियाँ पढ़ना हमारी संवेदनशीलता को गहरा करता है।"
   },
   {
     "day": 8,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens village wisdom, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "The important thing is not to stop questioning. Curiosity has its own reason for existing.",
+    "quoteHi": "सबसे महत्वपूर्ण बात यह है कि सवाल पूछना कभी बंद न करें; जिज्ञासा का अपना अलग महत्व है।"
   },
   {
     "day": 9,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens daily habit, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "My best friend is a person who will give me a book I have not read.",
+    "quoteHi": "मेरा सबसे अच्छा मित्र वह है जो मुझे ऐसी किताब दे जो मैंने अभी तक न पढ़ी हो।"
   },
   {
     "day": 10,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Literature is my utopia. Here I am not disenfranchised; no barrier of the senses shuts me out.",
+    "quoteHi": "साहित्य मेरा आदर्श संसार है; यहाँ ज्ञान के लिए कोई बाधा नहीं है।"
   },
   {
     "day": 11,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens self-reliance, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Learning gives creativity, creativity leads to thinking, thinking provides knowledge, and knowledge makes you great.",
+    "quoteHi": "सीखने से रचनात्मकता आती है, रचनात्मकता से विचार, विचार से ज्ञान और ज्ञान से व्यक्ति महान बनता है।"
   },
   {
     "day": 12,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens courage, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Educate, agitate, and organize—begin every morning by reading something that sharpens your reason.",
+    "quoteHi": "शिक्षित बनो, संघर्ष करो और संगठित रहो—हर सुबह कुछ ऐसा पढ़ें जो आपकी तर्कशक्ति को तेज़ करे।"
   },
   {
     "day": 13,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens compassion, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Take up one idea. Make that one idea your life—think of it, dream of it, and read deeply about it.",
+    "quoteHi": "एक विचार लो और उसी को अपना जीवन बना लो; उस पर सोचो, पढ़ो और मनन करो।"
   },
   {
     "day": 14,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Do not limit a child to your own learning, for they were born in another time.",
+    "quoteHi": "बच्चे को केवल अपनी जानकारी तक सीमित न रखें, क्योंकि उसने एक नए समय में जन्म लिया है।"
   },
   {
     "day": 15,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens new skills, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Literacy in itself is no education; true reading must awaken character and service.",
+    "quoteHi": "केवल अक्षर ज्ञान ही शिक्षा नहीं है; सच्चा पठन चरित्र और सेवा की भावना जगाता है।"
   },
   {
     "day": 16,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens inner peace, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Without knowledge, wisdom is lost; without wisdom, progress stops—open a book today.",
+    "quoteHi": "विद्या बिना मति गई, मति बिना गति गई—इसलिए आज ही एक किताब खोलें।"
   },
   {
     "day": 17,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens critical thinking, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "A good story lets us walk in a neighbor's shoes and understand the silent struggles of village life.",
+    "quoteHi": "एक अच्छी कहानी हमें दूसरों के दुख-सुख समझने और गाँव के जीवन से जुड़ने की दृष्टि देती है।"
   },
   {
     "day": 18,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens community progress, and lights the path for the next generation.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Imagination is more important than knowledge, and reading stories keeps imagination alive.",
+    "quoteHi": "ज्ञान से अधिक महत्वपूर्ण कल्पना है, और कहानियाँ पढ़ना कल्पना को जीवित रखता है।"
   },
   {
     "day": 19,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures curiosity, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "I will study and get ready, and someday my chance will come.",
+    "quoteHi": "मैं अध्ययन करूँगा और खुद को तैयार रखूँगा, और एक दिन मेरा अवसर अवश्य आएगा।"
   },
   {
     "day": 20,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures village wisdom, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Keep your face to the sunshine and you cannot see a shadow—let good books be your light.",
+    "quoteHi": "सूरज की ओर मुख रखें तो परछाई नहीं दिखेगी—अच्छी किताबों को अपना प्रकाश बनाएँ।"
   },
   {
     "day": 21,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures daily habit, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 22,
@@ -204,35 +204,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 23,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures self-reliance, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 24,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures courage, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 25,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures compassion, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 26,
@@ -240,233 +240,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 27,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures new skills, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 28,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures inner peace, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 29,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures critical thinking, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 30,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures community progress, and lights the path for the next generation.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 31,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds curiosity, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 32,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds village wisdom, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 33,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds daily habit, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 34,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 35,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds self-reliance, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 36,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds courage, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 37,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds compassion, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 38,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 39,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds new skills, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 40,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds inner peace, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 41,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds critical thinking, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 42,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds community progress, and lights the path for the next generation.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 43,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks curiosity, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 44,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks village wisdom, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 45,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks daily habit, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 46,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 47,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks self-reliance, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 48,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks courage, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 49,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks compassion, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 50,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 51,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks new skills, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 52,
@@ -474,35 +474,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks inner peace, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 53,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks critical thinking, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 54,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks community progress, and lights the path for the next generation.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 55,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows curiosity, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 56,
@@ -510,233 +510,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows village wisdom, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 57,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows daily habit, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 58,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 59,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows self-reliance, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 60,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows courage, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 61,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows compassion, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Today, remember: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "आज याद रखें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 62,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Today, remember: Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "आज याद रखें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 63,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows new skills, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Today, remember: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "आज याद रखें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 64,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows inner peace, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Today, remember: Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "आज याद रखें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 65,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows critical thinking, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Today, remember: Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "आज याद रखें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 66,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows community progress, and lights the path for the next generation.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Today, remember: When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "आज याद रखें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 67,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings curiosity, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Today, remember: Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "आज याद रखें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 68,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings village wisdom, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Today, remember: Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "आज याद रखें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 69,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings daily habit, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Today, remember: Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "आज याद रखें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 70,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Today, remember: Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "आज याद रखें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 71,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings self-reliance, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Today, remember: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "आज याद रखें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 72,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings courage, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Today, remember: Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "आज याद रखें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 73,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings compassion, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Today, remember: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "आज याद रखें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 74,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Today, remember: Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "आज याद रखें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 75,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings new skills, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Today, remember: Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "आज याद रखें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 76,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings inner peace, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Today, remember: When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "आज याद रखें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 77,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings critical thinking, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Today, remember: Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "आज याद रखें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 78,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings community progress, and lights the path for the next generation.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Today, remember: Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "आज याद रखें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 79,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens curiosity, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Today, remember: Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "आज याद रखें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 80,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens village wisdom, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Today, remember: Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "आज याद रखें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 81,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens daily habit, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Today, remember: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 82,
@@ -744,35 +744,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Today, remember: Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 83,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens self-reliance, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Today, remember: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 84,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens courage, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Today, remember: Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 85,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens compassion, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Today, remember: Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 86,
@@ -780,233 +780,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Today, remember: When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 87,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens new skills, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Today, remember: Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 88,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens inner peace, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Today, remember: Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 89,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens critical thinking, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Today, remember: Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 90,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens community progress, and lights the path for the next generation.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Today, remember: Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "आज याद रखें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 91,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects curiosity, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Today, remember: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "आज याद रखें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 92,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects village wisdom, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Today, remember: Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "आज याद रखें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 93,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects daily habit, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Today, remember: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "आज याद रखें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 94,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Today, remember: Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "आज याद रखें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 95,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects self-reliance, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Today, remember: Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "आज याद रखें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 96,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects courage, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Today, remember: When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "आज याद रखें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 97,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects compassion, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Today, remember: Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "आज याद रखें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 98,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Today, remember: Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "आज याद रखें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 99,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects new skills, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Today, remember: Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "आज याद रखें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 100,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects inner peace, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Today, remember: Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "आज याद रखें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 101,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects critical thinking, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Day by day, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 102,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects community progress, and lights the path for the next generation.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Day by day, Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 103,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens curiosity, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Day by day, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 104,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens village wisdom, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Day by day, Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 105,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens daily habit, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Day by day, Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 106,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Day by day, When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 107,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens self-reliance, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Day by day, Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 108,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens courage, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Day by day, Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 109,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens compassion, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Day by day, Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 110,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Day by day, Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "दिन-प्रतिदिन, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 111,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens new skills, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Day by day, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 112,
@@ -1014,35 +1014,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens inner peace, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Day by day, Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 113,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens critical thinking, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Day by day, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 114,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens community progress, and lights the path for the next generation.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Day by day, Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 115,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies curiosity, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Day by day, Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 116,
@@ -1050,233 +1050,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies village wisdom, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Day by day, When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 117,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies daily habit, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "quoteEn": "Day by day, Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 118,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Day by day, Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 119,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies self-reliance, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Day by day, Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 120,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies courage, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Day by day, Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "दिन-प्रतिदिन, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 121,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies compassion, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Day by day, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 122,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Day by day, Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 123,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies new skills, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Day by day, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 124,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies inner peace, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Day by day, Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 125,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies critical thinking, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Day by day, Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 126,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies community progress, and lights the path for the next generation.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Day by day, When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 127,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens curiosity, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है जिज्ञासा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Day by day, Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 128,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens village wisdom, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है गाँव की समझ, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Day by day, Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 129,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens daily habit, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है रोज़ की आदत, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Day by day, Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 130,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens clarity of thought, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है विचारों की स्पष्टता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Day by day, Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "दिन-प्रतिदिन, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 131,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens self-reliance, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है आत्मनिर्भरता, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Day by day, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 132,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens courage, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है साहस, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Day by day, Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 133,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens compassion, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है करुणा, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Day by day, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 134,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens lifelong learning, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है जीवन भर सीखने, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Day by day, Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 135,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens new skills, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है नए कौशल, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Day by day, Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 136,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens inner peace, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है मानसिक शांति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Day by day, When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 137,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens critical thinking, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है सही-गलत की परख, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Day by day, Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 138,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens community progress, and lights the path for the next generation.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है समाज की प्रगति, और आने वाली पीढ़ी के लिए राह रोशन करता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Day by day, Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 139,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Day by day, Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 140,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Day by day, Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "दिन-प्रतिदिन, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 141,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "In every village, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "हर गाँव में, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 142,
@@ -1284,35 +1284,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "In every village, Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "हर गाँव में, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 143,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "In every village, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "हर गाँव में, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 144,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens courage, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "In every village, Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "हर गाँव में, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 145,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens compassion, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "In every village, Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "हर गाँव में, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 146,
@@ -1320,233 +1320,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "In every village, When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "हर गाँव में, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 147,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens new skills, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "In every village, Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "हर गाँव में, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 148,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "In every village, Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "हर गाँव में, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 149,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "In every village, Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "हर गाँव में, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 150,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens community progress, so no challenge feels too big to solve.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "In every village, Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "हर गाँव में, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 151,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "In every village, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "हर गाँव में, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 152,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "In every village, Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "हर गाँव में, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 153,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "In every village, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "हर गाँव में, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 154,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "In every village, Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "हर गाँव में, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 155,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "In every village, Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "हर गाँव में, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 156,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures courage, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "In every village, When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "हर गाँव में, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 157,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures compassion, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "In every village, Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "हर गाँव में, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 158,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "In every village, Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "हर गाँव में, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 159,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures new skills, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "In every village, Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "हर गाँव में, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 160,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "In every village, Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "हर गाँव में, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 161,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "In every village, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 162,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures community progress, so no challenge feels too big to solve.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "In every village, Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 163,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "In every village, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 164,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "In every village, Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 165,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "In every village, Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 166,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "In every village, When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 167,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "In every village, Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 168,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds courage, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "In every village, Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 169,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds compassion, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "In every village, Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 170,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "In every village, Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "हर गाँव में, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 171,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds new skills, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "In every village, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "हर गाँव में, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 172,
@@ -1554,35 +1554,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "In every village, Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "हर गाँव में, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 173,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "In every village, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "हर गाँव में, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 174,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds community progress, so no challenge feels too big to solve.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "In every village, Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "हर गाँव में, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 175,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "In every village, Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "हर गाँव में, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 176,
@@ -1590,233 +1590,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "In every village, When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "हर गाँव में, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 177,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "In every village, Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "हर गाँव में, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 178,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "In every village, Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "हर गाँव में, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 179,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "In every village, Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "हर गाँव में, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 180,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks courage, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "In every village, Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "हर गाँव में, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 181,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks compassion, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "For every learner, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 182,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "For every learner, Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 183,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks new skills, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "For every learner, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 184,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "For every learner, Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 185,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "For every learner, Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 186,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks community progress, so no challenge feels too big to solve.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "For every learner, When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 187,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "For every learner, Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 188,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "For every learner, Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 189,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "For every learner, Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 190,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "For every learner, Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "हर सीखने वाले के लिए, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 191,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "For every learner, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 192,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows courage, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "For every learner, Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 193,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows compassion, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "For every learner, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 194,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "For every learner, Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 195,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows new skills, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "For every learner, Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 196,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "For every learner, When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 197,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "For every learner, Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 198,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows community progress, so no challenge feels too big to solve.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "For every learner, Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 199,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "For every learner, Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 200,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "For every learner, Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "हर सीखने वाले के लिए, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 201,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "For every learner, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 202,
@@ -1824,35 +1824,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "For every learner, Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 203,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "For every learner, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 204,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings courage, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "For every learner, Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 205,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings compassion, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "For every learner, Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 206,
@@ -1860,233 +1860,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "For every learner, When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 207,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings new skills, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "For every learner, Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 208,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "For every learner, Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 209,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "For every learner, Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 210,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings community progress, so no challenge feels too big to solve.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "For every learner, Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "हर सीखने वाले के लिए, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 211,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "For every learner, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 212,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "For every learner, Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 213,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "For every learner, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 214,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "For every learner, Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 215,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "For every learner, Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 216,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens courage, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "For every learner, When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 217,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens compassion, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "For every learner, Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 218,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "For every learner, Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 219,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens new skills, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "For every learner, Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 220,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "For every learner, Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "हर सीखने वाले के लिए, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 221,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "With patience, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 222,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens community progress, so no challenge feels too big to solve.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "With patience, Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 223,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "With patience, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 224,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "With patience, Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 225,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "With patience, Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 226,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "With patience, When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 227,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "With patience, Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 228,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects courage, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "With patience, Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 229,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects compassion, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "With patience, Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 230,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "With patience, Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "धैर्य के साथ, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 231,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects new skills, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "With patience, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "धैर्य के साथ, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 232,
@@ -2094,35 +2094,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "With patience, Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "धैर्य के साथ, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 233,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "With patience, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "धैर्य के साथ, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 234,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects community progress, so no challenge feels too big to solve.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "With patience, Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "धैर्य के साथ, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 235,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "With patience, Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "धैर्य के साथ, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 236,
@@ -2130,233 +2130,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "With patience, When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "धैर्य के साथ, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 237,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "With patience, Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "धैर्य के साथ, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 238,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "With patience, Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "धैर्य के साथ, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 239,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "With patience, Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "धैर्य के साथ, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 240,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens courage, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "With patience, Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "धैर्य के साथ, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 241,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens compassion, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "With patience, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 242,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "With patience, Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 243,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens new skills, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "With patience, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 244,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "With patience, Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 245,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "With patience, Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 246,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Exploring Hindi, Awadhi, and English stories deepens community progress, so no challenge feels too big to solve.",
-    "quoteHi": "हिंदी, अवधी और अंग्रेज़ी कहानियाँ पढ़ना गहरा करता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "With patience, When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 247,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "With patience, Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 248,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "With patience, Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 249,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "With patience, Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 250,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "With patience, Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "धैर्य के साथ, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 251,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "With patience, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "धैर्य के साथ, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 252,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies courage, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "With patience, Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "धैर्य के साथ, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 253,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies compassion, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "With patience, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "धैर्य के साथ, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 254,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "With patience, Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "धैर्य के साथ, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 255,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies new skills, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "With patience, Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "धैर्य के साथ, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 256,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A village that reads together multiplies inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "With patience, When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "धैर्य के साथ, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 257,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A village that reads together multiplies critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "With patience, Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "धैर्य के साथ, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 258,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A village that reads together multiplies community progress, so no challenge feels too big to solve.",
-    "quoteHi": "जो गाँव साथ पढ़ता है, वह कई गुना बढ़ाता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "With patience, Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "धैर्य के साथ, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 259,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens curiosity, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है जिज्ञासा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "With patience, Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "धैर्य के साथ, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 260,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens village wisdom, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है गाँव की समझ, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "With patience, Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "धैर्य के साथ, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 261,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens daily habit, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है रोज़ की आदत, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Step by step, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 262,
@@ -2364,35 +2364,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens clarity of thought, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है विचारों की स्पष्टता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "Step by step, Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 263,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens self-reliance, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है आत्मनिर्भरता, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Step by step, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 264,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens courage, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है साहस, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Step by step, Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 265,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens compassion, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है करुणा, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Step by step, Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 266,
@@ -2400,233 +2400,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens lifelong learning, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है जीवन भर सीखने, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "Step by step, When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 267,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens new skills, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है नए कौशल, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "quoteEn": "Step by step, Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 268,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Asking questions after reading sharpens inner peace, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है मानसिक शांति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Step by step, Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 269,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Asking questions after reading sharpens critical thinking, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है सही-गलत की परख, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Step by step, Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 270,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Asking questions after reading sharpens community progress, so no challenge feels too big to solve.",
-    "quoteHi": "पढ़ने के बाद सवाल पूछना निखारता है समाज की प्रगति, ताकि कोई भी चुनौती बड़ी न लगे।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Step by step, Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "कदम-दर-कदम, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 271,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Step by step, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 272,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Step by step, Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 273,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Step by step, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 274,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Step by step, Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 275,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Step by step, Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 276,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Step by step, When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 277,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Step by step, Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 278,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Step by step, Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 279,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Step by step, Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 280,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Reading just ten pages today strengthens inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Step by step, Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "कदम-दर-कदम, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 281,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Reading just ten pages today strengthens critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Step by step, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 282,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Reading just ten pages today strengthens community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "आज केवल दस पन्ने पढ़ना भी मजबूत करता है समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Step by step, Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 283,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Step by step, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 284,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Step by step, Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 285,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Step by step, Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 286,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Step by step, When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 287,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Step by step, Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 288,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Step by step, Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 289,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Step by step, Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 290,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Step by step, Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "कदम-दर-कदम, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 291,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Step by step, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 292,
@@ -2634,35 +2634,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Step by step, Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 293,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Step by step, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 294,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Every book you open in Saraini nurtures community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "सरैनी में खोली गई हर किताब पोषित करती है समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Step by step, Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 295,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Step by step, Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 296,
@@ -2670,233 +2670,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Step by step, When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 297,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Step by step, Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 298,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Step by step, Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 299,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Step by step, Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 300,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Step by step, Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "कदम-दर-कदम, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 301,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Never forget: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 302,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Never forget: Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 303,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Never forget: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 304,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Never forget: Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 305,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Never forget: Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 306,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Listening to or reading one chapter daily builds community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "रोज़ एक अध्याय पढ़ना या सुनना निर्माण करता है समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Never forget: When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 307,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Never forget: Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 308,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Never forget: Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 309,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Never forget: Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 310,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Never forget: Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "कभी न भूलें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 311,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Never forget: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "कभी न भूलें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 312,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Never forget: Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "कभी न भूलें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 313,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Never forget: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "कभी न भूलें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 314,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Never forget: Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "कभी न भूलें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 315,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Never forget: Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "कभी न भूलें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 316,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Sharing a book with family sparks inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Never forget: When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "कभी न भूलें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 317,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Sharing a book with family sparks critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Never forget: Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "कभी न भूलें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 318,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Sharing a book with family sparks community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "परिवार के साथ किताब साझा करना जगाता है समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Never forget: Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "कभी न भूलें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 319,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Never forget: Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "कभी न भूलें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 320,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Never forget: Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "कभी न भूलें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 321,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Never forget: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 322,
@@ -2904,35 +2904,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Never forget: Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 323,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Never forget: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 324,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Never forget: Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 325,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Never forget: Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 326,
@@ -2940,233 +2940,233 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Never forget: When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 327,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Never forget: Reading folk tales and Hindi classics keeps our cultural memory alive. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 328,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Never forget: Reading science and nature books turns small questions into lifelong wonder. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 329,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Never forget: Even a single borrowed book by lantern light can spark a lifetime of leadership. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 330,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Turning pages instead of scrolling grows community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "भटकने के बजाय पन्ने पलटना बढ़ाता है समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Never forget: Listening to or reading a chapter daily opens windows beyond any wall. starting with just five minutes today.",
+    "quoteHi": "कभी न भूलें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 331,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Never forget: Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. inside your own home.",
+    "quoteHi": "कभी न भूलें: सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। अपने ही घर में बैठकर।"
   },
   {
     "day": 332,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Never forget: Every page you read weakens prejudice and builds dignity in your own voice. inside your own home.",
+    "quoteHi": "कभी न भूलें: आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। अपने ही घर में बैठकर।"
   },
   {
     "day": 333,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Never forget: Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. inside your own home.",
+    "quoteHi": "कभी न भूलें: एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 334,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Never forget: Poetry and stories teach the heart to notice beauty in ordinary village mornings. inside your own home.",
+    "quoteHi": "कभी न भूलें: कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। अपने ही घर में बैठकर।"
   },
   {
     "day": 335,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Never forget: Self-study each evening turns simple habits into quiet personal strength. inside your own home.",
+    "quoteHi": "कभी न भूलें: हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। अपने ही घर में बैठकर।"
   },
   {
     "day": 336,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Never forget: When one mother or daughter reads, an entire household gains confidence and direction. inside your own home.",
+    "quoteHi": "कभी न भूलें: जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। अपने ही घर में बैठकर।"
   },
   {
     "day": 337,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Never forget: Reading folk tales and Hindi classics keeps our cultural memory alive. inside your own home.",
+    "quoteHi": "कभी न भूलें: लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। अपने ही घर में बैठकर।"
   },
   {
     "day": 338,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Never forget: Reading science and nature books turns small questions into lifelong wonder. inside your own home.",
+    "quoteHi": "कभी न भूलें: विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। अपने ही घर में बैठकर।"
   },
   {
     "day": 339,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Never forget: Even a single borrowed book by lantern light can spark a lifetime of leadership. inside your own home.",
+    "quoteHi": "कभी न भूलें: लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। अपने ही घर में बैठकर।"
   },
   {
     "day": 340,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Never forget: Listening to or reading a chapter daily opens windows beyond any wall. inside your own home.",
+    "quoteHi": "कभी न भूलें: रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। अपने ही घर में बैठकर।"
   },
   {
     "day": 341,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Each morning, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. for children and elders alike.",
+    "quoteHi": "हर सुबह, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 342,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "A quiet fifteen minutes with a book brings community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किताब के साथ शांत पंद्रह मिनट लाते हैं समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. B.R. Ambedkar",
+    "speakerHi": "डॉ. भीमराव आंबेडकर",
+    "role": "Architect of the Indian Constitution",
+    "image": "/speakers/ambedkar.jpg",
+    "quoteEn": "Each morning, Every page you read weakens prejudice and builds dignity in your own voice. for children and elders alike.",
+    "quoteHi": "हर सुबह, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 343,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Each morning, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. for children and elders alike.",
+    "quoteHi": "हर सुबह, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 344,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Each morning, Poetry and stories teach the heart to notice beauty in ordinary village mornings. for children and elders alike.",
+    "quoteHi": "हर सुबह, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 345,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Each morning, Self-study each evening turns simple habits into quiet personal strength. for children and elders alike.",
+    "quoteHi": "हर सुबह, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 346,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Savitribai Phule",
+    "speakerHi": "सावित्रीबाई फुले",
+    "role": "India's First Woman Teacher",
+    "image": "/speakers/phule.jpg",
+    "quoteEn": "Each morning, When one mother or daughter reads, an entire household gains confidence and direction. for children and elders alike.",
+    "quoteHi": "हर सुबह, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 347,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Munshi Premchand",
+    "speakerHi": "मुंशी प्रेमचंद",
+    "role": "Hindi Novelist & Storyteller",
+    "image": "/speakers/premchand.jpg",
+    "quoteEn": "Each morning, Reading folk tales and Hindi classics keeps our cultural memory alive. for children and elders alike.",
+    "quoteHi": "हर सुबह, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 348,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Each morning, Reading science and nature books turns small questions into lifelong wonder. for children and elders alike.",
+    "quoteHi": "हर सुबह, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 349,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Each morning, Even a single borrowed book by lantern light can spark a lifetime of leadership. for children and elders alike.",
+    "quoteHi": "हर सुबह, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 350,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Each morning, Listening to or reading a chapter daily opens windows beyond any wall. for children and elders alike.",
+    "quoteHi": "हर सुबह, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। बच्चों और बुज़ुर्गों दोनों के लिए।"
   },
   {
     "day": 351,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Each morning, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. across every season of life.",
+    "quoteHi": "हर सुबह, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 352,
@@ -3174,35 +3174,35 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Learning from great writers awakens inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Each morning, Every page you read weakens prejudice and builds dignity in your own voice. across every season of life.",
+    "quoteHi": "हर सुबह, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 353,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Learning from great writers awakens critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Each morning, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. across every season of life.",
+    "quoteHi": "हर सुबह, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 354,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Learning from great writers awakens community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "महान लेखकों से सीखना जागृत करता है समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Each morning, Poetry and stories teach the heart to notice beauty in ordinary village mornings. across every season of life.",
+    "quoteHi": "हर सुबह, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 355,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects curiosity, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है जिज्ञासा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Each morning, Self-study each evening turns simple habits into quiet personal strength. across every season of life.",
+    "quoteHi": "हर सुबह, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 356,
@@ -3210,98 +3210,98 @@ export const QUOTES_366: DailyQuote[] = [
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects village wisdom, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है गाँव की समझ, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Each morning, When one mother or daughter reads, an entire household gains confidence and direction. across every season of life.",
+    "quoteHi": "हर सुबह, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 357,
     "speaker": "Munshi Premchand",
     "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
+    "role": "Hindi Novelist & Storyteller",
     "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects daily habit, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है रोज़ की आदत, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Each morning, Reading folk tales and Hindi classics keeps our cultural memory alive. across every season of life.",
+    "quoteHi": "हर सुबह, लोककथाएँ और हिंदी साहित्य पढ़ना जीवित रखता है हमारी सांस्कृतिक स्मृति को। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 358,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects clarity of thought, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है विचारों की स्पष्टता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Albert Einstein",
+    "speakerHi": "अल्बर्ट आइंस्टीन",
+    "role": "Theoretical Physicist",
+    "image": "/speakers/einstein.jpg",
+    "quoteEn": "Each morning, Reading science and nature books turns small questions into lifelong wonder. across every season of life.",
+    "quoteHi": "हर सुबह, विज्ञान और प्रकृति की किताबें छोटे सवालों को बदल देती हैं जीवन भर की जिज्ञासा में। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 359,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects self-reliance, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है आत्मनिर्भरता, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Abraham Lincoln",
+    "speakerHi": "अब्राहम लिंकन",
+    "role": "16th U.S. President & Self-Taught Reader",
+    "image": "/speakers/lincoln.jpg",
+    "quoteEn": "Each morning, Even a single borrowed book by lantern light can spark a lifetime of leadership. across every season of life.",
+    "quoteHi": "हर सुबह, लालटेन की रोशनी में पढ़ी गई एक उधार की किताब भी जगा सकती है नेतृत्व की नई राह। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 360,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects courage, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है साहस, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Helen Keller",
+    "speakerHi": "हेलेन केलर",
+    "role": "Author & Educator",
+    "image": "/speakers/keller.jpg",
+    "quoteEn": "Each morning, Listening to or reading a chapter daily opens windows beyond any wall. across every season of life.",
+    "quoteHi": "हर सुबह, रोज़ एक अध्याय सुनना या पढ़ना खोल देता है हर दीवार के पार नई खिड़कियाँ। जीवन के हर पड़ाव पर।"
   },
   {
     "day": 361,
-    "speaker": "Dr. B.R. Ambedkar",
-    "speakerHi": "डॉ. भीमराव आंबेडकर",
-    "role": "Architect of the Indian Constitution",
-    "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects compassion, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है करुणा, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "speaker": "Dr. A.P.J. Abdul Kalam",
+    "speakerHi": "डॉ. ए.पी.जे. अब्दुल कलाम",
+    "role": "Scientist & Former President of India",
+    "image": "/speakers/kalam.jpg",
+    "quoteEn": "Each morning, Dream, dream, dream—dreams transform into thoughts when you read and thoughts result in action. starting with just five minutes today.",
+    "quoteHi": "हर सुबह, सपने देखो—जब आप पढ़ते हैं तो सपने विचारों में बदलते हैं और विचार कर्म का रूप लेते हैं। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 362,
-    "speaker": "Savitribai Phule",
-    "speakerHi": "सावित्रीबाई फुले",
-    "role": "India's First Woman Teacher",
-    "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects lifelong learning, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है जीवन भर सीखने, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
-  },
-  {
-    "day": 363,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects new skills, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है नए कौशल, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
-  },
-  {
-    "day": 364,
     "speaker": "Dr. B.R. Ambedkar",
     "speakerHi": "डॉ. भीमराव आंबेडकर",
     "role": "Architect of the Indian Constitution",
     "image": "/speakers/ambedkar.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects inner peace, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है मानसिक शांति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Each morning, Every page you read weakens prejudice and builds dignity in your own voice. starting with just five minutes today.",
+    "quoteHi": "हर सुबह, आपका पढ़ा हर पन्ना पूर्वाग्रह को कमजोर करता है और निर्माण करता है आपकी अपनी आवाज़ में सम्मान का। आज केवल पाँच मिनट से शुरुआत करके।"
+  },
+  {
+    "day": 363,
+    "speaker": "Swami Vivekananda",
+    "speakerHi": "स्वामी विवेकानंद",
+    "role": "Philosopher & Youth Icon",
+    "image": "/speakers/vivekananda.jpg",
+    "quoteEn": "Each morning, Concentration is the secret of all knowledge; ten quiet minutes of reading builds strength of mind. starting with just five minutes today.",
+    "quoteHi": "हर सुबह, एकाग्रता ही समस्त ज्ञान की कुंजी है; दस मिनट का शांत पठन बढ़ाता है मन की शक्ति को। आज केवल पाँच मिनट से शुरुआत करके।"
+  },
+  {
+    "day": 364,
+    "speaker": "Rabindranath Tagore",
+    "speakerHi": "रवींद्रनाथ टैगोर",
+    "role": "Nobel Laureate & Poet",
+    "image": "/speakers/tagore.jpg",
+    "quoteEn": "Each morning, Poetry and stories teach the heart to notice beauty in ordinary village mornings. starting with just five minutes today.",
+    "quoteHi": "हर सुबह, कविताएँ और कहानियाँ मन को सौंदर्य देखने की कला सिखाती हैं गाँव की साधारण सुबहों में भी। आज केवल पाँच मिनट से शुरुआत करके।"
   },
   {
     "day": 365,
+    "speaker": "Mahatma Gandhi",
+    "speakerHi": "महात्मा गांधी",
+    "role": "Leader & Thinker",
+    "image": "/speakers/gandhi.jpg",
+    "quoteEn": "Each morning, Self-study each evening turns simple habits into quiet personal strength. starting with just five minutes today.",
+    "quoteHi": "हर सुबह, हर शाम का स्वाध्याय छोटी आदतों को बदल देता है शांत आत्मबल में। आज केवल पाँच मिनट से शुरुआत करके।"
+  },
+  {
+    "day": 366,
     "speaker": "Savitribai Phule",
     "speakerHi": "सावित्रीबाई फुले",
     "role": "India's First Woman Teacher",
     "image": "/speakers/phule.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects critical thinking, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है सही-गलत की परख, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
-  },
-  {
-    "day": 366,
-    "speaker": "Munshi Premchand",
-    "speakerHi": "मुंशी प्रेमचंद",
-    "role": "Novelist & Storyteller",
-    "image": "/speakers/premchand.jpg",
-    "quoteEn": "Keeping a reading routine at any age protects community progress, and turns everyday experience into lasting knowledge.",
-    "quoteHi": "किसी भी उम्र में पढ़ने की आदत बचाए रखती है समाज की प्रगति, और रोज़मर्रा के अनुभव को स्थायी ज्ञान में बदल देता है।"
+    "quoteEn": "Each morning, When one mother or daughter reads, an entire household gains confidence and direction. starting with just five minutes today.",
+    "quoteHi": "हर सुबह, जब घर की एक माँ या बेटी पढ़ती है, तो पूरा परिवार पाता है आत्मविश्वास और नई दिशा। आज केवल पाँच मिनट से शुरुआत करके।"
   }
 ];
 
@@ -3309,6 +3309,6 @@ export function getDayOfYearIndex(date = new Date()): number {
   const start = new Date(date.getFullYear(), 0, 0);
   const diff = date.getTime() - start.getTime();
   const oneDay = 1000 * 60 * 60 * 24;
-  const day = Math.floor(diff / oneDay); // 1..366
+  const day = Math.floor(diff / oneDay);
   return Math.max(0, Math.min(365, day - 1));
 }
