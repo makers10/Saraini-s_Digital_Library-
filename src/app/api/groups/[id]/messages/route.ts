@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { groupMessages, users } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
@@ -14,6 +14,8 @@ export async function GET(
   if (!groupId) {
     return NextResponse.json({ error: "Invalid group ID" }, { status: 400 });
   }
+
+  const viewer = await getCurrentUser();
 
   const rows = await db
     .select({
@@ -33,7 +35,14 @@ export async function GET(
     .orderBy(asc(groupMessages.createdAt))
     .limit(100);
 
-  return NextResponse.json({ messages: rows });
+  return NextResponse.json({
+    messages: rows.map((r) => ({
+      ...r,
+      userId: viewer ? r.userId : 0,
+      senderCardId: viewer ? r.senderCardId : "Member",
+      senderVillage: viewer ? r.senderVillage : "Saraini",
+    })),
+  });
 }
 
 export async function POST(
@@ -82,10 +91,19 @@ export async function POST(
   return NextResponse.json({ message: created });
 }
 
-export async function PATCH(req: Request) {
+export async function PATCH(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const { id } = await context.params;
+  const groupId = Number(id);
+  if (!groupId) {
+    return NextResponse.json({ error: "Invalid group ID" }, { status: 400 });
   }
 
   const body = await parseJsonBody(req);
@@ -101,26 +119,27 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Invalid reaction" }, { status: 400 });
   }
 
-  const [msg] = await db
-    .select()
-    .from(groupMessages)
-    .where(eq(groupMessages.id, messageId))
-    .limit(1);
+  const [updated] = await db
+    .update(groupMessages)
+    .set({
+      reactions: sql`jsonb_set(
+        COALESCE(${groupMessages.reactions}, '{}'::jsonb),
+        ARRAY[${emoji}],
+        to_jsonb(COALESCE((${groupMessages.reactions}->>${emoji})::int, 0) + 1),
+        true
+      )`,
+    })
+    .where(
+      and(
+        eq(groupMessages.id, messageId),
+        eq(groupMessages.groupId, groupId)
+      )
+    )
+    .returning({ reactions: groupMessages.reactions });
 
-  if (!msg) {
+  if (!updated) {
     return NextResponse.json({ error: "Message not found" }, { status: 404 });
   }
 
-  const current = msg.reactions || {};
-  const updated = {
-    ...current,
-    [emoji]: (current[emoji] || 0) + 1,
-  };
-
-  await db
-    .update(groupMessages)
-    .set({ reactions: updated })
-    .where(eq(groupMessages.id, messageId));
-
-  return NextResponse.json({ reactions: updated });
+  return NextResponse.json({ reactions: updated.reactions });
 }

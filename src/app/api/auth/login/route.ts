@@ -4,6 +4,10 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { createUserSession, normalizePhone, verifyPin } from "@/lib/auth";
 import { parseJsonBody } from "@/lib/http";
+import { logEvent, maskPhone } from "@/lib/logger";
+import { checkRateLimit, getClientIp, resetRateLimit } from "@/lib/rateLimit";
+
+const WINDOW_15_MIN = 15 * 60 * 1000;
 
 export async function POST(req: Request) {
   try {
@@ -14,9 +18,22 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+    const ip = getClientIp(req);
     const action = body.action as string | undefined;
 
     if (action === "lookup") {
+      const lookupLimit = checkRateLimit(`lookup:${ip}`, 10, WINDOW_15_MIN);
+      if (!lookupLimit.allowed) {
+        return NextResponse.json(
+          {
+            error:
+              "Too many lookup requests. Please wait a few minutes / कृपया थोड़ी देर बाद प्रयास करें।",
+          },
+          { status: 429 }
+        );
+      }
+
       const phone = normalizePhone(String(body.phone || ""));
       if (phone.length !== 10) {
         return NextResponse.json(
@@ -61,6 +78,23 @@ export async function POST(req: Request) {
       );
     }
 
+    const rateKey = `pin:${ip}:${cardId || phone || "unknown"}`;
+    const pinLimit = checkRateLimit(rateKey, 5, WINDOW_15_MIN);
+    if (!pinLimit.allowed) {
+      logEvent("warn", "auth.pin_rate_limited", {
+        ip,
+        cardId: cardId || undefined,
+        phone: phone ? maskPhone(phone) : undefined,
+      });
+      return NextResponse.json(
+        {
+          error:
+            "Too many wrong PIN attempts. Please wait 15 minutes / बहुत अधिक गलत पिन प्रयास। कृपया 15 मिनट बाद प्रयास करें।",
+        },
+        { status: 429 }
+      );
+    }
+
     let user;
     if (cardId) {
       const [found] = await db
@@ -87,6 +121,10 @@ export async function POST(req: Request) {
     }
 
     if (!user || !verifyPin(pin, user.pinHash)) {
+      logEvent("warn", "auth.login_failed", {
+        ip,
+        cardId: cardId || undefined,
+      });
       return NextResponse.json(
         {
           error:
@@ -96,7 +134,12 @@ export async function POST(req: Request) {
       );
     }
 
+    resetRateLimit(rateKey);
     await createUserSession(user.id, user.cardId);
+    logEvent("info", "auth.login_success", {
+      userId: user.id,
+      cardId: user.cardId,
+    });
 
     return NextResponse.json({
       user: {
@@ -110,7 +153,9 @@ export async function POST(req: Request) {
       },
     });
   } catch (err) {
-    console.error("Login error:", err);
+    logEvent("error", "auth.login_error", {
+      message: err instanceof Error ? err.message : "unknown",
+    });
     return NextResponse.json(
       { error: "Login failed. Please try again." },
       { status: 500 }

@@ -2,28 +2,68 @@
 
 import { useEffect, useState } from "react";
 import { Calendar, ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { QUOTES_366, getDayOfYearIndex } from "@/data/quotes366";
+import type { DailyQuote } from "@/data/quotes366";
 import { useUiLang } from "@/components/LanguageContext";
+
+const INITIAL_QUOTE: DailyQuote = {
+  day: 1,
+  speaker: "Dr. A.P.J. Abdul Kalam",
+  speakerHi: "डॉ. ए.पी.जे. अब्दुल कलाम",
+  role: "Scientist & Former President of India",
+  image: "/speakers/kalam.jpg",
+  quoteEn:
+    "One best book is equal to a hundred good friends, but one good friend is equal to a library.",
+  quoteHi:
+    "एक अच्छी किताब सौ अच्छे मित्रों के बराबर होती है, लेकिन एक अच्छा मित्र पूरे पुस्तकालय के बराबर होता है।",
+};
 
 export function QuoteBanner() {
   const { uiLang } = useUiLang();
-  const [todayIndex, setTodayIndex] = useState(0);
-  const [index, setIndex] = useState(0);
+  const [todayDay, setTodayDay] = useState(1);
+  const [totalDays, setTotalDays] = useState(366);
+  const [current, setCurrent] = useState<DailyQuote>(INITIAL_QUOTE);
+
+  const loadDay = async (day?: number) => {
+    const url = day ? `/api/quotes?day=${day}` : "/api/quotes";
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (data?.quote) {
+      setCurrent(data.quote);
+      if (data.total) setTotalDays(data.total);
+      return data.quote as DailyQuote;
+    }
+    return null;
+  };
 
   useEffect(() => {
-    Promise.resolve().then(() => {
-      const idx = getDayOfYearIndex(new Date());
-      setTodayIndex(idx);
-      setIndex(idx);
-    });
+    let cancelled = false;
+    fetch("/api/quotes")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.quote) {
+          setCurrent(data.quote);
+          setTodayDay(data.quote.day);
+          if (data.total) setTotalDays(data.total);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const current = QUOTES_366[index] ?? QUOTES_366[0];
   const isHi = uiLang === "hi";
 
-  const prev = () =>
-    setIndex((i) => (i - 1 + QUOTES_366.length) % QUOTES_366.length);
-  const next = () => setIndex((i) => (i + 1) % QUOTES_366.length);
+  const prev = () => {
+    const target = current.day <= 1 ? totalDays : current.day - 1;
+    loadDay(target).catch(() => {});
+  };
+
+  const next = () => {
+    const target = current.day >= totalDays ? 1 : current.day + 1;
+    loadDay(target).catch(() => {});
+  };
 
   return (
     <section
@@ -47,7 +87,9 @@ export function QuoteBanner() {
           />
           <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
             <Calendar className="w-3 h-3" />
-            {isHi ? `दिन ${current.day} / 366` : `Day ${current.day} / 366`}
+            {isHi
+              ? `दिन ${current.day} / ${totalDays}`
+              : `Day ${current.day} / ${totalDays}`}
           </span>
         </div>
 
@@ -64,15 +106,17 @@ export function QuoteBanner() {
           </p>
 
           <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-between gap-3">
-            <span className="text-xs text-amber-200/80 hidden sm:inline">
-              {isHi ? "— आज का पठन विचार" : `— ${current.role}`}
+            <span className="text-xs text-amber-200/90 hidden sm:inline">
+              {isHi
+                ? "— आज का पठन विचार (प्रेरणा)"
+                : `— Daily Reading Reflection (${current.role})`}
             </span>
 
             <div className="flex items-center gap-2">
-              {index !== todayIndex && (
+              {current.day !== todayDay && (
                 <button
                   type="button"
-                  onClick={() => setIndex(todayIndex)}
+                  onClick={() => loadDay(todayDay).catch(() => {})}
                   className="px-3 py-1.5 rounded-xl bg-amber-300/20 hover:bg-amber-300/30 text-amber-200 text-xs font-bold cursor-pointer"
                 >
                   {isHi ? "आज" : "Today"}

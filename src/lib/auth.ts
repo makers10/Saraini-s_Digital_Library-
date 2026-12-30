@@ -81,19 +81,18 @@ export async function getCurrentUser() {
     const userId = Number(payload.userId);
     if (!userId) return null;
 
-    const [user] = await db
-      .select()
+    const [row] = await db
+      .select({
+        user: users,
+        walletBalanceInr: phoneWallets.balanceInr,
+      })
       .from(users)
+      .leftJoin(phoneWallets, eq(users.phone, phoneWallets.phone))
       .where(eq(users.id, userId))
       .limit(1);
 
-    if (!user) return null;
-
-    const [wallet] = await db
-      .select()
-      .from(phoneWallets)
-      .where(eq(phoneWallets.phone, user.phone))
-      .limit(1);
+    if (!row) return null;
+    const { user, walletBalanceInr } = row;
 
     return {
       id: user.id,
@@ -105,7 +104,7 @@ export async function getCurrentUser() {
       preferredLanguage: user.preferredLanguage,
       role: user.role,
       registrationStatus: user.registrationStatus,
-      walletBalanceInr: wallet?.balanceInr ?? 0,
+      walletBalanceInr: walletBalanceInr ?? 0,
       createdAt: user.createdAt,
     };
   } catch {

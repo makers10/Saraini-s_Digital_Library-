@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, BookOpenText, MessageCircle } from "lucide-react";
+import { BookOpen, BookOpenText, CreditCard, MessageCircle } from "lucide-react";
 import { useUiLang } from "@/components/LanguageContext";
 
 export function Navbar() {
@@ -13,6 +13,7 @@ export function Navbar() {
     { href: "/", label: "Books", hi: "किताबें", icon: BookOpen },
     { href: "/blog", label: "Blog", hi: "ब्लॉग", icon: BookOpenText },
     { href: "/groups", label: "Groups", hi: "समूह", icon: MessageCircle },
+    { href: "/card", label: "Card", hi: "कार्ड", icon: CreditCard },
   ];
 
   return (
@@ -71,7 +72,7 @@ export function Navbar() {
       </header>
 
       {/* Mobile bottom bar */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#e7dfd3] grid grid-cols-3 h-16">
+      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#e7dfd3] grid grid-cols-4 h-16">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active =

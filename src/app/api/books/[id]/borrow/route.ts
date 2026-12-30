@@ -3,6 +3,7 @@ import { and, eq, gt, gte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { books, borrows, phoneWallets } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import { logEvent } from "@/lib/logger";
 
 export async function POST(
   _req: Request,
@@ -79,19 +80,48 @@ export async function POST(
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + (book.borrowDays || 7));
 
-  const [borrow] = await db
-    .insert(borrows)
-    .values({
+  try {
+    const [borrow] = await db
+      .insert(borrows)
+      .values({
+        userId: user.id,
+        bookId: book.id,
+        paidInr: book.borrowPriceInr,
+        expiresAt,
+      })
+      .returning();
+
+    logEvent("info", "book.borrowed", {
       userId: user.id,
       bookId: book.id,
       paidInr: book.borrowPriceInr,
-      expiresAt,
-    })
-    .returning();
+    });
 
-  return NextResponse.json({
-    ok: true,
-    borrow,
-    newBalanceInr: updatedWallets[0].balanceInr,
-  });
+    return NextResponse.json({
+      ok: true,
+      borrow,
+      newBalanceInr: updatedWallets[0].balanceInr,
+    });
+  } catch (err) {
+    // Compensating refund if borrow row insertion fails after wallet deduction
+    await db
+      .update(phoneWallets)
+      .set({
+        balanceInr: sql`${phoneWallets.balanceInr} + ${book.borrowPriceInr}`,
+        updatedAt: new Date(),
+      })
+      .where(eq(phoneWallets.phone, user.phone))
+      .catch(() => {});
+
+    logEvent("error", "book.borrow_failed_refunded", {
+      userId: user.id,
+      bookId: book.id,
+      message: err instanceof Error ? err.message : "unknown",
+    });
+
+    return NextResponse.json(
+      { error: "Borrow failed. Your wallet balance was not charged." },
+      { status: 500 }
+    );
+  }
 }

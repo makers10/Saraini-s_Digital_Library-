@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { upiRequests } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { parseJsonBody } from "@/lib/http";
+import { logEvent } from "@/lib/logger";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -57,6 +58,22 @@ export async function POST(req: Request) {
     );
   }
 
+  const [dupUtr] = await db
+    .select({ id: upiRequests.id })
+    .from(upiRequests)
+    .where(eq(upiRequests.utrReference, utrReference))
+    .limit(1);
+
+  if (dupUtr) {
+    return NextResponse.json(
+      {
+        error:
+          "This UTR reference has already been submitted / यह UTR नंबर पहले ही जमा किया जा चुका है।",
+      },
+      { status: 409 }
+    );
+  }
+
   const [created] = await db
     .insert(upiRequests)
     .values({
@@ -67,6 +84,12 @@ export async function POST(req: Request) {
       status: "pending",
     })
     .returning();
+
+  logEvent("info", "wallet.upi_submitted", {
+    requestId: created.id,
+    userId: user.id,
+    amountInr,
+  });
 
   return NextResponse.json({ request: created });
 }

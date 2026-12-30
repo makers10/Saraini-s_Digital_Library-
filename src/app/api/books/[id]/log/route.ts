@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { books, readingLogs } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(
   req: Request,
@@ -32,6 +33,16 @@ export async function POST(
     ["open", "listen_tts", "external_click"].includes(String(body.action))
       ? String(body.action)
       : "open";
+
+  const ip = getClientIp(req);
+  const logLimit = checkRateLimit(
+    `log:${ip}:${bookId}:${action}`,
+    1,
+    60 * 1000
+  );
+  if (!logLimit.allowed) {
+    return NextResponse.json({ ok: true, deduplicated: true });
+  }
 
   await db.insert(readingLogs).values({
     userId: user?.id ?? null,

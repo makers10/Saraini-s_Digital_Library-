@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MessageCircle, Send, Users } from "lucide-react";
+import { useUiLang } from "@/components/LanguageContext";
 
 interface Group {
   id: number;
@@ -24,12 +25,15 @@ interface GroupMessage {
 }
 
 export default function GroupsPage() {
+  const { uiLang } = useUiLang();
+  const isHi = uiLang === "hi";
   const [groups, setGroups] = useState<Group[]>([]);
   const [activeGroupId, setActiveGroupId] = useState<number | null>(null);
   const [messages, setMessages] = useState<GroupMessage[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [user, setUser] = useState<{ id: number; cardId: string } | null>(null);
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -66,7 +70,9 @@ export default function GroupsPage() {
     };
     fetchMsgs().catch(() => {});
     const interval = setInterval(() => {
-      fetchMsgs().catch(() => {});
+      if (document.visibilityState === "visible") {
+        fetchMsgs().catch(() => {});
+      }
     }, 5000);
     return () => {
       cancelled = true;
@@ -77,6 +83,7 @@ export default function GroupsPage() {
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeGroupId || !newMessage.trim()) return;
+    setError(null);
     setSending(true);
     try {
       const res = await fetch(`/api/groups/${activeGroupId}/messages`, {
@@ -87,6 +94,12 @@ export default function GroupsPage() {
       if (res.ok) {
         setNewMessage("");
         await loadMessages(activeGroupId);
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        setError(
+          errData.error ||
+            (isHi ? "संदेश नहीं भेजा जा सका।" : "Could not send message.")
+        );
       }
     } finally {
       setSending(false);
@@ -95,6 +108,7 @@ export default function GroupsPage() {
 
   const handleReact = async (messageId: number, emoji: string) => {
     if (!activeGroupId || !user) return;
+    setError(null);
     const res = await fetch(`/api/groups/${activeGroupId}/messages`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -102,6 +116,10 @@ export default function GroupsPage() {
     });
     if (res.ok) {
       await loadMessages(activeGroupId);
+    } else {
+      setError(
+        isHi ? "प्रतिक्रिया दर्ज नहीं हो सकी।" : "Could not save reaction."
+      );
     }
   };
 
@@ -112,12 +130,22 @@ export default function GroupsPage() {
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <Users className="w-6 h-6 text-[#c2410c]" />
-          <span>Reader Groups / पाठक समूह</span>
+          <span>{isHi ? "पाठक समूह" : "Reader Groups"}</span>
         </h1>
         <p className="text-sm text-[#5c5346]">
-          Discuss books, share thoughts, and connect with readers in your village.
+          {isHi
+            ? "किताबों पर चर्चा करें, विचार साझा करें और अपने गाँव के पाठकों से जुड़ें।"
+            : "Discuss books, share thoughts, and connect with readers in your village."}
         </p>
       </div>
+      {error && (
+        <div
+          role="alert"
+          className="px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm"
+        >
+          {error}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Groups List */}

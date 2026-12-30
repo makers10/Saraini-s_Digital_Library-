@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { phoneWallets, users } from "@/db/schema";
 import { createUserSession, hashPin, normalizePhone } from "@/lib/auth";
 import { parseJsonBody } from "@/lib/http";
+import { logEvent, maskPhone } from "@/lib/logger";
 
 export async function POST(req: Request) {
   try {
@@ -59,6 +60,22 @@ export async function POST(req: Request) {
             "Please pay ₹1 registration fee via UPI and enter the UTR / कृपया ₹1 पंजीकरण शुल्क UPI से जमा कर UTR नंबर डालें।",
         },
         { status: 400 }
+      );
+    }
+
+    const [dupUtr] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.registrationUtr, registrationUtr))
+      .limit(1);
+
+    if (dupUtr) {
+      return NextResponse.json(
+        {
+          error:
+            "This UTR reference has already been used / यह UTR नंबर पहले ही उपयोग हो चुका है।",
+        },
+        { status: 409 }
       );
     }
 
@@ -119,6 +136,11 @@ export async function POST(req: Request) {
       .returning();
 
     await createUserSession(created.id, created.cardId);
+    logEvent("info", "auth.register_success", {
+      userId: created.id,
+      cardId: created.cardId,
+      phone: maskPhone(phone),
+    });
 
     return NextResponse.json({
       user: {

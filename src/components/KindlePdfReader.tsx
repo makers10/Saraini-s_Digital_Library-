@@ -42,6 +42,7 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [accessibleText, setAccessibleText] = useState("");
 
   const renderSingleCanvas = useCallback(
     async (
@@ -76,6 +77,19 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       await page.render({ canvasContext: ctx, viewport }).promise;
+
+      try {
+        const textContent = await page.getTextContent();
+        const extracted = textContent.items
+          .map((item: { str?: string }) => item.str || "")
+          .join(" ")
+          .trim();
+        if (extracted) {
+          setAccessibleText(extracted);
+        }
+      } catch {
+        // Screen-reader text fallback is best-effort
+      }
     },
     []
   );
@@ -155,11 +169,18 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
   }, [loading, numPages, renderCurrentView]);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
     const onResize = () => {
-      if (!loading && numPages > 0) renderCurrentView();
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!loading && numPages > 0) renderCurrentView();
+      }, 150);
     };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
   }, [loading, numPages, renderCurrentView]);
 
   const step = twoPage ? 2 : 1;
@@ -385,6 +406,10 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
                   className="shadow-2xl bg-white max-w-full hidden md:block"
                 />
               )}
+            </div>
+
+            <div className="sr-only" aria-live="polite" aria-label="Current page text">
+              {accessibleText}
             </div>
 
             <button
