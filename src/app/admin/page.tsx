@@ -61,6 +61,14 @@ interface BookRow {
   sourceType: string;
 }
 
+interface GithubPdfItem {
+  path: string;
+  name: string;
+  sizeMb: number | null;
+  pagesUrl: string;
+  rawUrl: string;
+}
+
 export default function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [password, setPassword] = useState("");
@@ -88,6 +96,11 @@ export default function AdminPage() {
   const [contentText, setContentText] = useState("");
   const [externalUrl, setExternalUrl] = useState("");
   const [coverEmoji, setCoverEmoji] = useState("📖");
+
+  // GitHub bookorbit sync
+  const [ghRepo, setGhRepo] = useState("makers10/bookorbit");
+  const [ghPdfs, setGhPdfs] = useState<GithubPdfItem[]>([]);
+  const [ghLoading, setGhLoading] = useState(false);
 
   const loadAll = async () => {
     const [bRes, uRes, lRes] = await Promise.all([
@@ -174,6 +187,28 @@ export default function AdminPage() {
   const handleDeleteBook = async (id: number) => {
     await fetch(`/api/admin/books?id=${id}`, { method: "DELETE" });
     loadAll();
+  };
+
+  const handleFetchGithubPdfs = async () => {
+    setError(null);
+    setGhLoading(true);
+    try {
+      const res = await fetch(
+        `/api/admin/github-pdfs?repo=${encodeURIComponent(ghRepo)}`
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Failed to fetch GitHub PDFs");
+        setGhPdfs([]);
+        return;
+      }
+      setGhPdfs(data.pdfs || []);
+      if ((data.pdfs || []).length === 0) {
+        setNotice(`No .pdf files found in ${ghRepo}.`);
+      }
+    } finally {
+      setGhLoading(false);
+    }
   };
 
   const handleUpiDecision = async (
@@ -539,7 +574,56 @@ export default function AdminPage() {
             </button>
           </form>
 
-          <div className="bg-white rounded-3xl border border-[#e7dfd3] p-6 space-y-3">
+          <div className="bg-white rounded-3xl border border-[#e7dfd3] p-6 space-y-4">
+            <div className="p-4 rounded-2xl bg-[#faf6ef] border border-[#e7dfd3] space-y-2.5">
+              <div className="text-sm font-bold">
+                Connect External GitHub Repo (e.g. bookorbit)
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={ghRepo}
+                  onChange={(e) => setGhRepo(e.target.value)}
+                  placeholder="owner/bookorbit"
+                  className="flex-1 px-3 py-2 rounded-xl border border-[#e7dfd3] bg-white text-sm"
+                />
+                <button
+                  type="button"
+                  disabled={ghLoading}
+                  onClick={handleFetchGithubPdfs}
+                  className="px-4 py-2 rounded-xl bg-[#1e1b18] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                >
+                  {ghLoading ? "Loading..." : "Fetch PDFs"}
+                </button>
+              </div>
+              {ghPdfs.length > 0 && (
+                <div className="space-y-1.5 max-h-40 overflow-y-auto pt-1">
+                  {ghPdfs.map((p) => (
+                    <div
+                      key={p.path}
+                      className="p-2 rounded-xl bg-white border border-[#e7dfd3] flex items-center justify-between gap-2 text-xs"
+                    >
+                      <span className="truncate font-medium">
+                        {p.path} {p.sizeMb ? `(${p.sizeMb} MB)` : ""}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTitle(p.name.replace(/[-_]+/g, " "));
+                          setSourceType("external_url");
+                          setExternalUrl(p.rawUrl);
+                          setNotice(`Loaded "${p.name}" into the Add Book form!`);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-[#c2410c] text-white font-bold shrink-0 cursor-pointer"
+                      >
+                        Use
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <h2 className="text-lg font-bold">Existing Books ({books.length})</h2>
             <div className="space-y-2 max-h-[540px] overflow-y-auto">
               {books.map((b) => (
