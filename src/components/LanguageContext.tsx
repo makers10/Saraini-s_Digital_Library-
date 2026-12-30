@@ -18,11 +18,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [uiLang, setUiLangState] = useState<UiLang>("hi");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("saraini_ui_lang");
-    if (saved === "en" || saved === "hi") {
-      setUiLangState(saved);
-    }
+    Promise.resolve().then(() => {
+      const saved = window.localStorage.getItem("saraini_ui_lang");
+      if (saved === "en" || saved === "hi") {
+        setUiLangState(saved);
+      }
+    });
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = uiLang;
+  }, [uiLang]);
 
   const setUiLang = (lang: UiLang) => {
     setUiLangState(lang);

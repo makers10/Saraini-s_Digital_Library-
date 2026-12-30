@@ -8,10 +8,22 @@ import { phoneWallets, users } from "@/db/schema";
 const SESSION_COOKIE = "saraini_session";
 const ADMIN_COOKIE = "saraini_admin";
 
+let devEphemeralSecret: Uint8Array | null = null;
+
 function getJwtSecret(): Uint8Array {
-  const secret =
-    process.env.SESSION_SECRET || "dev-only-saraini-secret-change-in-prod";
-  return new TextEncoder().encode(secret);
+  const secret = process.env.SESSION_SECRET?.trim();
+  if (secret && secret.length >= 16) {
+    return new TextEncoder().encode(secret);
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "SESSION_SECRET environment variable must be set (16+ characters) in production."
+    );
+  }
+  if (!devEphemeralSecret) {
+    devEphemeralSecret = randomBytes(32);
+  }
+  return devEphemeralSecret;
 }
 
 export function normalizePhone(raw: string): string {
@@ -47,6 +59,7 @@ export async function createUserSession(userId: number, cardId: string) {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
@@ -110,6 +123,7 @@ export async function createAdminSession() {
   const cookieStore = await cookies();
   cookieStore.set(ADMIN_COOKIE, token, {
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24 * 7,

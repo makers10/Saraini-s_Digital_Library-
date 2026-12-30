@@ -3,6 +3,7 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { groupMessages, users } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import { parseJsonBody } from "@/lib/http";
 
 export async function GET(
   _req: Request,
@@ -53,7 +54,13 @@ export async function POST(
     return NextResponse.json({ error: "Invalid group ID" }, { status: 400 });
   }
 
-  const body = await req.json();
+  const body = await parseJsonBody(req);
+  if (!body) {
+    return NextResponse.json(
+      { error: "Invalid JSON request body." },
+      { status: 400 }
+    );
+  }
   const messageText = String(body.messageText || "").trim();
   if (!messageText || messageText.length > 1000) {
     return NextResponse.json(
@@ -81,7 +88,13 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await req.json();
+  const body = await parseJsonBody(req);
+  if (!body) {
+    return NextResponse.json(
+      { error: "Invalid JSON request body." },
+      { status: 400 }
+    );
+  }
   const messageId = Number(body.messageId);
   const emoji = String(body.emoji || "");
   if (!messageId || !["👍", "❤️", "🙏"].includes(emoji)) {

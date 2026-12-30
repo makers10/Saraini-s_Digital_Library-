@@ -11,9 +11,11 @@ export function QuoteBanner() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const idx = getDayOfYearIndex(new Date());
-    setTodayIndex(idx);
-    setIndex(idx);
+    Promise.resolve().then(() => {
+      const idx = getDayOfYearIndex(new Date());
+      setTodayIndex(idx);
+      setIndex(idx);
+    });
   }, []);
 
   const current = QUOTES_366[index] ?? QUOTES_366[0];

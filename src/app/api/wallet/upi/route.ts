@@ -3,6 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { upiRequests } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import { parseJsonBody } from "@/lib/http";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -29,7 +30,13 @@ export async function POST(req: Request) {
     );
   }
 
-  const body = await req.json();
+  const body = await parseJsonBody(req);
+  if (!body) {
+    return NextResponse.json(
+      { error: "Invalid JSON request body." },
+      { status: 400 }
+    );
+  }
   const amountInr = Number(body.amountInr);
   const utrReference = String(body.utrReference || "").trim();
 

@@ -58,9 +58,20 @@ export default function GroupsPage() {
 
   useEffect(() => {
     if (!activeGroupId) return;
-    loadMessages(activeGroupId);
-    const interval = setInterval(() => loadMessages(activeGroupId), 5000);
-    return () => clearInterval(interval);
+    let cancelled = false;
+    const fetchMsgs = async () => {
+      const res = await fetch(`/api/groups/${activeGroupId}/messages`);
+      const data = await res.json();
+      if (!cancelled && data?.messages) setMessages(data.messages);
+    };
+    fetchMsgs().catch(() => {});
+    const interval = setInterval(() => {
+      fetchMsgs().catch(() => {});
+    }, 5000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
   }, [activeGroupId]);
 
   const handleSend = async (e: React.FormEvent) => {

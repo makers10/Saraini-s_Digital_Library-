@@ -3,6 +3,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { phoneWallets, upiRequests, users } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { parseJsonBody } from "@/lib/http";
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -35,7 +36,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await req.json();
+  const body = await parseJsonBody(req);
+  if (!body) {
+    return NextResponse.json(
+      { error: "Invalid JSON request body." },
+      { status: 400 }
+    );
+  }
   const requestId = Number(body.requestId);
   const decision = body.decision === "approved" ? "approved" : "rejected";
 

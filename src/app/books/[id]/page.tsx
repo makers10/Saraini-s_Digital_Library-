@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { books, borrows, readingLogs } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { getAudienceMeta, getLanguageMeta } from "@/lib/constants";
+import { isSafeBookUrl } from "@/lib/http";
 import { TtsPlayer } from "@/components/TtsPlayer";
 import { KindlePdfReader } from "@/components/KindlePdfReader";
 
@@ -136,7 +137,7 @@ export default async function BookReaderPage({
           contentText={book.contentText}
           autoStart={listen === "1"}
         />
-      ) : book.externalUrl ? (
+      ) : book.externalUrl && isSafeBookUrl(book.externalUrl) ? (
         book.externalUrl.toLowerCase().endsWith(".pdf") ||
         book.externalUrl.startsWith("/pdfs/") ? (
           <KindlePdfReader pdfUrl={book.externalUrl} title={book.title} />

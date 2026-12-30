@@ -94,7 +94,7 @@ export function TtsPlayer({
 
   useEffect(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      setSupported(false);
+      Promise.resolve().then(() => setSupported(false));
       return;
     }
     return () => {
@@ -176,7 +176,7 @@ export function TtsPlayer({
 
   useEffect(() => {
     if (autoStart && supported && paragraphs.length > 0) {
-      startListening(0);
+      Promise.resolve().then(() => startListening(0));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStart]);

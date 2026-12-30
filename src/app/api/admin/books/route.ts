@@ -3,13 +3,20 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { books } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { isSafeBookUrl, parseJsonBody } from "@/lib/http";
 
 export async function POST(req: Request) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await req.json();
+  const body = await parseJsonBody(req);
+  if (!body) {
+    return NextResponse.json(
+      { error: "Invalid JSON request body." },
+      { status: 400 }
+    );
+  }
   const title = String(body.title || "").trim();
   const author = String(body.author || "Saraini Collection").trim();
   const description = String(body.description || "").trim();
@@ -41,9 +48,9 @@ export async function POST(req: Request) {
     );
   }
 
-  if (sourceType !== "text" && !externalUrl) {
+  if (sourceType !== "text" && (!externalUrl || !isSafeBookUrl(externalUrl))) {
     return NextResponse.json(
-      { error: "External PDF or website URL is required" },
+      { error: "Valid http(s) URL or /pdfs/ path is required" },
       { status: 400 }
     );
   }

@@ -90,11 +90,13 @@ export default function CardPage() {
   };
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("tab") === "register") {
-      setTab("register");
-    }
-    loadMe();
+    Promise.resolve().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "register") {
+        setTab("register");
+      }
+      loadMe();
+    });
   }, []);
 
   const handleLookupPhone = async (e: React.FormEvent) => {

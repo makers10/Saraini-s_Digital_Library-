@@ -3,10 +3,17 @@ import { count, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { phoneWallets, users } from "@/db/schema";
 import { createUserSession, hashPin, normalizePhone } from "@/lib/auth";
+import { parseJsonBody } from "@/lib/http";
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    const body = await parseJsonBody(req);
+    if (!body) {
+      return NextResponse.json(
+        { error: "Invalid JSON request body." },
+        { status: 400 }
+      );
+    }
     const phone = normalizePhone(String(body.phone || ""));
     const pin = String(body.pin || "").trim();
     const name = String(body.name || "").trim();
