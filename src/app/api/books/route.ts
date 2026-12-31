@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "@/db";
 import { books, readingLogs } from "@/db/schema";
+import { fetchBookorbitBooks } from "@/lib/bookorbit";
 
 export async function GET(req: Request) {
   try {
@@ -31,7 +32,7 @@ export async function GET(req: Request) {
       );
     }
 
-    const [rows, logCounts] = await Promise.all([
+    const [rows, logCounts, ghAll] = await Promise.all([
       db
         .select({
           id: books.id,
@@ -60,18 +61,41 @@ export async function GET(req: Request) {
         })
         .from(readingLogs)
         .groupBy(readingLogs.bookId),
+      fetchBookorbitBooks(),
     ]);
 
     const readMap = new Map<number, number>(
       logCounts.map((c) => [c.bookId, Number(c.total)])
     );
 
+    const dbBooks = rows.map((r) => ({
+      ...r,
+      hasText: Boolean(r.hasText && r.hasText.trim().length > 0),
+      readCount: readMap.get(r.id) ?? 0,
+    }));
+
+    const existingUrls = new Set(
+      dbBooks.map((b) => b.externalUrl).filter(Boolean)
+    );
+    const qLower = q?.toLowerCase();
+    const filteredGh = ghAll.filter((b) => {
+      if (existingUrls.has(b.externalUrl)) return false;
+      if (language && language !== "all" && b.language !== language) return false;
+      if (audience && audience !== "all" && b.audience !== audience) return false;
+      if (genre && genre !== "all" && b.genre !== genre) return false;
+      if (
+        qLower &&
+        !b.title.toLowerCase().includes(qLower) &&
+        !b.author.toLowerCase().includes(qLower) &&
+        !b.description.toLowerCase().includes(qLower)
+      ) {
+        return false;
+      }
+      return true;
+    });
+
     return NextResponse.json({
-      books: rows.map((r) => ({
-        ...r,
-        hasText: Boolean(r.hasText && r.hasText.trim().length > 0),
-        readCount: readMap.get(r.id) ?? 0,
-      })),
+      books: [...dbBooks, ...filteredGh],
     });
   } catch (err) {
     console.error("GET /api/books error:", err);

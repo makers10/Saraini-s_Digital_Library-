@@ -2,11 +2,12 @@ import { count, desc } from "drizzle-orm";
 import { db } from "@/db";
 import { books, readingLogs } from "@/db/schema";
 import { LibraryCatalog, type CatalogBook } from "@/components/LibraryCatalog";
+import { fetchBookorbitBooks } from "@/lib/bookorbit";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  let initialBooks: CatalogBook[] = [];
+  let dbBooks: CatalogBook[] = [];
   try {
     const [rows, logCounts] = await Promise.all([
       db.select().from(books).orderBy(desc(books.createdAt)).limit(60),
@@ -23,7 +24,7 @@ export default async function HomePage() {
       logCounts.map((c) => [c.bookId, Number(c.total)])
     );
 
-    initialBooks = rows.map((r) => ({
+    dbBooks = rows.map((r) => ({
       id: r.id,
       title: r.title,
       author: r.author,
@@ -41,8 +42,17 @@ export default async function HomePage() {
       readCount: readMap.get(r.id) ?? 0,
     }));
   } catch {
-    initialBooks = [];
+    dbBooks = [];
   }
 
-  return <LibraryCatalog initialBooks={initialBooks} />;
+  const ghBooks = await fetchBookorbitBooks();
+  const existingUrls = new Set(
+    dbBooks.map((b) => b.externalUrl).filter(Boolean)
+  );
+  const mergedBooks = [
+    ...dbBooks,
+    ...ghBooks.filter((b) => !existingUrls.has(b.externalUrl)),
+  ];
+
+  return <LibraryCatalog initialBooks={mergedBooks} />;
 }

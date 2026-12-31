@@ -9,6 +9,7 @@ import { getAudienceMeta, getLanguageMeta } from "@/lib/constants";
 import { isSafeBookUrl } from "@/lib/http";
 import { TtsPlayer } from "@/components/TtsPlayer";
 import { KindlePdfReader } from "@/components/KindlePdfReader";
+import { getBookorbitBookById } from "@/lib/bookorbit";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,17 @@ export default async function BookReaderPage({
 }) {
   const { id } = await params;
   const { listen } = await searchParams;
+
+  if (id.startsWith("gh-")) {
+    const ghBook = await getBookorbitBookById(id);
+    if (!ghBook || !ghBook.externalUrl) notFound();
+    return (
+      <div className="w-screen relative left-1/2 -translate-x-1/2 -mt-6 -mb-10">
+        <KindlePdfReader pdfUrl={ghBook.externalUrl} title={ghBook.title} />
+      </div>
+    );
+  }
+
   const bookId = Number(id);
   if (!bookId) notFound();
 

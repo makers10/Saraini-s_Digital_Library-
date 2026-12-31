@@ -25,7 +25,7 @@ import { QuoteBanner } from "@/components/QuoteBanner";
 import { useUiLang } from "@/components/LanguageContext";
 
 export interface CatalogBook {
-  id: number;
+  id: number | string;
   title: string;
   author: string;
   description: string;
@@ -43,7 +43,7 @@ export interface CatalogBook {
 }
 
 interface ActiveBorrow {
-  bookId: number;
+  bookId: number | string;
   expiresAt: string;
 }
 
@@ -82,7 +82,7 @@ export function LibraryCatalog({
     walletBalanceInr: number;
   } | null>(null);
   const [activeBorrows, setActiveBorrows] = useState<ActiveBorrow[]>([]);
-  const [borrowingId, setBorrowingId] = useState<number | null>(null);
+  const [borrowingId, setBorrowingId] = useState<number | string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const isFirstRender = useRef(true);
 
