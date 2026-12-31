@@ -7,7 +7,7 @@ export async function GET(req: Request) {
   }
 
   const { searchParams } = new URL(req.url);
-  const repo = (searchParams.get("repo") || "makers10/bookorbit").trim();
+  const repo = (searchParams.get("repo") || "bookorbit/bookorbit").trim();
   const branch = (searchParams.get("branch") || "main").trim();
 
   if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) {

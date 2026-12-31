@@ -98,7 +98,7 @@ export default function AdminPage() {
   const [coverEmoji, setCoverEmoji] = useState("📖");
 
   // GitHub bookorbit sync
-  const [ghRepo, setGhRepo] = useState("makers10/bookorbit");
+  const [ghRepo, setGhRepo] = useState("bookorbit/bookorbit");
   const [ghPdfs, setGhPdfs] = useState<GithubPdfItem[]>([]);
   const [ghLoading, setGhLoading] = useState(false);
 
