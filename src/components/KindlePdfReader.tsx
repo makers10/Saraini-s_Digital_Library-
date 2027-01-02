@@ -372,40 +372,7 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
       </div>
 
       {/* Dark Charcoal Centered Page Stage */}
-      <div
-        ref={stageRef}
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          if (touchStartX.current === null) return;
-          const dx = e.changedTouches[0].clientX - touchStartX.current;
-          touchStartX.current = null;
-          if (dx > 50) goPrev();
-          if (dx < -50) goNext();
-        }}
-        className="relative flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 overflow-auto"
-      >
-        {loading && (
-          <div className="text-sm text-white/80">
-            {isHi ? "किताब खुल रही है..." : `Loading ${title}...`}
-          </div>
-        )}
-        {error && (
-          <div className="text-center space-y-3">
-            <p className="text-sm text-red-300">{error}</p>
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c2410c] text-white font-bold text-sm"
-            >
-              <Download className="w-4 h-4" />
-              <span>{isHi ? "PDF खोलें" : "Open PDF"}</span>
-            </a>
-          </div>
-        )}
-
+      <div className="relative flex-1 min-h-0 flex">
         {!loading && !error && (
           <>
             <button
@@ -417,24 +384,6 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
-
-            <div className="flex items-center justify-center gap-4 m-auto shrink-0">
-              <canvas
-                ref={canvasLeftRef}
-                className="shadow-2xl bg-white shrink-0"
-              />
-              {twoPage && pageNum + 1 <= numPages && (
-                <canvas
-                  ref={canvasRightRef}
-                  className="shadow-2xl bg-white shrink-0 hidden md:block"
-                />
-              )}
-            </div>
-
-            <div className="sr-only" aria-live="polite" aria-label="Current page text">
-              {accessibleText}
-            </div>
-
             <button
               type="button"
               disabled={pageNum >= numPages}
@@ -446,6 +395,62 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
             </button>
           </>
         )}
+
+        <div
+          ref={stageRef}
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (dx > 50) goPrev();
+            if (dx < -50) goNext();
+          }}
+          className="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 overflow-auto"
+        >
+          {loading && (
+            <div className="text-sm text-white/80">
+              {isHi ? "किताब खुल रही है..." : `Loading ${title}...`}
+            </div>
+          )}
+          {error && (
+            <div className="text-center space-y-3">
+              <p className="text-sm text-red-300">{error}</p>
+              <a
+                href={pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c2410c] text-white font-bold text-sm"
+              >
+                <Download className="w-4 h-4" />
+                <span>{isHi ? "PDF खोलें" : "Open PDF"}</span>
+              </a>
+            </div>
+          )}
+
+          {!loading && !error && (
+            <>
+              <div className="flex items-center justify-center gap-4 m-auto shrink-0">
+                <canvas
+                  ref={canvasLeftRef}
+                  className="shadow-2xl bg-white shrink-0"
+                />
+                {twoPage && pageNum + 1 <= numPages && (
+                  <canvas
+                    ref={canvasRightRef}
+                    className="shadow-2xl bg-white shrink-0 hidden md:block"
+                  />
+                )}
+              </div>
+
+              <div className="sr-only" aria-live="polite" aria-label="Current page text">
+                {accessibleText}
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
