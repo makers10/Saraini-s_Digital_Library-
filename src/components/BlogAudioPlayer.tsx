@@ -208,8 +208,8 @@ export function BlogAudioPlayer({
         </div>
 
         {/* Playback Speed Selector */}
-        <div className="flex items-center gap-1.5">
-          <span className="text-xs font-semibold text-white/70 mr-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto">
+          <span className="text-xs font-semibold text-white/70 mr-1 shrink-0">
             {isHi ? "गति:" : "Speed:"}
           </span>
           {SPEEDS.map((s) => (
@@ -217,7 +217,7 @@ export function BlogAudioPlayer({
               key={s}
               type="button"
               onClick={() => handleSpeedChange(s)}
-              className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer transition ${
+              className={`shrink-0 min-h-[38px] min-w-[44px] px-2.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition ${
                 rate === s
                   ? "bg-white text-[#1e1b18] border-white"
                   : "bg-transparent text-white/80 border-white/20 hover:border-white/50"

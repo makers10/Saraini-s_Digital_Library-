@@ -331,7 +331,7 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
     <div
       ref={wrapperRef}
       className={`flex flex-col bg-[#2b2b2b] text-white overflow-hidden select-none ${
-        isFullscreen ? "h-screen" : "h-[calc(100vh-64px)]"
+        isFullscreen ? "h-screen" : "h-[calc(100dvh-128px)] sm:h-[calc(100vh-64px)]"
       }`}
     >
       {/* Edge-style Dark Reader Toolbar */}
@@ -360,7 +360,8 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
               setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))
             }
             title="Zoom Out"
-            className="p-1.5 rounded-lg hover:bg-[#4a4a4a] cursor-pointer"
+            aria-label="Zoom out"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg hover:bg-[#4a4a4a] cursor-pointer"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -370,7 +371,8 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
               setZoom((z) => Math.min(2.2, +(z + 0.15).toFixed(2)))
             }
             title="Zoom In"
-            className="p-1.5 rounded-lg hover:bg-[#4a4a4a] cursor-pointer"
+            aria-label="Zoom in"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg hover:bg-[#4a4a4a] cursor-pointer"
           >
             <ZoomIn className="w-4 h-4" />
           </button>

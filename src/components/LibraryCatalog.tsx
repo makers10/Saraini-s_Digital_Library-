@@ -12,6 +12,7 @@ import {
   Lock,
   MessageCircle,
   Search,
+  User,
   X,
 } from "lucide-react";
 import {
@@ -47,14 +48,29 @@ interface ActiveBorrow {
   expiresAt: string;
 }
 
-const SPINE_COLORS: Record<string, string> = {
-  children: "bg-amber-600",
-  students: "bg-indigo-700",
-  mid_age: "bg-emerald-700",
-  professionals: "bg-slate-800",
-  elders: "bg-rose-800",
-  other: "bg-[#c2410c]",
-};
+const VALID_STACK_IMAGES = new Set([
+  "romance",
+  "fantasy",
+  "mystery",
+  "thriller",
+  "horror",
+  "sci-fi",
+  "fiction",
+  "non-fiction",
+  "biography",
+  "self-help",
+  "history",
+  "religion",
+  "kids",
+  "crime-thriller",
+  "drama",
+]);
+
+function getBookCoverImage(genre: string): string {
+  return VALID_STACK_IMAGES.has(genre)
+    ? `/stacks/${genre}.jpg`
+    : "/stacks/featured.jpg";
+}
 
 export function LibraryCatalog({
   initialBooks,
@@ -216,8 +232,8 @@ export function LibraryCatalog({
   return (
     <div className="space-y-6">
       {/* Top Library Availability & Language Breakdown Bar */}
-      <div className="bg-white rounded-2xl border border-[#e7dfd3] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div className="text-sm font-bold text-[#1e1b18] flex items-center gap-2">
+      <div className="bg-white rounded-2xl border border-[#e7dfd3] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-xs">
+        <div className="text-sm font-bold text-[#1e1b18] flex items-center gap-2 shrink-0">
           <BookOpen className="w-4 h-4 text-[#c2410c]" />
           <span>
             {isHi
@@ -225,11 +241,11 @@ export function LibraryCatalog({
               : `Total Books Available: ${allBooks.length}`}
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0">
           <button
             type="button"
             onClick={() => setSelectedLang("all")}
-            className={`px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+            className={`shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
               selectedLang === "all"
                 ? "bg-[#1e1b18] text-white border-[#1e1b18]"
                 : "bg-[#faf6ef] text-[#1e1b18] border-[#e7dfd3] hover:border-[#c2410c]"
@@ -249,7 +265,7 @@ export function LibraryCatalog({
                   setUiLang("en");
                 }
               }}
-              className={`px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+              className={`shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
                 selectedLang === lang.key
                   ? "bg-[#c2410c] text-white border-[#c2410c]"
                   : "bg-[#faf6ef] text-[#1e1b18] border-[#e7dfd3] hover:border-[#c2410c]"
@@ -568,6 +584,84 @@ export function LibraryCatalog({
             </div>
           </div>
 
+          {(selectedLang !== "all" ||
+            selectedGenre !== "all" ||
+            jumpTab !== "all" ||
+            search.trim()) && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-xs font-semibold text-[#5c5346]">
+                {isHi ? "सक्रिय फ़िल्टर:" : "Active filters:"}
+              </span>
+              {search.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#e7dfd3] text-xs font-semibold text-[#1e1b18] hover:border-[#c2410c] cursor-pointer"
+                >
+                  <span>&ldquo;{search.trim()}&rdquo;</span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              {selectedLang !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedLang("all")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#e7dfd3] text-xs font-semibold text-[#1e1b18] hover:border-[#c2410c] cursor-pointer"
+                >
+                  <span>
+                    {isHi
+                      ? getLanguageMeta(selectedLang).nativeLabel
+                      : getLanguageMeta(selectedLang).label}
+                  </span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              {selectedGenre !== "all" && selectedGenreMeta && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedGenre("all")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#e7dfd3] text-xs font-semibold text-[#1e1b18] hover:border-[#c2410c] cursor-pointer"
+                >
+                  <span>
+                    {isHi
+                      ? selectedGenreMeta.hindiLabel
+                      : selectedGenreMeta.label}
+                  </span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              {jumpTab !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => setJumpTab("all")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#e7dfd3] text-xs font-semibold text-[#1e1b18] hover:border-[#c2410c] cursor-pointer"
+                >
+                  <span>
+                    {jumpTab === "free"
+                      ? isHi
+                        ? "मुफ्त"
+                        : "Free"
+                      : jumpTab === "tts"
+                      ? isHi
+                        ? "ऑडियो"
+                        : "Audio TTS"
+                      : isHi
+                      ? "सर्वाधिक पढ़ी"
+                      : "Most Read"}
+                  </span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={clearAllFilters}
+                className="text-xs font-bold text-[#c2410c] hover:underline cursor-pointer ml-1"
+              >
+                {isHi ? "सभी हटाएँ" : "Clear all"}
+              </button>
+            </div>
+          )}
+
           {visibleBooks.length === 0 ? (
             <div className="bg-white rounded-2xl border border-[#e7dfd3] p-10 text-center space-y-3">
               <p className="font-bold text-lg">
@@ -587,78 +681,91 @@ export function LibraryCatalog({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {visibleBooks.map((book) => {
                 const langMeta = getLanguageMeta(book.language);
-                const audMeta = getAudienceMeta(book.audience);
+                const genreMeta = getGenreMeta(book.genre);
                 const isBorrowed = activeBorrows.some(
                   (b) => b.bookId === book.id
                 );
                 const canOpen = book.isFree || isBorrowed;
-                const coverColor =
-                  SPINE_COLORS[book.audience] || SPINE_COLORS.other;
+                const coverImg = getBookCoverImage(book.genre);
 
                 return (
                   <article
                     key={book.id}
-                    className="bg-white rounded-2xl border border-[#e2dacb] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition"
+                    className="group bg-white rounded-2xl border border-[#e2dacb] hover:border-[#c2410c] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition"
                   >
                     <div>
-                      <div
-                        className={`${coverColor} p-4 text-white flex items-center justify-between gap-3`}
+                      <Link
+                        href={canOpen ? `/books/${book.id}` : "#catalog-results"}
+                        className="relative block h-40 bg-[#faf6ef] border-b border-[#f2ece1] p-3 flex items-center justify-center overflow-hidden"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="w-11 h-14 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">
-                            {book.coverEmoji || "📖"}
-                          </span>
-                          <div className="min-w-0">
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-white/85">
-                              {isHi
-                                ? `${langMeta.nativeLabel} • ${audMeta.hindiLabel}`
-                                : `${langMeta.label} • ${audMeta.label}`}
-                            </div>
-                            <h3 className="font-bold text-base leading-snug line-clamp-2">
-                              {book.title}
-                            </h3>
-                          </div>
+                        <img
+                          src={coverImg}
+                          alt={book.title}
+                          className="h-full w-auto max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute top-2.5 right-2.5">
+                          {book.isFree ? (
+                            <span className="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold shadow-xs">
+                              {isHi ? "मुफ्त" : "FREE"}
+                            </span>
+                          ) : isBorrowed ? (
+                            <span className="px-2.5 py-1 rounded-full bg-blue-700 text-white text-[11px] font-extrabold shadow-xs">
+                              {isHi ? "सक्रिय" : "ACTIVE"}
+                            </span>
+                          ) : (
+                            <span className="px-2.5 py-1 rounded-full bg-amber-300 text-[#1e1b18] text-[11px] font-extrabold shadow-xs">
+                              ₹{book.borrowPriceInr}
+                            </span>
+                          )}
                         </div>
-                        {book.isFree ? (
-                          <span className="px-2.5 py-1 rounded-full bg-white text-emerald-800 text-xs font-extrabold shrink-0">
-                            {isHi ? "मुफ्त" : "FREE"}
-                          </span>
-                        ) : isBorrowed ? (
-                          <span className="px-2.5 py-1 rounded-full bg-white text-blue-800 text-xs font-extrabold shrink-0">
-                            {isHi ? "सक्रिय" : "ACTIVE"}
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-1 rounded-full bg-amber-300 text-[#1e1b18] text-xs font-extrabold shrink-0">
-                            ₹{book.borrowPriceInr}
-                          </span>
-                        )}
-                      </div>
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-white/95 border border-[#e7dfd3] text-[11px] font-bold text-[#1e1b18]">
+                          {isHi ? langMeta.nativeLabel : langMeta.label}
+                        </span>
+                      </Link>
 
-                      <div className="p-4 pb-2 space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#5c5346]">
+                      <div className="p-4 pb-2 space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#c2410c]">
                           <span className="truncate">
-                            {isHi ? `लेखक: ${book.author}` : `By ${book.author}`}
+                            {genreMeta
+                              ? isHi
+                                ? genreMeta.hindiLabel
+                                : genreMeta.label
+                              : isHi
+                              ? "पुस्तक"
+                              : "Book"}
                           </span>
-                          <span className="shrink-0 text-[#c2410c] font-bold">
-                            {isHi
-                              ? `${book.readCount} बार पढ़ी`
-                              : `${book.readCount} reads`}
-                          </span>
+                          {book.readCount > 0 && (
+                            <span className="shrink-0 text-[#5c5346]">
+                              {isHi
+                                ? `${book.readCount} बार पढ़ी`
+                                : `${book.readCount} reads`}
+                            </span>
+                          )}
                         </div>
+
+                        <h3 className="font-bold text-base text-[#1e1b18] leading-snug line-clamp-2">
+                          {book.title}
+                        </h3>
+
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5c5346]">
+                          <User className="w-3.5 h-3.5 text-[#c2410c] shrink-0" />
+                          <span className="truncate">{book.author}</span>
+                        </div>
+
                         {book.description && (
-                          <p className="text-sm text-[#3f3831] line-clamp-2">
+                          <p className="text-xs sm:text-sm text-[#5c5346] line-clamp-2 leading-relaxed">
                             {book.description}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="px-4 pb-4 pt-2 flex items-center gap-2">
+                    <div className="px-4 pb-4 pt-3 flex items-center gap-2">
                       {canOpen ? (
                         <>
                           <Link
                             href={`/books/${book.id}`}
-                            className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#1e1b18] text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-black transition"
+                            className="flex-1 min-h-[46px] px-3 py-2 rounded-xl bg-[#1e1b18] text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-black transition"
                           >
                             <BookOpen className="w-4 h-4" />
                             <span>{isHi ? "पढ़ें" : "Read"}</span>
@@ -666,7 +773,7 @@ export function LibraryCatalog({
                           {book.hasText && (
                             <Link
                               href={`/books/${book.id}?listen=1`}
-                              className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-800 transition"
+                              className="flex-1 min-h-[46px] px-3 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-800 transition"
                             >
                               <Headphones className="w-4 h-4" />
                               <span>{isHi ? "सुनो" : "Listen"}</span>
@@ -678,7 +785,7 @@ export function LibraryCatalog({
                           type="button"
                           disabled={borrowingId === book.id}
                           onClick={() => handleBorrow(book)}
-                          className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#c2410c] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#9a3412] disabled:opacity-60 cursor-pointer transition"
+                          className="w-full min-h-[46px] px-4 py-2 rounded-xl bg-[#c2410c] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#9a3412] disabled:opacity-60 cursor-pointer transition"
                         >
                           <Lock className="w-4 h-4" />
                           <span>
@@ -701,13 +808,12 @@ export function LibraryCatalog({
             <div className="space-y-3">
               {visibleBooks.map((book) => {
                 const langMeta = getLanguageMeta(book.language);
-                const audMeta = getAudienceMeta(book.audience);
+                const genreMeta = getGenreMeta(book.genre);
                 const isBorrowed = activeBorrows.some(
                   (b) => b.bookId === book.id
                 );
                 const canOpen = book.isFree || isBorrowed;
-                const coverColor =
-                  SPINE_COLORS[book.audience] || SPINE_COLORS.other;
+                const coverImg = getBookCoverImage(book.genre);
 
                 return (
                   <article
@@ -715,36 +821,52 @@ export function LibraryCatalog({
                     className="bg-white rounded-2xl border border-[#e7dfd3] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs hover:border-[#c2410c] transition"
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
-                      <span
-                        className={`w-12 h-14 rounded-xl ${coverColor} text-white flex items-center justify-center text-2xl shrink-0`}
-                      >
-                        {book.coverEmoji || "📖"}
-                      </span>
+                      <div className="w-16 h-16 rounded-xl bg-[#faf6ef] border border-[#e7dfd3] flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+                        <img
+                          src={coverImg}
+                          alt={book.title}
+                          className="h-full w-auto object-contain mix-blend-multiply"
+                        />
+                      </div>
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-bold text-base text-[#1e1b18]">
                             {book.title}
                           </h3>
                           <span className="px-2 py-0.5 rounded-full bg-[#faf6ef] border border-[#e7dfd3] text-[11px] font-bold">
-                            {isHi ? langMeta.nativeLabel : langMeta.label} •{" "}
-                            {isHi ? audMeta.hindiLabel : audMeta.label}
+                            {isHi ? langMeta.nativeLabel : langMeta.label}
+                            {genreMeta
+                              ? ` • ${
+                                  isHi
+                                    ? genreMeta.hindiLabel
+                                    : genreMeta.label
+                                }`
+                              : ""}
                           </span>
                         </div>
-                        <p className="text-xs text-[#5c5346]">
-                          {isHi ? `लेखक: ${book.author}` : `By ${book.author}`} •{" "}
-                          {isHi
-                            ? `${book.readCount} बार पढ़ी`
-                            : `${book.readCount} reads`}
+                        <p className="text-xs text-[#5c5346] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <span className="inline-flex items-center gap-1 font-semibold">
+                            <User className="w-3 h-3 text-[#c2410c]" />
+                            {book.author}
+                          </span>
+                          {book.readCount > 0 && (
+                            <span>
+                              •{" "}
+                              {isHi
+                                ? `${book.readCount} बार पढ़ी`
+                                : `${book.readCount} reads`}
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
                       {canOpen ? (
                         <>
                           <Link
                             href={`/books/${book.id}`}
-                            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#1e1b18] text-white text-sm font-bold flex items-center gap-1.5"
+                            className="flex-1 sm:flex-initial min-h-[46px] px-4 py-2 rounded-xl bg-[#1e1b18] text-white text-sm font-bold flex items-center justify-center gap-1.5"
                           >
                             <BookOpen className="w-4 h-4" />
                             <span>{isHi ? "पढ़ें" : "Read"}</span>
@@ -752,7 +874,7 @@ export function LibraryCatalog({
                           {book.hasText && (
                             <Link
                               href={`/books/${book.id}?listen=1`}
-                              className="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold flex items-center gap-1.5"
+                              className="flex-1 sm:flex-initial min-h-[46px] px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-1.5"
                             >
                               <Headphones className="w-4 h-4" />
                               <span>{isHi ? "सुनो" : "Listen"}</span>
@@ -764,7 +886,7 @@ export function LibraryCatalog({
                           type="button"
                           disabled={borrowingId === book.id}
                           onClick={() => handleBorrow(book)}
-                          className="min-h-[42px] px-4 py-2 rounded-xl bg-[#c2410c] text-white text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+                          className="w-full sm:w-auto min-h-[46px] px-4 py-2 rounded-xl bg-[#c2410c] text-white text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Lock className="w-4 h-4" />
                           <span>
