@@ -366,7 +366,7 @@ export function LibraryCatalog({
           </div>
         )}
 
-        {/* Browse the Stacks (Open Library 3-book fanned cards with outward bulge on hover) */}
+        {/* Browse the Stacks (real hardcover book stack images) */}
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-[#1e1b18]">
             {isHi ? "श्रेणियाँ देखें" : "Browse the stacks"}
@@ -378,22 +378,18 @@ export function LibraryCatalog({
                 setSelectedGenre("all");
                 setSelectedAudience("all");
               }}
-              className={`group shrink-0 w-32 p-3 rounded-2xl border text-center transition-all duration-200 cursor-pointer hover:scale-105 hover:-translate-y-1.5 hover:shadow-lg ${
+              className={`group shrink-0 w-36 p-2.5 rounded-2xl border text-center transition-all duration-200 cursor-pointer hover:scale-105 hover:-translate-y-1.5 hover:shadow-lg ${
                 selectedGenre === "all" && selectedAudience === "all"
                   ? "bg-[#eef5fc] border-[#3b82f6] ring-2 ring-[#3b82f6]/20"
                   : "bg-white border-[#e7dfd3] hover:border-[#c2410c]"
               }`}
             >
-              <div className="h-16 flex items-center justify-center mb-2 relative">
-                <span className="w-8 h-12 rounded-md bg-amber-600 text-white text-xs flex items-center justify-center shadow -rotate-6 transition-transform duration-200 group-hover:-rotate-12 group-hover:-translate-x-1">
-                  📖
-                </span>
-                <span className="w-9 h-14 rounded-md bg-[#c2410c] text-white text-base flex items-center justify-center shadow-md -mx-2.5 z-10 transition-transform duration-200 group-hover:scale-110">
-                  📚
-                </span>
-                <span className="w-8 h-12 rounded-md bg-emerald-700 text-white text-xs flex items-center justify-center shadow rotate-6 transition-transform duration-200 group-hover:rotate-12 group-hover:translate-x-1">
-                  ✨
-                </span>
+              <div className="h-20 flex items-center justify-center mb-1.5 overflow-hidden">
+                <img
+                  src="/stacks/featured.jpg"
+                  alt={isHi ? "प्रमुख किताबें" : "Featured books"}
+                  className="h-20 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+                />
               </div>
               <div className="font-bold text-xs text-[#1e1b18]">
                 {isHi ? "प्रमुख" : "Featured"}
@@ -409,28 +405,18 @@ export function LibraryCatalog({
                   setSelectedGenre(g.key);
                   setSelectedAudience("all");
                 }}
-                className={`group shrink-0 w-32 p-3 rounded-2xl border text-center transition-all duration-200 cursor-pointer hover:scale-105 hover:-translate-y-1.5 hover:shadow-lg ${
+                className={`group shrink-0 w-36 p-2.5 rounded-2xl border text-center transition-all duration-200 cursor-pointer hover:scale-105 hover:-translate-y-1.5 hover:shadow-lg ${
                   selectedGenre === g.key
                     ? "bg-[#eef5fc] border-[#3b82f6] ring-2 ring-[#3b82f6]/20"
                     : "bg-white border-[#e7dfd3] hover:border-[#c2410c]"
                 }`}
               >
-                <div className="h-16 flex items-center justify-center mb-2 relative">
-                  <span
-                    className={`w-8 h-12 rounded-md ${g.colors[0]} text-white/90 text-[10px] flex items-center justify-center shadow -rotate-6 transition-transform duration-200 group-hover:-rotate-12 group-hover:-translate-x-1`}
-                  >
-                    {g.emoji}
-                  </span>
-                  <span
-                    className={`w-9 h-14 rounded-md ${g.colors[1]} text-white text-lg flex items-center justify-center shadow-md -mx-2.5 z-10 transition-transform duration-200 group-hover:scale-110`}
-                  >
-                    {g.emoji}
-                  </span>
-                  <span
-                    className={`w-8 h-12 rounded-md ${g.colors[2]} text-white/90 text-[10px] flex items-center justify-center shadow rotate-6 transition-transform duration-200 group-hover:rotate-12 group-hover:translate-x-1`}
-                  >
-                    {g.emoji}
-                  </span>
+                <div className="h-20 flex items-center justify-center mb-1.5 overflow-hidden">
+                  <img
+                    src={`/stacks/${g.key}.jpg`}
+                    alt={`${g.label} books`}
+                    className="h-20 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+                  />
                 </div>
                 <div className="font-bold text-xs text-[#1e1b18] truncate">
                   {isHi ? g.hindiLabel : g.label}
