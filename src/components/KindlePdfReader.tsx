@@ -30,6 +30,7 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
   const canvasLeftRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRightRef = useRef<HTMLCanvasElement | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const renderSeqRef = useRef(0);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const pdfDocRef = useRef<any>(null);
 
@@ -51,12 +52,15 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
       maxWidth: number,
       maxHeight: number,
       scaleMult: number,
-      rot: number
+      rot: number,
+      seq: number
     ) => {
       const pdfDoc = pdfDocRef.current;
       if (!pdfDoc || !canvas || num < 1 || num > pdfDoc.numPages) return;
 
       const page = await pdfDoc.getPage(num);
+      if (seq !== renderSeqRef.current) return;
+
       const baseViewport = page.getViewport({ scale: 1, rotation: rot });
       const fitScale = Math.min(
         maxWidth / baseViewport.width,
@@ -77,9 +81,11 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       await page.render({ canvasContext: ctx, viewport }).promise;
+      if (seq !== renderSeqRef.current) return;
 
       try {
         const textContent = await page.getTextContent();
+        if (seq !== renderSeqRef.current) return;
         const extracted = textContent.items
           .map((item: { str?: string }) => item.str || "")
           .join(" ")
@@ -99,29 +105,38 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
     const stage = stageRef.current;
     if (!pdfDoc || !stage) return;
 
-    const maxH = Math.max(360, stage.clientHeight - 28);
-    const totalW = Math.max(280, stage.clientWidth - 40);
-    const singleMaxW = twoPage ? Math.floor((totalW - 24) / 2) : totalW;
+    const seq = ++renderSeqRef.current;
+    const maxH = Math.max(240, stage.clientHeight - 40);
+    const totalW = Math.max(260, stage.clientWidth - 48);
+    const singleMaxW = twoPage ? Math.floor((totalW - 16) / 2) : totalW;
 
-    await renderSingleCanvas(
-      pageNum,
-      canvasLeftRef.current,
-      singleMaxW,
-      maxH,
-      zoom,
-      rotation
-    );
-
-    if (twoPage && pageNum + 1 <= pdfDoc.numPages) {
-      await renderSingleCanvas(
-        pageNum + 1,
-        canvasRightRef.current,
+    const tasks = [
+      renderSingleCanvas(
+        pageNum,
+        canvasLeftRef.current,
         singleMaxW,
         maxH,
         zoom,
-        rotation
+        rotation,
+        seq
+      ),
+    ];
+
+    if (twoPage && pageNum + 1 <= pdfDoc.numPages) {
+      tasks.push(
+        renderSingleCanvas(
+          pageNum + 1,
+          canvasRightRef.current,
+          singleMaxW,
+          maxH,
+          zoom,
+          rotation,
+          seq
+        )
       );
     }
+
+    await Promise.all(tasks);
   }, [pageNum, zoom, rotation, twoPage, renderSingleCanvas]);
 
   useEffect(() => {
@@ -167,6 +182,12 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
       renderCurrentView();
     }
   }, [loading, numPages, renderCurrentView]);
+
+  useEffect(() => {
+    if (stageRef.current) {
+      stageRef.current.scrollTop = 0;
+    }
+  }, [pageNum]);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -240,7 +261,9 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
   return (
     <div
       ref={wrapperRef}
-      className="flex flex-col bg-[#2b2b2b] text-white min-h-[calc(100vh-64px)] select-none"
+      className={`flex flex-col bg-[#2b2b2b] text-white overflow-hidden select-none ${
+        isFullscreen ? "h-screen" : "h-[calc(100vh-64px)]"
+      }`}
     >
       {/* Edge-style Dark Reader Toolbar */}
       <div className="bg-[#333333] border-b border-[#444444] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -361,7 +384,7 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
           if (dx > 50) goPrev();
           if (dx < -50) goNext();
         }}
-        className="relative flex-1 flex items-center justify-center p-3 sm:p-5 overflow-hidden"
+        className="relative flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 overflow-auto"
       >
         {loading && (
           <div className="text-sm text-white/80">
@@ -395,15 +418,15 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
               <ChevronLeft className="w-6 h-6" />
             </button>
 
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex items-center justify-center gap-4 m-auto shrink-0">
               <canvas
                 ref={canvasLeftRef}
-                className="shadow-2xl bg-white max-w-full"
+                className="shadow-2xl bg-white shrink-0"
               />
               {twoPage && pageNum + 1 <= numPages && (
                 <canvas
                   ref={canvasRightRef}
-                  className="shadow-2xl bg-white max-w-full hidden md:block"
+                  className="shadow-2xl bg-white shrink-0 hidden md:block"
                 />
               )}
             </div>
