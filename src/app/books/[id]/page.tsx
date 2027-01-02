@@ -10,6 +10,7 @@ import { isSafeBookUrl } from "@/lib/http";
 import { TtsPlayer } from "@/components/TtsPlayer";
 import { KindlePdfReader } from "@/components/KindlePdfReader";
 import { getBookorbitBookById } from "@/lib/bookorbit";
+import { getLocalPdfBookById } from "@/lib/localPdfs";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,16 @@ export default async function BookReaderPage({
 }) {
   const { id } = await params;
   const { listen } = await searchParams;
+
+  if (id.startsWith("local-")) {
+    const localBook = getLocalPdfBookById(id);
+    if (!localBook || !localBook.externalUrl) notFound();
+    return (
+      <div className="w-screen relative left-1/2 -translate-x-1/2 -mt-6 -mb-10">
+        <KindlePdfReader pdfUrl={localBook.externalUrl} title={localBook.title} />
+      </div>
+    );
+  }
 
   if (id.startsWith("gh-")) {
     const ghBook = await getBookorbitBookById(id);

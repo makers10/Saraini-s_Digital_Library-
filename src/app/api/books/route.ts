@@ -3,6 +3,7 @@ import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "@/db";
 import { books, readingLogs } from "@/db/schema";
 import { fetchBookorbitBooks } from "@/lib/bookorbit";
+import { getLocalPdfBooks } from "@/lib/localPdfs";
 
 export async function GET(req: Request) {
   try {
@@ -74,11 +75,20 @@ export async function GET(req: Request) {
       readCount: readMap.get(r.id) ?? 0,
     }));
 
+    const localAll = getLocalPdfBooks();
     const existingUrls = new Set(
       dbBooks.map((b) => b.externalUrl).filter(Boolean)
     );
     const qLower = q?.toLowerCase();
-    const filteredGh = ghAll.filter((b) => {
+    const matchesFilter = (b: {
+      externalUrl: string | null;
+      language: string;
+      audience: string;
+      genre: string;
+      title: string;
+      author: string;
+      description: string;
+    }) => {
       if (existingUrls.has(b.externalUrl)) return false;
       if (language && language !== "all" && b.language !== language) return false;
       if (audience && audience !== "all" && b.audience !== audience) return false;
@@ -92,10 +102,15 @@ export async function GET(req: Request) {
         return false;
       }
       return true;
-    });
+    };
+    const filteredLocal = localAll.filter(matchesFilter);
+    for (const b of filteredLocal) {
+      if (b.externalUrl) existingUrls.add(b.externalUrl);
+    }
+    const filteredGh = ghAll.filter(matchesFilter);
 
     return NextResponse.json({
-      books: [...dbBooks, ...filteredGh],
+      books: [...dbBooks, ...filteredLocal, ...filteredGh],
     });
   } catch (err) {
     console.error("GET /api/books error:", err);

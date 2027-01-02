@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { books, readingLogs } from "@/db/schema";
 import { LibraryCatalog, type CatalogBook } from "@/components/LibraryCatalog";
 import { fetchBookorbitBooks } from "@/lib/bookorbit";
+import { getLocalPdfBooks } from "@/lib/localPdfs";
 
 export const dynamic = "force-dynamic";
 
@@ -45,12 +46,18 @@ export default async function HomePage() {
     dbBooks = [];
   }
 
+  const localBooks = getLocalPdfBooks();
   const ghBooks = await fetchBookorbitBooks();
   const existingUrls = new Set(
     dbBooks.map((b) => b.externalUrl).filter(Boolean)
   );
+  const dedupLocal = localBooks.filter((b) => !existingUrls.has(b.externalUrl));
+  for (const b of dedupLocal) {
+    if (b.externalUrl) existingUrls.add(b.externalUrl);
+  }
   const mergedBooks = [
     ...dbBooks,
+    ...dedupLocal,
     ...ghBooks.filter((b) => !existingUrls.has(b.externalUrl)),
   ];
 
