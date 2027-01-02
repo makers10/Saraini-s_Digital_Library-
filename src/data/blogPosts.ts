@@ -2,6 +2,14 @@ export interface BlogPost {
   slug: string;
   emoji: string;
   readMinutes: number;
+  categoryHi: string;
+  categoryEn: string;
+  authorHi: string;
+  authorEn: string;
+  publishedDate: string; // ISO YYYY-MM-DD
+  thumbnail: string;
+  thumbnailFit: "cover" | "contain";
+  relatedSlugs: string[];
   titleHi: string;
   titleEn: string;
   summaryHi: string;
@@ -15,6 +23,18 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "why-reading-matters-village",
     emoji: "📚",
     readMinutes: 3,
+    categoryHi: "पठन संस्कृति",
+    categoryEn: "Reading Culture",
+    authorHi: "सरैनी संपादकीय टीम",
+    authorEn: "Saraini Editorial Team",
+    publishedDate: "2026-12-18",
+    thumbnail: "/blog-reading.jpg",
+    thumbnailFit: "cover",
+    relatedSlugs: [
+      "reading-habit-for-children",
+      "listening-for-elders-and-all",
+      "fifteen-minutes-daily-for-students",
+    ],
     titleHi: "पढ़ना क्यों ज़रूरी है? गाँव के हर घर में किताबों की शक्ति",
     titleEn: "Why Reading Matters: The Power of Books in Every Village Home",
     summaryHi:
@@ -36,6 +56,18 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "reading-habit-for-children",
     emoji: "🧸",
     readMinutes: 3,
+    categoryHi: "बच्चे व परिवार",
+    categoryEn: "Kids & Family",
+    authorHi: "सरैनी पाठक मंच",
+    authorEn: "Saraini Readers Circle",
+    publishedDate: "2026-12-22",
+    thumbnail: "/stacks/kids.jpg",
+    thumbnailFit: "contain",
+    relatedSlugs: [
+      "why-reading-matters-village",
+      "fifteen-minutes-daily-for-students",
+      "listening-for-elders-and-all",
+    ],
     titleHi: "बच्चों में पढ़ने की आदत कैसे डालें — मोबाइल से कहानियों की ओर",
     titleEn: "Building a Reading Habit in Children: From Endless Scrolling to Stories",
     summaryHi:
@@ -57,6 +89,18 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "listening-for-elders-and-all",
     emoji: "🪔",
     readMinutes: 2,
+    categoryHi: "श्रवण साहित्य",
+    categoryEn: "Audio Learning",
+    authorHi: "सरैनी संपादकीय टीम",
+    authorEn: "Saraini Editorial Team",
+    publishedDate: "2026-12-27",
+    thumbnail: "/stacks/religion.jpg",
+    thumbnailFit: "contain",
+    relatedSlugs: [
+      "why-reading-matters-village",
+      "reading-habit-for-children",
+      "fifteen-minutes-daily-for-students",
+    ],
     titleHi: "जो पढ़ नहीं सकते, वे भी सुनकर सीख सकते हैं — बुज़ुर्गों का पुस्तकालय",
     titleEn: "A Library for Elders & Non-Readers Too: Learning by Listening",
     summaryHi:
@@ -78,6 +122,18 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "fifteen-minutes-daily-for-students",
     emoji: "🎒",
     readMinutes: 3,
+    categoryHi: "छात्र व अध्ययन",
+    categoryEn: "Students & Study",
+    authorHi: "सरैनी अध्ययन समूह",
+    authorEn: "Saraini Study Desk",
+    publishedDate: "2027-01-01",
+    thumbnail: "/stacks/self-help.jpg",
+    thumbnailFit: "contain",
+    relatedSlugs: [
+      "reading-habit-for-children",
+      "why-reading-matters-village",
+      "listening-for-elders-and-all",
+    ],
     titleHi: "छात्रों और युवाओं के लिए रोज़ 15 मिनट पढ़ने के 5 बड़े फायदे",
     titleEn: "5 Benefits of Reading 15 Minutes Daily for Students and Youth",
     summaryHi:
@@ -100,3 +156,26 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ];
+
+export function getBlogPostBySlug(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find((p) => p.slug === slug);
+}
+
+export function getRelatedPosts(post: BlogPost): BlogPost[] {
+  const fromList = post.relatedSlugs
+    .map((s) => getBlogPostBySlug(s))
+    .filter((p): p is BlogPost => Boolean(p && p.slug !== post.slug));
+  if (fromList.length > 0) return fromList;
+  return BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+}
+
+export function formatBlogDate(isoDate: string, isHi: boolean): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return isoDate;
+  return d.toLocaleDateString(isHi ? "hi-IN" : "en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

@@ -1,9 +1,27 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BookOpenText, Pause, Quote, Volume2 } from "lucide-react";
-import { BLOG_POSTS, type BlogPost } from "@/data/blogPosts";
+import {
+  ArrowRight,
+  BookOpenText,
+  Calendar,
+  Clock,
+  Pause,
+  Play,
+  Quote,
+  Square,
+  User,
+  Volume2,
+} from "lucide-react";
+import {
+  BLOG_POSTS,
+  formatBlogDate,
+  type BlogPost,
+} from "@/data/blogPosts";
 import { useUiLang } from "@/components/LanguageContext";
+
+const SPEEDS = [0.75, 1, 1.25, 1.5] as const;
 
 const HINDI_POET_QUOTES = [
   {
@@ -55,6 +73,8 @@ export default function BlogPage() {
   const isHi = uiLang === "hi";
   const [viewMode, setViewMode] = useState<"auto" | "both">("auto");
   const [speakingSlug, setSpeakingSlug] = useState<string | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [rate, setRate] = useState<number>(1);
 
   useEffect(() => {
     return () => {
@@ -64,15 +84,8 @@ export default function BlogPage() {
     };
   }, []);
 
-  const toggleSpeak = (post: BlogPost) => {
+  const startSpeak = (post: BlogPost, speed: number) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-
-    if (speakingSlug === post.slug) {
-      window.speechSynthesis.cancel();
-      setSpeakingSlug(null);
-      return;
-    }
-
     window.speechSynthesis.cancel();
     const text = isHi
       ? `${post.titleHi}. ${post.bodyHi.join(" ")}`
@@ -80,17 +93,51 @@ export default function BlogPage() {
 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = isHi ? "hi-IN" : "en-IN";
-    utterance.rate = 0.95;
-    utterance.onend = () => setSpeakingSlug(null);
-    utterance.onerror = () => setSpeakingSlug(null);
+    utterance.rate = speed;
+    utterance.onend = () => {
+      setSpeakingSlug(null);
+      setIsPaused(false);
+    };
+    utterance.onerror = () => {
+      setSpeakingSlug(null);
+      setIsPaused(false);
+    };
 
     setSpeakingSlug(post.slug);
+    setIsPaused(false);
     window.speechSynthesis.speak(utterance);
   };
 
+  const toggleSpeak = (post: BlogPost) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+    if (speakingSlug === post.slug) {
+      if (isPaused) {
+        window.speechSynthesis.resume();
+        setIsPaused(false);
+      } else {
+        window.speechSynthesis.pause();
+        setIsPaused(true);
+      }
+      return;
+    }
+
+    startSpeak(post, rate);
+  };
+
+  const stopSpeak = () => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeakingSlug(null);
+    setIsPaused(false);
+  };
+
+  const activePost = BLOG_POSTS.find((p) => p.slug === speakingSlug) ?? null;
+
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      {/* Editorial Blog Hero with Picture */}
+    <div className="max-w-5xl mx-auto space-y-6">
+      {/* Editorial Blog Hero */}
       <section className="bg-white rounded-3xl border border-[#e7dfd3] overflow-hidden shadow-xs">
         <div className="relative h-56 sm:h-72 w-full">
           <img
@@ -117,8 +164,8 @@ export default function BlogPage() {
         <div className="px-6 py-3.5 bg-[#faf6ef] border-t border-[#e7dfd3] flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs sm:text-sm font-semibold text-[#5c5346]">
             {isHi
-              ? "सुनने के लिए किसी भी लेख पर 'सुनो' दबाएँ।"
-              : "Tap Listen on any article to hear it read aloud."}
+              ? "पूरा लेख पढ़ने के लिए कार्ड पर क्लिक करें या ऑडियो के लिए 'सुनो' दबाएँ।"
+              : "Tap any article to read in full, or press Listen for audio playback."}
           </span>
           <button
             type="button"
@@ -133,6 +180,214 @@ export default function BlogPage() {
               ? "हिंदी + English दोनों पढ़ें"
               : "Read Hindi + English Together"}
           </button>
+        </div>
+      </section>
+
+      {/* Prominent Sticky-style Audio Bar when an article is playing */}
+      {activePost && (
+        <div
+          role="region"
+          aria-label="Audio controls"
+          className="rounded-2xl bg-[#1e1b18] text-white p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <span
+              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                isPaused ? "bg-amber-600" : "bg-[#c2410c] animate-pulse"
+              }`}
+            >
+              <Volume2 className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="text-xs text-white/70 font-semibold">
+                {isPaused
+                  ? isHi
+                    ? "ऑडियो रुका हुआ है"
+                    : "Paused"
+                  : isHi
+                  ? "अभी चल रहा है"
+                  : "Now playing"}
+              </div>
+              <div className="text-sm font-bold truncate max-w-[260px] sm:max-w-sm">
+                {isHi ? activePost.titleHi : activePost.titleEn}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => toggleSpeak(activePost)}
+              className="min-h-[40px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              {isPaused ? (
+                <>
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>{isHi ? "जारी रखें" : "Resume"}</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="w-4 h-4 fill-current" />
+                  <span>{isHi ? "रोकें" : "Pause"}</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={stopSpeak}
+              className="min-h-[40px] px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer"
+            >
+              <Square className="w-3.5 h-3.5 fill-current" />
+              <span>{isHi ? "बंद" : "Stop"}</span>
+            </button>
+            <div className="flex items-center gap-1 ml-1">
+              {SPEEDS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => {
+                    setRate(s);
+                    startSpeak(activePost, s);
+                  }}
+                  className={`px-2 py-1 rounded-lg text-xs font-bold border cursor-pointer ${
+                    rate === s
+                      ? "bg-white text-[#1e1b18] border-white"
+                      : "border-white/25 text-white/80 hover:border-white"
+                  }`}
+                >
+                  {s}×
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Articles Grid with Thumbnails, Author & Publication Date */}
+      <section className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {BLOG_POSTS.map((post) => {
+            const isActive = speakingSlug === post.slug;
+            const showHi = viewMode === "both" || isHi;
+            const showEn = viewMode === "both" || !isHi;
+
+            return (
+              <article
+                key={post.slug}
+                className="group bg-white rounded-3xl border border-[#e7dfd3] hover:border-[#c2410c] overflow-hidden shadow-xs hover:shadow-md transition flex flex-col"
+              >
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className={`block h-48 w-full overflow-hidden border-b border-[#f2ece1] ${
+                    post.thumbnailFit === "contain"
+                      ? "bg-[#faf6ef] flex items-center justify-center p-4"
+                      : "bg-[#1e1510]"
+                  }`}
+                >
+                  <img
+                    src={post.thumbnail}
+                    alt={isHi ? post.titleHi : post.titleEn}
+                    className={
+                      post.thumbnailFit === "contain"
+                        ? "h-full w-auto max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                        : "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    }
+                  />
+                </Link>
+
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#faf6ef] border border-[#e7dfd3] text-[#c2410c] font-bold">
+                        <span>{post.emoji}</span>
+                        <span>{isHi ? post.categoryHi : post.categoryEn}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[#5c5346]">
+                        <Clock className="w-3.5 h-3.5" />
+                        {isHi
+                          ? `${post.readMinutes} मिनट`
+                          : `${post.readMinutes} min read`}
+                      </span>
+                    </div>
+
+                    <Link href={`/blog/${post.slug}`} className="block space-y-1">
+                      {showHi && (
+                        <h2 className="text-lg font-bold text-[#1e1b18] group-hover:text-[#c2410c] leading-snug transition-colors">
+                          {post.titleHi}
+                        </h2>
+                      )}
+                      {showEn && (
+                        <h2
+                          className={`font-bold leading-snug transition-colors ${
+                            showHi
+                              ? "text-sm text-[#5c5346]"
+                              : "text-lg text-[#1e1b18] group-hover:text-[#c2410c]"
+                          }`}
+                        >
+                          {post.titleEn}
+                        </h2>
+                      )}
+                    </Link>
+
+                    <p className="text-sm text-[#5c5346] leading-relaxed line-clamp-2">
+                      {isHi ? post.summaryHi : post.summaryEn}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5c5346] pt-1">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#1e1b18]">
+                        <User className="w-3.5 h-3.5 text-[#c2410c]" />
+                        {isHi ? post.authorHi : post.authorEn}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-[#c2410c]" />
+                        <time dateTime={post.publishedDate}>
+                          {formatBlogDate(post.publishedDate, isHi)}
+                        </time>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Card Footer: Prominent Audio Button + Read Article Link */}
+                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#f2ece1]">
+                    <button
+                      type="button"
+                      onClick={() => toggleSpeak(post)}
+                      className={`min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition ${
+                        isActive && !isPaused
+                          ? "bg-amber-500 text-[#1e1b18] hover:bg-amber-600"
+                          : "bg-emerald-700 text-white hover:bg-emerald-800"
+                      }`}
+                    >
+                      {isActive && !isPaused ? (
+                        <>
+                          <Pause className="w-4 h-4 fill-current" />
+                          <span>{isHi ? "रोकें" : "Pause"}</span>
+                        </>
+                      ) : isActive && isPaused ? (
+                        <>
+                          <Play className="w-4 h-4 fill-current" />
+                          <span>{isHi ? "जारी रखें" : "Resume"}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4" />
+                          <span>{isHi ? "सुनो" : "Listen"}</span>
+                        </>
+                      )}
+                    </button>
+
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#c2410c] hover:underline"
+                    >
+                      <span>{isHi ? "पूरा लेख पढ़ें" : "Read Article"}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -167,93 +422,6 @@ export default function BlogPage() {
           ))}
         </div>
       </section>
-
-      {/* Articles */}
-      <div className="space-y-5">
-        {BLOG_POSTS.map((post) => {
-          const isSpeaking = speakingSlug === post.slug;
-          const showHi = viewMode === "both" || isHi;
-          const showEn = viewMode === "both" || !isHi;
-
-          return (
-            <article
-              key={post.slug}
-              className="bg-white rounded-3xl border border-[#e7dfd3] p-6 sm:p-8 space-y-4 shadow-xs"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex items-start gap-3">
-                  <span className="w-12 h-12 rounded-2xl bg-[#faf6ef] border border-[#e7dfd3] flex items-center justify-center text-2xl shrink-0">
-                    {post.emoji}
-                  </span>
-                  <div>
-                    {showHi && (
-                      <h2 className="text-lg sm:text-xl font-bold text-[#1e1b18]">
-                        {post.titleHi}
-                      </h2>
-                    )}
-                    {showEn && (
-                      <h2
-                        className={`font-bold text-[#1e1b18] ${
-                          showHi
-                            ? "text-base text-[#5c5346] mt-0.5"
-                            : "text-lg sm:text-xl"
-                        }`}
-                      >
-                        {post.titleEn}
-                      </h2>
-                    )}
-                    <p className="text-xs font-semibold text-[#c2410c] mt-1">
-                      {isHi
-                        ? `${post.readMinutes} मिनट पठन`
-                        : `${post.readMinutes} min read`}
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => toggleSpeak(post)}
-                  className={`min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer ${
-                    isSpeaking
-                      ? "bg-[#c2410c] text-white"
-                      : "bg-emerald-700 text-white hover:bg-emerald-800"
-                  }`}
-                >
-                  {isSpeaking ? (
-                    <>
-                      <Pause className="w-4 h-4" />
-                      <span>{isHi ? "रोकें" : "Stop"}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Volume2 className="w-4 h-4" />
-                      <span>{isHi ? "सुनो" : "Listen"}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {showHi && (
-                <div className="space-y-2.5 text-[#2a2520] text-base leading-relaxed">
-                  {post.bodyHi.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
-                </div>
-              )}
-
-              {showHi && showEn && <hr className="border-[#f2ece1]" />}
-
-              {showEn && (
-                <div className="space-y-2.5 text-[#3f3831] text-sm sm:text-base leading-relaxed">
-                  {post.bodyEn.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
     </div>
   );
 }
