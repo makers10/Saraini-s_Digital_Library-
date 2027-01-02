@@ -32,6 +32,8 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
   const touchStartX = useRef<number | null>(null);
   const renderSeqRef = useRef(0);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const renderTasksRef = useRef<any[]>([]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const pdfDocRef = useRef<any>(null);
 
   const [pageNum, setPageNum] = useState(1);
@@ -42,6 +44,8 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
   const [twoPage, setTwoPage] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [renderingPage, setRenderingPage] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [accessibleText, setAccessibleText] = useState("");
 
@@ -80,7 +84,21 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
 
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      await page.render({ canvasContext: ctx, viewport }).promise;
+      const renderTask = page.render({ canvasContext: ctx, viewport });
+      renderTasksRef.current.push(renderTask);
+      try {
+        await renderTask.promise;
+      } catch (err) {
+        if (
+          err &&
+          typeof err === "object" &&
+          "name" in err &&
+          err.name === "RenderingCancelledException"
+        ) {
+          return;
+        }
+        throw err;
+      }
       if (seq !== renderSeqRef.current) return;
 
       try {
@@ -106,41 +124,71 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
     if (!pdfDoc || !stage) return;
 
     const seq = ++renderSeqRef.current;
+    for (const task of renderTasksRef.current) {
+      try {
+        task.cancel();
+      } catch {
+        // Ignore already-completed render tasks
+      }
+    }
+    renderTasksRef.current = [];
+    setRenderingPage(true);
+
     const maxH = Math.max(240, stage.clientHeight - 40);
     const totalW = Math.max(260, stage.clientWidth - 48);
     const singleMaxW = twoPage ? Math.floor((totalW - 16) / 2) : totalW;
 
-    const tasks = [
-      renderSingleCanvas(
-        pageNum,
-        canvasLeftRef.current,
-        singleMaxW,
-        maxH,
-        zoom,
-        rotation,
-        seq
-      ),
-    ];
-
-    if (twoPage && pageNum + 1 <= pdfDoc.numPages) {
-      tasks.push(
+    try {
+      const tasks = [
         renderSingleCanvas(
-          pageNum + 1,
-          canvasRightRef.current,
+          pageNum,
+          canvasLeftRef.current,
           singleMaxW,
           maxH,
           zoom,
           rotation,
           seq
-        )
-      );
-    }
+        ),
+      ];
 
-    await Promise.all(tasks);
-  }, [pageNum, zoom, rotation, twoPage, renderSingleCanvas]);
+      if (twoPage && pageNum + 1 <= pdfDoc.numPages) {
+        tasks.push(
+          renderSingleCanvas(
+            pageNum + 1,
+            canvasRightRef.current,
+            singleMaxW,
+            maxH,
+            zoom,
+            rotation,
+            seq
+          )
+        );
+      }
+
+      await Promise.all(tasks);
+      if (seq === renderSeqRef.current) {
+        setError(null);
+      }
+    } catch (err) {
+      if (seq === renderSeqRef.current) {
+        console.error("PDF page render error:", err);
+        setError(
+          isHi
+            ? "यह पृष्ठ रेंडर नहीं हो सका। पुनः प्रयास करें या PDF डाउनलोड करें।"
+            : "Could not display this page. Please retry or download the PDF."
+        );
+      }
+    } finally {
+      if (seq === renderSeqRef.current) {
+        setRenderingPage(false);
+      }
+    }
+  }, [pageNum, zoom, rotation, twoPage, renderSingleCanvas, isHi]);
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let loadingTask: any = null;
 
     (async () => {
       await Promise.resolve();
@@ -150,21 +198,25 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
       try {
         const pdfjsLib = await import("pdfjs-dist");
         pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-        const loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
+        loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
         const doc = await loadingTask.promise;
-        if (cancelled) return;
+        if (cancelled) {
+          loadingTask?.destroy?.().catch(() => {});
+          return;
+        }
         pdfDocRef.current = doc;
         setNumPages(doc.numPages);
         setPageNum(1);
         setPageInput("1");
+        setZoom(1);
         setLoading(false);
       } catch (err) {
         console.error("PDF load error:", err);
         if (!cancelled) {
           setError(
             isHi
-              ? "PDF लोड नहीं हो सका। डाउनलोड बटन से खोलें।"
-              : "Could not render PDF inline. Use Download button."
+              ? "PDF लोड नहीं हो सका। पुनः प्रयास करें या डाउनलोड बटन से खोलें।"
+              : "Could not load this PDF. Please retry or open it directly."
           );
           setLoading(false);
         }
@@ -173,14 +225,31 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
 
     return () => {
       cancelled = true;
+      for (const task of renderTasksRef.current) {
+        try {
+          task.cancel();
+        } catch {
+          // Ignore already-completed render tasks
+        }
+      }
+      renderTasksRef.current = [];
+      if (loadingTask) {
+        Promise.resolve(loadingTask.destroy?.()).catch(() => {});
+      }
+      pdfDocRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pdfUrl]);
+  }, [pdfUrl, loadAttempt]);
 
   useEffect(() => {
-    if (!loading && numPages > 0) {
-      renderCurrentView();
-    }
+    if (loading || numPages <= 0) return;
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) renderCurrentView();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [loading, numPages, renderCurrentView]);
 
   useEffect(() => {
@@ -416,22 +485,42 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
             </div>
           )}
           {error && (
-            <div className="text-center space-y-3">
+            <div className="text-center space-y-4 max-w-md px-4">
               <p className="text-sm text-red-300">{error}</p>
-              <a
-                href={pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c2410c] text-white font-bold text-sm"
-              >
-                <Download className="w-4 h-4" />
-                <span>{isHi ? "PDF खोलें" : "Open PDF"}</span>
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (numPages > 0) {
+                      renderCurrentView();
+                    } else {
+                      setLoadAttempt((n) => n + 1);
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#1e1b18] font-bold text-sm hover:bg-white/90 cursor-pointer"
+                >
+                  <span>{isHi ? "पुनः प्रयास करें" : "Retry"}</span>
+                </button>
+                <a
+                  href={pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c2410c] text-white font-bold text-sm"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>{isHi ? "PDF खोलें" : "Open PDF"}</span>
+                </a>
+              </div>
             </div>
           )}
 
           {!loading && !error && (
             <>
+              {renderingPage && (
+                <div className="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/70 text-white/90 text-xs font-semibold z-20">
+                  {isHi ? "पृष्ठ लोड हो रहा है..." : "Rendering page..."}
+                </div>
+              )}
               <div className="flex items-center justify-center gap-4 m-auto shrink-0">
                 <canvas
                   ref={canvasLeftRef}

@@ -47,30 +47,60 @@ export default async function BookReaderPage({
   const bookId = Number(id);
   if (!bookId) notFound();
 
-  const [book] = await db
-    .select()
-    .from(books)
-    .where(eq(books.id, bookId))
-    .limit(1);
+  let book: typeof books.$inferSelect | undefined;
+  try {
+    const [found] = await db
+      .select()
+      .from(books)
+      .where(eq(books.id, bookId))
+      .limit(1);
+    book = found;
+  } catch (err) {
+    console.error("Failed to load book:", err);
+    return (
+      <div className="max-w-xl mx-auto bg-white rounded-3xl border border-[#e7dfd3] p-8 text-center space-y-4 shadow-sm">
+        <h1 className="text-2xl font-bold text-[#1e1b18]">
+          Could not open this book right now
+        </h1>
+        <p className="text-sm text-[#5c5346]">
+          The library database is temporarily unreachable. Please try again in a
+          moment.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link
+            href="/"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1e1b18] text-white font-bold inline-flex items-center gap-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Books</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (!book) notFound();
 
-  const user = await getCurrentUser();
+  const user = await getCurrentUser().catch(() => null);
 
   let hasAccess = book.isFree;
   if (!hasAccess && user) {
-    const [activeBorrow] = await db
-      .select()
-      .from(borrows)
-      .where(
-        and(
-          eq(borrows.userId, user.id),
-          eq(borrows.bookId, book.id),
-          gt(borrows.expiresAt, new Date())
+    try {
+      const [activeBorrow] = await db
+        .select()
+        .from(borrows)
+        .where(
+          and(
+            eq(borrows.userId, user.id),
+            eq(borrows.bookId, book.id),
+            gt(borrows.expiresAt, new Date())
+          )
         )
-      )
-      .limit(1);
-    hasAccess = Boolean(activeBorrow);
+        .limit(1);
+      hasAccess = Boolean(activeBorrow);
+    } catch {
+      hasAccess = false;
+    }
   }
 
   if (!hasAccess) {
@@ -95,12 +125,16 @@ export default async function BookReaderPage({
     );
   }
 
-  // Record book open (with userId if signed in, or null for open reader)
-  await db.insert(readingLogs).values({
-    userId: user?.id ?? null,
-    bookId: book.id,
-    action: book.sourceType === "text" ? "open" : "external_click",
-  });
+  // Record book open (non-blocking so logging errors never prevent reading)
+  try {
+    await db.insert(readingLogs).values({
+      userId: user?.id ?? null,
+      bookId: book.id,
+      action: book.sourceType === "text" ? "open" : "external_click",
+    });
+  } catch (err) {
+    console.error("readingLogs insert failed:", err);
+  }
 
   const langMeta = getLanguageMeta(book.language);
   const audMeta = getAudienceMeta(book.audience);

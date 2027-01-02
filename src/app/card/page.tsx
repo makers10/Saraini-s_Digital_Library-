@@ -65,6 +65,7 @@ export default function CardPage() {
   const [upiRequests, setUpiRequests] = useState<UpiRequest[]>([]);
 
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -73,17 +74,35 @@ export default function CardPage() {
 
   const loadMe = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
-      const res = await fetch("/api/auth/me");
-      const data = await res.json();
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) {
+        setLoadError(
+          data?.error ||
+            "Could not load your Library Card right now. Please check your connection and retry."
+        );
+        return;
+      }
       if (data?.user) {
         setUser(data.user);
-        const upiRes = await fetch("/api/wallet/upi");
-        const upiData = await upiRes.json();
-        if (upiData?.requests) setUpiRequests(upiData.requests);
+        try {
+          const upiRes = await fetch("/api/wallet/upi", { cache: "no-store" });
+          const upiData = await upiRes.json().catch(() => null);
+          if (upiRes.ok && upiData?.requests) {
+            setUpiRequests(upiData.requests);
+          }
+        } catch {
+          // Top-up history is secondary; keep card visible
+        }
       } else {
         setUser(null);
       }
+    } catch {
+      setLoadError(
+        "Network error while loading your Library Card. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -119,6 +138,8 @@ export default function CardPage() {
       if (data.profiles?.length > 0) {
         setSelectedCardId(data.profiles[0].cardId);
       }
+    } catch {
+      setError("Network error while looking up card. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -144,6 +165,8 @@ export default function CardPage() {
         return;
       }
       window.location.href = "/card";
+    } catch {
+      setError("Network error while signing in. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -173,6 +196,8 @@ export default function CardPage() {
         return;
       }
       window.location.href = "/card";
+    } catch {
+      setError("Network error while creating card. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -202,13 +227,19 @@ export default function CardPage() {
       );
       setUtrRef("");
       loadMe();
+    } catch {
+      setError("Network error while submitting UTR. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {
+      // Reload regardless so user can retry cleanly
+    }
     window.location.href = "/card";
   };
 
@@ -216,6 +247,21 @@ export default function CardPage() {
     return (
       <div className="max-w-lg mx-auto p-8 text-center text-[#5c5346]">
         Loading Library Card...
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="max-w-lg mx-auto bg-white rounded-3xl border border-[#e7dfd3] p-8 text-center space-y-4 shadow-xs">
+        <p className="text-sm text-red-700 font-medium">{loadError}</p>
+        <button
+          type="button"
+          onClick={loadMe}
+          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#c2410c] text-white font-bold text-sm hover:bg-[#9a3412] cursor-pointer"
+        >
+          Retry / पुनः प्रयास करें
+        </button>
       </div>
     );
   }

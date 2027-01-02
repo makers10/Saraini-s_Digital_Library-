@@ -86,8 +86,10 @@ export function TtsPlayer({
   const [showSettings, setShowSettings] = useState(false);
   const [showToc, setShowToc] = useState(false);
   const [supported, setSupported] = useState(true);
+  const [audioError, setAudioError] = useState<string | null>(null);
   const loggedRef = useRef(false);
   const playingRef = useRef(false);
+  const utteranceSeqRef = useRef(0);
 
   const langMeta = getLanguageMeta(language);
   const themeStyle = THEME_STYLES[theme];
@@ -111,7 +113,9 @@ export function TtsPlayer({
       return;
     }
 
+    const seq = ++utteranceSeqRef.current;
     window.speechSynthesis.cancel();
+    setAudioError(null);
     const utterance = new SpeechSynthesisUtterance(paragraphs[idx]);
     utterance.lang = langMeta.ttsLang;
     utterance.rate = playbackRate;
@@ -129,6 +133,7 @@ export function TtsPlayer({
     }
 
     utterance.onend = () => {
+      if (seq !== utteranceSeqRef.current) return;
       if (playingRef.current) {
         const next = idx + 1;
         setActiveIndex(next);
@@ -136,9 +141,16 @@ export function TtsPlayer({
       }
     };
 
-    utterance.onerror = () => {
+    utterance.onerror = (event) => {
+      if (seq !== utteranceSeqRef.current) return;
+      if (event.error === "canceled" || event.error === "interrupted") return;
       playingRef.current = false;
       setIsPlaying(false);
+      setAudioError(
+        isHi
+          ? "ऑडियो नहीं चल सका। कृपया दोबारा 'सुनो' दबाएँ।"
+          : "Audio playback failed. Please tap Listen again."
+      );
     };
 
     window.speechSynthesis.speak(utterance);
@@ -162,6 +174,7 @@ export function TtsPlayer({
   };
 
   const pauseListening = () => {
+    utteranceSeqRef.current += 1;
     playingRef.current = false;
     setIsPlaying(false);
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -198,8 +211,21 @@ export function TtsPlayer({
     );
   }
 
+  if (paragraphs.length === 0) {
+    return (
+      <div className="p-6 rounded-2xl bg-[#faf6ef] border border-[#e7dfd3] text-[#5c5346] text-center text-sm">
+        {isHi ? "इस किताब में कोई पाठ उपलब्ध नहीं है।" : "No readable text found in this book."}
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
+      {audioError && (
+        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-medium">
+          {audioError}
+        </div>
+      )}
       {/* Sticky Editorial Reader Toolbar */}
       <div className="sticky top-20 z-30 bg-white/95 backdrop-blur border border-[#e7dfd3] rounded-2xl p-3.5 shadow-md space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
