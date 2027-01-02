@@ -12,9 +12,9 @@ import {
   Lock,
   MessageCircle,
   Search,
+  X,
 } from "lucide-react";
 import {
-  AUDIENCES,
   GENRES,
   LANGUAGES,
   getAudienceMeta,
@@ -262,6 +262,50 @@ export function LibraryCatalog({
         </div>
       </div>
 
+      {/* Prominent Book Search Bar (above the fold) */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          document
+            .getElementById("catalog-results")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+        className="flex items-center gap-2"
+      >
+        <div className="relative flex-1">
+          <Search className="w-5 h-5 text-[#c2410c] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={
+              isHi
+                ? "किताब का नाम या लेखक खोजें..."
+                : "Search a book by title or author..."
+            }
+            aria-label={isHi ? "किताब खोजें" : "Search books"}
+            className="w-full pl-12 pr-10 py-3 rounded-2xl bg-white border-2 border-[#e7dfd3] focus:outline-none focus:border-[#c2410c] text-sm sm:text-base text-[#1e1b18] placeholder:text-[#7c7265] shadow-xs transition"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label={isHi ? "खोज साफ करें" : "Clear search"}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#5c5346] hover:bg-[#faf6ef] cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+        <button
+          type="submit"
+          className="px-5 py-3 rounded-2xl bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-sm shadow-xs transition cursor-pointer shrink-0 flex items-center gap-2"
+        >
+          <Search className="w-4 h-4" />
+          <span className="hidden sm:inline">{isHi ? "खोजें" : "Search"}</span>
+        </button>
+      </form>
+
       {/* Top Speaker Quotes on Why Reading is Necessary */}
       <QuoteBanner />
 
@@ -269,27 +313,11 @@ export function LibraryCatalog({
       <div className="bg-white rounded-3xl border border-[#e2dacb] p-5 sm:p-8 space-y-8 shadow-xs">
         {/* Welcome Heading + 3 Feature Highlight Cards */}
         <section className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1e1b18]">
-              {isHi
-                ? "सरैनी डिजिटल पुस्तकालय में आपका स्वागत है"
-                : "Welcome to Saraini Digital Library"}
-            </h1>
-            <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-[#5c5346] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={
-                  isHi
-                    ? "किताब या लेखक खोजें..."
-                    : "Search books or authors..."
-                }
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf6ef] border border-[#e7dfd3] focus:outline-none focus:border-[#c2410c] text-sm"
-              />
-            </div>
-          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1e1b18]">
+            {isHi
+              ? "सरैनी डिजिटल पुस्तकालय में आपका स्वागत है"
+              : "Welcome to Saraini Digital Library"}
+          </h1>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <button
@@ -427,33 +455,6 @@ export function LibraryCatalog({
               </button>
             ))}
           </div>
-
-          {/* Audience Pills */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="text-xs font-bold text-[#5c5346]">
-              {isHi ? "पाठक वर्ग:" : "For:"}
-            </span>
-            {AUDIENCES.map((aud) => (
-              <button
-                key={aud.key}
-                type="button"
-                onClick={() => {
-                  setSelectedAudience(
-                    selectedAudience === aud.key ? "all" : aud.key
-                  );
-                  setSelectedGenre("all");
-                }}
-                className={`px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
-                  selectedAudience === aud.key
-                    ? "bg-[#c2410c] text-white border-[#c2410c]"
-                    : "bg-[#faf6ef] text-[#1e1b18] border-[#e7dfd3] hover:border-[#c2410c]"
-                }`}
-              >
-                {aud.emoji} {isHi ? aud.hindiLabel : aud.label} (
-                {counts.audCounts[aud.key] || 0})
-              </button>
-            ))}
-          </div>
         </section>
 
         {/* Most Read Spotlight */}
@@ -495,7 +496,10 @@ export function LibraryCatalog({
         )}
 
         {/* Featured / Selected Shelf Container (Open Library Style) */}
-        <section className="rounded-2xl bg-[#f9f7f2] border border-[#e2dacb] p-5 space-y-5">
+        <section
+          id="catalog-results"
+          className="scroll-mt-20 rounded-2xl bg-[#f9f7f2] border border-[#e2dacb] p-5 space-y-5"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1">
               <h2 className="text-xl font-bold text-[#1e1b18]">
