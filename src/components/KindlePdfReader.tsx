@@ -4,17 +4,26 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
+  Bookmark,
   BookOpen,
   ChevronLeft,
   ChevronRight,
   Download,
+  Library,
   Maximize2,
   Minimize2,
   RotateCw,
+  X,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
 import { useUiLang } from "@/components/LanguageContext";
+import {
+  loadBookState,
+  saveReadingProgress,
+  toggleBookshelf,
+  togglePageBookmark,
+} from "@/lib/readingState";
 
 interface KindlePdfReaderProps {
   pdfUrl: string;
@@ -48,6 +57,10 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [accessibleText, setAccessibleText] = useState("");
+  const [bookmarks, setBookmarks] = useState<number[]>([]);
+  const [inShelf, setInShelf] = useState(false);
+  const [showBookmarks, setShowBookmarks] = useState(false);
+  const [resumePage, setResumePage] = useState<number | null>(null);
 
   const renderSingleCanvas = useCallback(
     async (
@@ -206,6 +219,16 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
         }
         pdfDocRef.current = doc;
         setNumPages(doc.numPages);
+        const saved = loadBookState(pdfUrl);
+        if (saved) {
+          setBookmarks(saved.bookmarks || []);
+          setInShelf(Boolean(saved.inShelf));
+          if (saved.lastPage > 1 && saved.lastPage <= doc.numPages) {
+            setResumePage(saved.lastPage);
+          } else {
+            setResumePage(null);
+          }
+        }
         setPageNum(1);
         setPageInput("1");
         setZoom(1);
@@ -256,7 +279,16 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
     if (stageRef.current) {
       stageRef.current.scrollTop = 0;
     }
-  }, [pageNum]);
+    if (!loading && numPages > 0 && typeof window !== "undefined") {
+      saveReadingProgress({
+        key: pdfUrl,
+        title,
+        href: window.location.pathname,
+        lastPage: pageNum,
+        numPages,
+      });
+    }
+  }, [pageNum, loading, numPages, pdfUrl, title]);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -316,6 +348,33 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
     document.addEventListener("fullscreenchange", onFs);
     return () => document.removeEventListener("fullscreenchange", onFs);
   }, []);
+
+  const handleToggleBookmark = () => {
+    if (typeof window === "undefined") return;
+    const next = togglePageBookmark({
+      key: pdfUrl,
+      title,
+      href: window.location.pathname,
+      page: pageNum,
+      numPages,
+    });
+    setBookmarks(next);
+  };
+
+  const handleToggleShelf = () => {
+    if (typeof window === "undefined") return;
+    const next = toggleBookshelf({
+      key: pdfUrl,
+      title,
+      href: window.location.pathname,
+      numPages,
+    });
+    setInShelf(next);
+  };
+
+  const progressPct =
+    numPages > 0 ? Math.min(100, Math.round((pageNum / numPages) * 100)) : 0;
+  const isCurrentBookmarked = bookmarks.includes(pageNum);
 
   const handlePageJump = (e: React.FormEvent) => {
     e.preventDefault();
@@ -416,13 +475,70 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
           </button>
         </div>
 
-        {/* Right: Fullscreen & Download */}
-        <div className="flex items-center gap-1.5">
+        {/* Right: Bookmark, Bookshelf, Fullscreen & Download */}
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={handleToggleBookmark}
+            title={
+              isCurrentBookmarked
+                ? isHi
+                  ? "बुकमार्क हटाएँ"
+                  : "Remove bookmark"
+                : isHi
+                ? "पृष्ठ बुकमार्क करें"
+                : "Bookmark this page"
+            }
+            aria-label={isCurrentBookmarked ? "Remove bookmark" : "Bookmark page"}
+            className={`min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg cursor-pointer transition ${
+              isCurrentBookmarked
+                ? "bg-amber-400 text-[#1e1b18]"
+                : "hover:bg-[#4a4a4a] text-white"
+            }`}
+          >
+            <Bookmark
+              className={`w-4 h-4 ${isCurrentBookmarked ? "fill-current" : ""}`}
+            />
+          </button>
+
+          {bookmarks.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowBookmarks((s) => !s)}
+              title={isHi ? "सहेजे बुकमार्क" : "View bookmarks"}
+              className="min-h-[38px] px-2 rounded-lg bg-[#424242] hover:bg-[#525252] text-[11px] font-bold cursor-pointer"
+            >
+              {bookmarks.length}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={handleToggleShelf}
+            title={
+              inShelf
+                ? isHi
+                  ? "मेरी शेल्फ से हटाएँ"
+                  : "Remove from bookshelf"
+                : isHi
+                ? "मेरी शेल्फ में सहेजें"
+                : "Save to bookshelf"
+            }
+            aria-label={inShelf ? "Remove from bookshelf" : "Save to bookshelf"}
+            className={`min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg cursor-pointer transition ${
+              inShelf
+                ? "bg-emerald-600 text-white"
+                : "hover:bg-[#4a4a4a] text-white"
+            }`}
+          >
+            <Library className="w-4 h-4" />
+          </button>
+
           <button
             type="button"
             onClick={toggleFullscreen}
             title="Fullscreen"
-            className="p-1.5 rounded-lg hover:bg-[#4a4a4a] cursor-pointer"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg hover:bg-[#4a4a4a] cursor-pointer"
           >
             {isFullscreen ? (
               <Minimize2 className="w-4 h-4" />
@@ -435,12 +551,79 @@ export function KindlePdfReader({ pdfUrl, title }: KindlePdfReaderProps) {
             target="_blank"
             rel="noopener noreferrer"
             title="Open / Download PDF"
-            className="p-1.5 rounded-lg hover:bg-[#4a4a4a]"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg hover:bg-[#4a4a4a]"
           >
             <Download className="w-4 h-4" />
           </a>
         </div>
       </div>
+
+      {/* Reading Progress Bar */}
+      <div className="h-1 w-full bg-[#1f1f1f] shrink-0">
+        <div
+          className="h-full bg-[#c2410c] transition-all duration-300"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+
+      {/* Continue Reading Banner */}
+      {resumePage && resumePage !== pageNum && !loading && (
+        <div className="bg-[#1e1b18] border-b border-[#444444] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
+          <span className="text-amber-300 font-semibold">
+            {isHi
+              ? `पिछली बार आप पृष्ठ ${resumePage} पर थे।`
+              : `Continue where you left off (page ${resumePage})?`}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPageNum(resumePage);
+                setPageInput(String(resumePage));
+                setResumePage(null);
+              }}
+              className="px-3 py-1 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold cursor-pointer"
+            >
+              {isHi ? `पृष्ठ ${resumePage} पर जाएँ` : `Jump to ${resumePage}`}
+            </button>
+            <button
+              type="button"
+              onClick={() => setResumePage(null)}
+              aria-label="Dismiss"
+              className="p-1 rounded hover:bg-white/10 text-white/70 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Bookmarks Quick-Jump Bar */}
+      {showBookmarks && bookmarks.length > 0 && (
+        <div className="bg-[#242424] border-b border-[#444444] px-4 py-2 flex flex-wrap items-center gap-2 text-xs shrink-0">
+          <span className="font-bold text-amber-300">
+            {isHi ? "बुकमार्क:" : "Bookmarks:"}
+          </span>
+          {bookmarks.map((bp) => (
+            <button
+              key={bp}
+              type="button"
+              onClick={() => {
+                setPageNum(bp);
+                setPageInput(String(bp));
+                setShowBookmarks(false);
+              }}
+              className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
+                bp === pageNum
+                  ? "bg-amber-400 text-[#1e1b18]"
+                  : "bg-[#3a3a3a] text-white hover:bg-[#505050]"
+              }`}
+            >
+              {isHi ? `पृष्ठ ${bp}` : `Page ${bp}`}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Dark Charcoal Centered Page Stage */}
       <div className="relative flex-1 min-h-0 flex">
